@@ -521,8 +521,10 @@ def plot_utilization_frequency_and_distribution(
         file_name: str,
         save_fig: bool = False,
         return_fig: bool = False,
+        return_df: bool = False,
 ):
     i = 0
+    list_df_delta = []
 
     if sector_list == ['Electricity', 'Heat', 'Resource']:
         row_heights = [7 / (7 + 13 + 15), 13 / (7 + 13 + 15), 15 / (7 + 13 + 15)]
@@ -621,6 +623,7 @@ def plot_utilization_frequency_and_distribution(
         df_delta['Capacity or production_all'] = df_delta['Capacity or production_all'].fillna(0)
         df_delta['Delta'] = df_delta['Capacity or production_all'] - df_delta['Capacity or production_none']
         # df_delta['Delta_perc'] = 100 * df_delta['Delta'] / df_delta['Capacity or production_none']
+        list_df_delta.append(df_delta)
 
         sub_fig_1 = px.bar(
             df_freq,
@@ -647,7 +650,7 @@ def plot_utilization_frequency_and_distribution(
             df_delta,
             x='Delta',
             y='index',
-            points=False,
+            points='all',
             hover_data=['Carbon policy', 'CCS limit'],
             color_discrete_sequence=['black'],
         )
@@ -732,8 +735,14 @@ def plot_utilization_frequency_and_distribution(
         fig.update_layout(width=1000, height=height_per_sector*len(sector_list))
         fig.write_image(f'../03_Results/Figures/{results_folder}/{file_name}.pdf')
 
-    if return_fig:
+    if return_fig and return_df:
+        return fig, pd.concat(list_df_delta)
+
+    elif return_fig:
         return fig
+
+    elif return_df:
+        return pd.concat(list_df_delta)
 
 def plot_delta(
         df_total_impact: pd.DataFrame,
@@ -890,7 +899,7 @@ def plot_relative_cost_difference_heatmap(
     if grouping or min_cost or min_imp:
         if min_imp:
             active = df.pivot(index=["Key", BS_COL], columns=["CCS limit", "Carbon policy"], values="Active")
-        df = df.pivot(index=["Key", BS_COL], columns=["CCS limit", "Carbon policy"], values="imp_cat" if min_imp else "Delta_rel")
+        df = df.pivot(index=["Key", BS_COL], columns=["CCS limit", "Carbon policy"], values="imp_cat" if min_imp else ("log_Delta_rel" if min_cost else "Delta_rel"))
         new_index = pd.MultiIndex.from_product([x_order, bs_levels])
     else:
         df = df.pivot(index="Key", columns=["CCS limit", "Carbon policy"], values="Delta_rel")
@@ -976,7 +985,14 @@ def plot_relative_cost_difference_heatmap(
              "<br>Carbon policy: %{customdata[2]}")
     if grouping or min_cost or min_imp:
         hover += "<br>Burden shifting: %{customdata[3]}"
-    hover += "<br>Value: %{z:.3f}<extra></extra>"
+    if min_cost:
+        with np.errstate(over="ignore"):
+            lin = 10.0 ** z  # z = -inf -> 0.0, NaN stays NaN
+        lin_str = np.where(np.isnan(lin), "n/a", np.char.mod("%.3f", lin))
+        customdata = np.dstack((key_grid, ccs_grid, carbon_grid, bs_grid, lin_str))
+        hover += "<br>Value: %{customdata[4]}<extra></extra>"
+    else:
+        hover += "<br>Value: %{z:.3f}<extra></extra>"
 
     # ---------- figure ----------
     fig = go.Figure(go.Heatmap(

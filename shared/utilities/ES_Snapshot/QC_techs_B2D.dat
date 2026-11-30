@@ -1891,6 +1891,7 @@ let c_inv['LP_H2_GRID'] := 835.83 ;                                     # Averag
 let c_maint['LP_H2_GRID'] := 1e-07 ;                                    # Average over 1 value(s) of (0.0 MCHF/GWkm/y from schnidrigRoleEnergyInfrastructure2023 set:  , converted into 0.0 MCAD/(GWkm)/y)
 let c_p['LP_H2_GRID'] := 1.0 ;                                          # Average over 1 value(s) of (1.0 - from schnidrigRoleEnergyInfrastructure2023 set:  , converted into 1.0 -)
 let gwp_constr['LP_H2_GRID'] := 0.0 ;                                   # Average over 1 value(s) of (0.0 ktCO2_eq/GWkm from schnidrigRoleEnergyInfrastructure2023 set:  , converted into 0.0 ktCO2_eq/GWkm)
+let lifetime['LP_H2_GRID'] := 80.0 ;                                    # Average over 1 value(s) of (80.0 y from schnidrigRoleEnergyInfrastructure2023 set:  , converted into 80.0 yr)
 let ref_size['LP_H2_GRID'] := 2.000e-03 ;                               # Average over 1 value(s) of (0.002 GWkm from schnidrigRoleEnergyInfrastructure2023 set:  , converted into 0.002 GWkm)
 let trl['LP_H2_GRID'] := 9.0 ;                                          # Average over 1 value(s) of (9.0 - from schnidrigRoleEnergyInfrastructure2023 set:  , converted into 9.0 -)
 

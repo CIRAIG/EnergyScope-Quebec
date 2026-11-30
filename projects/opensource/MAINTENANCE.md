@@ -12,18 +12,18 @@ Commands below are run from the repository root. The Julia executable is taken f
 | A **value** in an existing `.dat` file | Nothing | none needed |
 | A new element in an existing set (e.g. a new technology) in a `.dat` file | Nothing, unless it must belong to a computed set (next row) | `tests/compare_dat_with_ampl.py` |
 | The definition of a **computed set** in a `.mod` (`TECHNOLOGIES`, `TECHNOLOGIES_OF_CCUS`) | `technologies()` / `ccus()` in `src/qc_files.jl`, and `build_sets` in `src/QC_es_main.jl` | `tests/compare_snapshot_with_ampl.py` |
-| A new **parameter** declared in `QC_es_main.mod` or `PES_main.mod` | Read it with `P("name")` where it is used (`src/QC_es_main.jl` or `src/PES_main.jl`). Its `default` clause is read automatically. A parameter declared in any other `.mod` is not seen: add the file to `mod_files()` in `src/qc_files.jl` | `tests/compare_dat_with_ampl.py` |
+| A new **parameter** declared in `QC_es_main.mod` or `PES_main.mod` | Read it with `P("name")` where it is used (`src/QC_es_main.jl` or `src/PES_main.jl`). Its `default` clause is read automatically. The `.mod` files are those of the AMPL lists in `shared/utils.py` (passed by Python), so a parameter declared in any of them is seen | `tests/compare_dat_with_ampl.py` |
 | A new **variable** | Declare it in `src/QC_es_main.jl` or `src/PES_main.jl`; add it to the export list in `write_results` (`src/runner.jl`) if Python must read it; add it to the `vars` dictionary at the end of `build_qc_model` if users' `subject to` constraints must see it; regenerate the signature (below) | `tests/compare_snapshot_with_ampl.py`, `tests/compare_pathway_with_ampl.py` |
 | A new or modified **constraint** | Edit the same-named constraint in `src/QC_es_main.jl` or `src/PES_main.jl`. Keep the name: instance counts are compared by name | both compare scripts above |
 | The **objective** (`QC_objective_function.mod`, `PES_obj_pathway.mod`) | End of `build_qc_model` (snapshot) or `add_pes!` (pathway) | objective values in the compare scripts |
 | **Indices** of an existing variable, parameter or set (e.g. `C_inv{YEARS,TECHNOLOGIES}` becomes `C_inv{YEARS,TECHNOLOGIES,X}`) | The Julia code, and regenerate the signature (below) | both compare scripts |
-| The **order or list of data files** loaded by `load_snapshot` or `run_pathway` (`shared/utils.py`) | The matching list in `src/qc_files.jl` (`snapshot_files`, `pathway_files_foresight`, `pathway_files`). The order matters: the last file wins | `tests/compare_dat_with_ampl.py` |
-| A new data file | Add it to the same lists in `src/qc_files.jl` | `tests/compare_dat_with_ampl.py` |
+| The **order or list of data files** loaded by `load_snapshot` or `run_pathway` (`shared/utils.py`: `snapshot_files`, `pathway_files`) | Nothing: Julia receives the same list, `.mod` and `.dat`, from Python (`snapshot_julia_files`, `pathway_julia_files`). The order matters: the last file wins | `tests/compare_dat_with_ampl.py` |
+| A new data file | Add it to the same lists in `shared/utils.py` (nothing on the Julia side) | `tests/compare_dat_with_ampl.py` |
 | The **phases or calendar** (`PHASE`, `2015_2020`, `2020_2025`) | `carry_over` in `src/PES_main.jl` and `window_sets_text` in `src/qc_files.jl` contain phase names | `compare_pathway_with_ampl.py`, `test/test_myopic.jl` |
 | **Solver options** in `shared/utils.py` | Julia has its own options: `solve_window` and `solve_snapshot` in `src/runner.jl` | a short run |
 | A scenario file using AMPL syntax the parser does not know | A `DatSyntaxError` gives file and line; extend `src/ampl_dat.jl` | `julia --project=projects/opensource/EnergyScopeQC projects/opensource/EnergyScopeQC/test/runtests.jl` |
 | Plotting or post-processing in Python | Nothing (they work on the same result objects) | none needed |
-| **Any change** in a file of `MODEL_FILES` (`shared/julia_backend.py`: the `.mod` files the port re-implements) | After the rows above are done and the checks pass: record the new state, as explained in the next section | `python projects/opensource/tests/update_port_reference.py` |
+| **Any change** in a `.mod` file of the AMPL lists (`model_files()` in `shared/julia_backend.py`) | After the rows above are done and the checks pass: record the new state, as explained in the next section | `python projects/opensource/tests/update_port_reference.py` |
 
 ## The "Julia version out of date" warning
 
@@ -54,7 +54,7 @@ each file is recomputed and compared with the stored one:
    This rewrites `mod_hashes.json`. Commit it in the same pull request as the `.mod` file. The warning is gone.
 
 Run the command only when Julia really matches the new AMPL files: it does not check anything, it only records the current state and
-silences the warning. To cover another `.mod` file, add it to `MODEL_FILES` in `shared/julia_backend.py`.
+silences the warning. A `.mod` file added to the AMPL lists in `shared/utils.py` is covered automatically once the reference is updated.
 
 ## Regenerating the signature
 
@@ -88,8 +88,7 @@ automatically when an input file changes; `--refresh` forces it.
 
 - The `let` statements of the files given by users (`my_changes.dat`, `extra_files`) are validated against the `param`
   declarations of `QC_es_main.mod` and `PES_main.mod`: unknown parameter, wrong number of indices, or an index that does not
-  belong to its set (time sets are not checked) stop the run with the file and line. A parameter declared in another `.mod`
-  file must be added to `mod_files()` in `src/qc_files.jl` to be accepted. The standard data files are not validated this way.
+  belong to its set (time sets are not checked) stop the run with the file and line. The `.mod` files are those of the AMPL lists. The standard data files are not validated this way.
 - Constraints added by users in data files are supported for linear expressions, including `sum {domain} expression`
   (see the parser documentation in `src/ampl_dat.jl`). Not supported: `abs`, `if`, `prod`, `min`, `max`, double relations
   (`a <= x <= b`), and the declaration of new variables.

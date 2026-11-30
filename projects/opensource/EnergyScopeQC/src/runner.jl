@@ -46,14 +46,14 @@ mutable struct PathwayRun
 end
 
 """
-    open_pathway(gap, outdir; overrides_file="", changes=String[], nwindows=0, time_limit=3600.0) -> PathwayRun
+    open_pathway(gap, outdir, files; overrides_file="", changes=String[], nwindows=0, time_limit=3600.0) -> PathwayRun
 
-Reads the common data. `overrides_file`: user overrides, one line `type<TAB>name<TAB>key<TAB>value`
+Reads the common data (`files`: data files declared in `shared.utils.pathway_files`). `overrides_file`: user overrides, one line `type<TAB>name<TAB>key<TAB>value`
 (`ALL`: everywhere, `ONE`: one entry, `MUL`: multiplies the entry), key separated by `\\x1f`.
 """
-function open_pathway(gap, outdir; overrides_file="", changes=String[], nwindows=0, time_limit=3600.0)
+function open_pathway(gap, outdir, files; overrides_file="", changes=String[], nwindows=0, time_limit=3600.0)
     lines = read_override_lines(overrides_file)
-    t_data = @elapsed base = load_pathway_base()
+    t_data = @elapsed base = load_pathway_base(files)
     PathwayRun(base, Float64(gap), Float64(time_limit), String(outdir), lines, String.(changes), Int(nwindows), 0, Fix[], t_data)
 end
 
@@ -70,9 +70,10 @@ function read_override_lines(file)
     lines
 end
 
-"Version called from Python (`juliacall`): `changes` = paths separated by newlines."
-open_pathway(gap, outdir, overrides_file::AbstractString, changes::AbstractString, nwindows::Integer, time_limit::Real) =
-    open_pathway(gap, outdir; overrides_file, changes=filter(!isempty, String.(split(changes, '\n'))), nwindows, time_limit)
+"Version called from Python (`juliacall`): `changes` and `files` = paths separated by newlines."
+open_pathway(gap, outdir, overrides_file::AbstractString, changes::AbstractString, nwindows::Integer, time_limit::Real, files::AbstractString) =
+    open_pathway(gap, outdir, filter(!isempty, String.(split(files, '\n'))); overrides_file,
+                 changes=filter(!isempty, String.(split(changes, '\n'))), nwindows, time_limit)
 
 resolve_overrides(run::PathwayRun, db) = resolve_overrides(run.override_lines, db)
 
@@ -208,15 +209,15 @@ function solve_next!(run::PathwayRun)
 end
 
 """
-    solve_snapshot(year, gap, outdir; overrides_file="", changes=String[], scenario=true) -> String
+    solve_snapshot(year, gap, outdir, files; overrides_file="", changes=String[]) -> String
 
 Snapshot calculation (one year): reads the data, applies modifications and overrides, solves, writes
 `outdir/results.tsv` (same META / TABLE / PARAM / SET / ISET lines as the pathway, for the tables useful to the post-processing
 of energyscope). Returns the solver status.
 """
-function solve_snapshot(year, gap, outdir; overrides_file="", changes=String[], scenario=true)
+function solve_snapshot(year, gap, outdir, files; overrides_file="", changes=String[])
     t_data = @elapsed begin
-        db = load_snapshot(year; scenario)
+        db = load_snapshot(year, files)
         isempty(changes) || load_dat_files!(db, changes; strict=true)
         lines = read_override_lines(overrides_file)
         isempty(lines) || apply_overrides!(db, resolve_overrides(lines, db))
@@ -271,7 +272,8 @@ function solve_snapshot(year, gap, outdir; overrides_file="", changes=String[], 
 end
 
 "Version called from Python (`juliacall`): `changes` = paths separated by newlines."
-solve_snapshot(year::Integer, gap, outdir::AbstractString, overrides_file::AbstractString, changes::AbstractString, scenario::Bool) =
-    solve_snapshot(year, gap, outdir; overrides_file, changes=filter(!isempty, String.(split(changes, '\n'))), scenario)
+solve_snapshot(year::Integer, gap, outdir::AbstractString, overrides_file::AbstractString, changes::AbstractString, files::AbstractString) =
+    solve_snapshot(year, gap, outdir, filter(!isempty, String.(split(files, '\n'))); overrides_file,
+                   changes=filter(!isempty, String.(split(changes, '\n'))))
 
 end # module

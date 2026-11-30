@@ -59,7 +59,7 @@ if str(ROOT) not in sys.path:                  # makes `shared.*` importable fro
 from energyscope.result import Result as EsResult, postprocessing   # noqa: E402
 from shared import julia_backend                                      # noqa: E402
 from shared.julia_backend import times                               # noqa: E402,F401  (re-exported: esqc.times)
-from shared.utils import collapse_temporal_index, load_snapshot       # noqa: E402
+from shared.utils import collapse_temporal_index, load_snapshot, snapshot_julia_files      # noqa: E402
 
 PKG = ROOT / "projects" / "opensource" / "EnergyScopeQC"
 D = ROOT / "shared" / "data"
@@ -234,7 +234,7 @@ def _run_ampl(year, gap, overrides, changes) -> Result:
 # ───────────────────────────── Julia (shared.julia_backend) ─────────────────────────────
 
 def _run_julia(year, gap, overrides, changes) -> Result:
-    raw, info = julia_backend.run_snapshot(year, mip_gap=gap, changes=changes, overrides=overrides)
+    raw, info = julia_backend.run_snapshot(year, snapshot_julia_files(year), mip_gap=gap, changes=changes, overrides=overrides)
     return _finish("julia", year, info["status"], info["objective"], info["seconds"], raw, overrides, changes)
 
 

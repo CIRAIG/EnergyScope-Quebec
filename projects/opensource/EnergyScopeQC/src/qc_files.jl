@@ -1,41 +1,31 @@
 """
 Data files of ES-QC and the sets computed by the `.mod`.
 
-The lists reproduce the loading order of `run_pathway` (shared/utils.py:267-291), `.mod` files excluded
-(the `.mod` files contain no data; their `default` clauses are read by `read_param_defaults`).
+The list of files is not declared here: it comes from Python (`shared.utils.pathway_julia_files` and
+`snapshot_julia_files`, the same lists as the AMPL run) and is passed to the functions below. It holds `.mod` files
+(no data: only their `param` declarations and `default` clauses are read) and `.dat` files (the data, loaded in order).
 """
 module QCFiles
 
 using ..AmplDat
 
-export repo_root, pathway_files, pathway_files_foresight, window_sets_text, load_pathway, load_pathway_base, snapshot_files, snapshot_sets_text, load_snapshot, mod_files, derived_sets
+export repo_root, read_file_list, new_store, window_sets_text, load_pathway, load_pathway_base, snapshot_sets_text, load_snapshot, derived_sets
+
+"Paths listed one per line in a text file (the way the scripts and tests receive a list of files)."
+read_file_list(path) = filter(!isempty, String.(strip.(readlines(path))))
+
+"""
+    new_store(files; derived) -> (DataStore, dat files)
+
+Splits `files` into `.mod` (their declarations and `default` clauses go into the store) and `.dat` (returned, to be loaded).
+"""
+function new_store(files; derived=derived_sets())
+    mods = filter(f -> endswith(f, ".mod"), files)
+    DataStore(; defaults=read_param_defaults(mods), decls=read_param_decls(mods), derived), filter(f -> !endswith(f, ".mod"), files)
+end
 
 "Repository root of ES-QC (this package is in projects/opensource/EnergyScopeQC)."
 repo_root() = normpath(joinpath(@__DIR__, "..", "..", "..", ".."))
-
-function pathway_files(root=repo_root())
-    m = joinpath(root, "projects", "pathway", "model"); d = joinpath(root, "shared", "data")
-    [joinpath(m, "EXTRA_INFOS.dat"), joinpath(d, "QC_data.dat"),
-     joinpath(d, "EUD", "out_eud.dat"), joinpath(d, "Techs", "out_techs.dat"), joinpath(d, "Shares", "out_shares.dat"),
-     joinpath(m, "PES_data_pathway.dat"), joinpath(m, "PES_data_decom_allowed_2020.dat"),
-     joinpath(m, "PES_data_years_active.dat"), joinpath(m, "PES_seq_opti.dat"),
-     joinpath(m, "PES_data_set_AGE_2020.dat"), joinpath(m, "PES_data_remaining_wnd.dat")]
-end
-
-"""
-Pathway files for **perfect foresight** (a single window over the whole horizon). Same order as `run_pathway`, except:
-`PES_seq_opti.dat` (window sets) is replaced by `window_sets_text`, computed in memory, and `remaining_years`
-is read from `PES_data_remaining.dat` (all phases): `run_pathway` rewrites these files at every run, so their content
-on disk depends on the last calculation.
-"""
-function pathway_files_foresight(root=repo_root())
-    m = joinpath(root, "projects", "pathway", "model"); d = joinpath(root, "shared", "data")
-    [joinpath(m, "EXTRA_INFOS.dat"), joinpath(d, "QC_data.dat"),
-     joinpath(d, "EUD", "out_eud.dat"), joinpath(d, "Techs", "out_techs.dat"), joinpath(d, "Shares", "out_shares.dat"),
-     joinpath(m, "PES_data_pathway.dat"), joinpath(m, "PES_data_decom_allowed_2020.dat"),
-     joinpath(m, "PES_data_years_active.dat"), joinpath(m, "PES_data_set_AGE_2020.dat"),
-     joinpath(m, "PES_data_remaining.dat")]
-end
 
 """
 Sets of the single window (equivalent of `AmplPreProcessor.write_seq_opti(0)` with `N_year_opti=30`, no overlap):
@@ -50,39 +40,27 @@ function window_sets_text(db::DataStore)
 end
 
 """
-    load_pathway(; root, derived) -> DataStore
+    load_pathway(files; root, derived) -> DataStore
 
-Pathway data for perfect foresight: files of `pathway_files_foresight`, then the window sets.
+Pathway data for perfect foresight: the `files` (`shared.utils.pathway_julia_files`), then the window sets.
 """
-function load_pathway(; root=repo_root(), derived=derived_sets())
-    db = load_pathway_base(; root, derived)
+function load_pathway(files; root=repo_root(), derived=derived_sets())
+    db = load_pathway_base(files; root, derived)
     load_dat_string!(db, window_sets_text(db); name="<single window>")
     db
 end
 
 """
-    load_pathway_base(; root, derived) -> DataStore
+    load_pathway_base(files; root, derived) -> DataStore
 
 Pathway data **without the window sets** (`YEARS_WND`, `PHASE_UP_TO`, `YEAR_ONE`...). Read once, then
 copied (`deepcopy`) for each window of the myopic mode, which loads its own sets file (`PES_seq_opti.dat`).
 `remaining_years` contains all phases: AMPL only keeps those of the window, but the values are the same.
 """
-function load_pathway_base(; root=repo_root(), derived=derived_sets())
-    db = DataStore(; defaults=read_param_defaults(mod_files(root)), decls=read_param_decls(mod_files(root)), derived)
-    load_dat_files!(db, pathway_files_foresight(root))
+function load_pathway_base(files; root=repo_root(), derived=derived_sets())
+    db, dats = new_store(files; derived)
+    load_dat_files!(db, dats)
     db
-end
-
-"""
-Files of a snapshot run (shared/utils.py `load_snapshot`): the set of years reduced to `year`, then the
-data of the year. For 2050 with `scenario=true`, the generic scenario is added last.
-"""
-function snapshot_files(year, root=repo_root(); scenario=true)
-    d = joinpath(root, "shared", "data")
-    files = [joinpath(d, "QC_data.dat"), joinpath(d, "Techs", "QC_techs_$year.dat"),
-             joinpath(d, "Shares", "QC_shares_$year.dat"), joinpath(d, "EUD", "QC_eud_$year.dat")]
-    year == 2050 && scenario && push!(files, joinpath(root, "shared", "scenarios", "QC_generic_scenario_2050.dat"))
-    files
 end
 
 """
@@ -93,20 +71,15 @@ snapshot_sets_text(year) =
     "set YEARS := YEAR_$year; set YEAR_ONE := ; set YEARS_WND := YEAR_$year; set YEARS_UP_TO := YEAR_$year;"
 
 """
-    load_snapshot(year; scenario=true, root) -> DataStore
+    load_snapshot(year, files; root) -> DataStore
 
-Data of a snapshot run: year sets reduced to `year`, then the files of the year, with the `default` clauses
-of the `.mod` files. Equivalent of `load_snapshot` (shared/utils.py) on the data side.
+Data of a snapshot run: year sets reduced to `year`, then the `files` of the year (`shared.utils.snapshot_julia_files`).
 """
-function load_snapshot(year; scenario=true, root=repo_root(), derived=derived_sets())
-    db = DataStore(; defaults=read_param_defaults(mod_files(root)), decls=read_param_decls(mod_files(root)), derived)
+function load_snapshot(year, files; root=repo_root(), derived=derived_sets())
+    db, dats = new_store(files; derived)
     load_dat_string!(db, snapshot_sets_text(year); name="<snapshot sets $year>")
-    load_dat_files!(db, snapshot_files(year, root; scenario))
+    load_dat_files!(db, dats)
 end
-
-"`.mod` files that declare the parameters (and their `default`)."
-mod_files(root=repo_root()) = [joinpath(root, "shared", "model", "QC_es_main.mod"),
-                               joinpath(root, "projects", "pathway", "model", "PES_main.mod")]
 
 # QC_es_main.mod:52 and :70
 ccus(db) = unique!(vcat(getset(db, "TECHNOLOGIES_OF_CC"), getset(db, "TECHNOLOGIES_OF_CCS"), getset(db, "TECHNOLOGIES_OF_CCU")))

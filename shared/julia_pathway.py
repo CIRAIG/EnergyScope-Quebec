@@ -77,7 +77,8 @@ class JuliaSession:
     (``write_windows``).
     """
 
-    def __init__(self, work_dir, n_windows: int, mip_gap: float = 5e-4, changes=(), time_limit: float = 3600.0):
+    def __init__(self, work_dir, n_windows: int, files, mip_gap: float = 5e-4, changes=(), time_limit: float = 3600.0):
+        self.files = [str(Path(f)) for f in files]      # data files, declared in shared.utils.pathway_files
         self.dir, self.n_windows, self.mip_gap, self.time_limit = Path(work_dir), n_windows, mip_gap, time_limit
         self.changes = [str(Path(c)) for c in changes]
         self.overrides: dict = {}
@@ -100,7 +101,7 @@ class JuliaSession:
         _write_overrides(ov, self.overrides)
         jl = _julia_main()
         self._run = jl.EnergyScopeQC.Runner.open_pathway(self.mip_gap, str(self.dir), str(ov), chr(10).join(self.changes),
-                                                          self.n_windows, float(self.time_limit))
+                                                          self.n_windows, float(self.time_limit), chr(10).join(self.files))
 
     def window(self, i: int) -> PathwayData:
         """Results of window ``i`` (0-based); the windows are solved in order, on first request."""

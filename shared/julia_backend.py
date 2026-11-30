@@ -31,18 +31,22 @@ _ROOT = Path(__file__).resolve().parents[1]
 JULIA_PACKAGE = _ROOT / "projects" / "opensource" / "EnergyScopeQC"
 _SEP = "\x1f"
 
-# AMPL model files that the Julia package re-implements; their fingerprints are recorded in data/mod_hashes.json
-# when the port was last checked against AMPL (projects/opensource/MAINTENANCE.md).
-MODEL_FILES = ("shared/model/QC_es_main.mod", "shared/model/QC_objective_function.mod",
-               "projects/pathway/model/PES_main.mod", "projects/pathway/model/PES_store_variables.mod",
-               "projects/pathway/model/PES_scenarios.mod", "projects/pathway/model/PES_obj_pathway.mod")
+# Fingerprints of the AMPL model files (recorded in data/mod_hashes.json when the port was last checked against AMPL,
+# see projects/opensource/MAINTENANCE.md). The files are the `.mod` of the lists declared in shared/utils.py.
 FINGERPRINT_FILE = JULIA_PACKAGE / "data" / "mod_hashes.json"
 
 
+def model_files() -> list:
+    """Repository-relative paths of the AMPL ``.mod`` files of the pathway and of the snapshot (``fix.mod`` excluded)."""
+    from shared.utils import pathway_julia_files, snapshot_julia_files
+    paths = [p for p in pathway_julia_files() + snapshot_julia_files(2020) if p.endswith(".mod")]
+    return sorted({Path(p).relative_to(_ROOT).as_posix() for p in paths})
+
+
 def mod_fingerprints() -> dict:
-    """SHA-256 of each AMPL model file in ``MODEL_FILES`` (line endings and trailing blank lines ignored)."""
+    """SHA-256 of each AMPL model file of ``model_files()`` (line endings and trailing blank lines ignored)."""
     out = {}
-    for rel in MODEL_FILES:
+    for rel in model_files():
         text = (_ROOT / rel).read_text(encoding="utf8", errors="replace").replace("\r\n", "\n").rstrip()
         out[rel] = hashlib.sha256(text.encode("utf8")).hexdigest()
     return out
@@ -162,17 +166,16 @@ def _read_results(path: Path):
     return meta, tables, params, sets, isets
 
 
-def run_snapshot(year: int, *, mip_gap: float = 1e-4, changes=(), overrides: dict | None = None,
-                 scenario: bool = True):
+def run_snapshot(year: int, files, *, mip_gap: float = 1e-4, changes=(), overrides: dict | None = None):
     """Solve the snapshot of ``year`` with Julia (JuMP + HiGHS).
 
     Parameters
     ----------
     year      : 2020, 2025, ..., 2050
+    files     : data files of the snapshot, from ``shared.utils.snapshot_julia_files(year, scenario)``
     mip_gap   : relative accuracy requested from HiGHS (1e-4 is HiGHS's default)
     changes   : text file(s) with changes to the data (``let ...;``), applied after the standard data
     overrides : the same kind of changes as a Python dictionary (see ``times``)
-    scenario  : for 2050, include the generic scenario file (as ``load_snapshot`` does)
 
     Returns
     -------
@@ -186,7 +189,8 @@ def run_snapshot(year: int, *, mip_gap: float = 1e-4, changes=(), overrides: dic
         _write_overrides(ov, overrides)
         try:
             _julia_main().EnergyScopeQC.Runner.solve_snapshot(int(year), float(mip_gap), str(wd), str(ov),
-                                                              "\n".join(str(Path(c)) for c in changes), bool(scenario))
+                                                              "\n".join(str(Path(c)) for c in changes),
+                                                              "\n".join(str(Path(f)) for f in files))
         except Exception as e:                          # a Julia error: show it with the Python traceback
             raise RuntimeError(f"Julia failed: {e}") from e
         meta, tables, params, sets, isets = _read_results(wd / "results.tsv")

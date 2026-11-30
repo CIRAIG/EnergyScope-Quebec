@@ -2947,7 +2947,7 @@ let layers_in_out['YEAR_2020','LNG','LNG'] := 1.0 ;
 
 let c_inv['YEAR_2020','LP_H2_GRID'] := 835.83 ; 
 let c_p['YEAR_2020','LP_H2_GRID'] := 1.0 ; 
-let lifetime['YEAR_2020','LP_H2_GRID'] := 20.0 ; 
+let lifetime['YEAR_2020','LP_H2_GRID'] := 80.0 ; 
 let ref_size['YEAR_2020','LP_H2_GRID'] := 0.002 ; 
 let trl['YEAR_2020','LP_H2_GRID'] := 9.0 ; 
 
@@ -9315,7 +9315,7 @@ let layers_in_out['YEAR_2025','LNG','LNG'] := 1.0 ;
 
 let c_inv['YEAR_2025','LP_H2_GRID'] := 835.83 ; 
 let c_p['YEAR_2025','LP_H2_GRID'] := 1.0 ; 
-let lifetime['YEAR_2025','LP_H2_GRID'] := 20.0 ; 
+let lifetime['YEAR_2025','LP_H2_GRID'] := 80.0 ; 
 let ref_size['YEAR_2025','LP_H2_GRID'] := 0.002 ; 
 let trl['YEAR_2025','LP_H2_GRID'] := 9.0 ; 
 
@@ -15681,7 +15681,7 @@ let layers_in_out['YEAR_2030','LNG','LNG'] := 1.0 ;
 
 let c_inv['YEAR_2030','LP_H2_GRID'] := 835.83 ; 
 let c_p['YEAR_2030','LP_H2_GRID'] := 1.0 ; 
-let lifetime['YEAR_2030','LP_H2_GRID'] := 20.0 ; 
+let lifetime['YEAR_2030','LP_H2_GRID'] := 80.0 ; 
 let ref_size['YEAR_2030','LP_H2_GRID'] := 0.002 ; 
 let trl['YEAR_2030','LP_H2_GRID'] := 9.0 ; 
 
@@ -21397,7 +21397,7 @@ let layers_in_out['YEAR_2035','LNG','LNG'] := 1.0 ;
 
 let c_inv['YEAR_2035','LP_H2_GRID'] := 835.83 ; 
 let c_p['YEAR_2035','LP_H2_GRID'] := 1.0 ; 
-let lifetime['YEAR_2035','LP_H2_GRID'] := 20.0 ; 
+let lifetime['YEAR_2035','LP_H2_GRID'] := 80.0 ; 
 let ref_size['YEAR_2035','LP_H2_GRID'] := 0.002 ; 
 let trl['YEAR_2035','LP_H2_GRID'] := 9.0 ; 
 
@@ -27113,7 +27113,7 @@ let layers_in_out['YEAR_2040','LNG','LNG'] := 1.0 ;
 
 let c_inv['YEAR_2040','LP_H2_GRID'] := 835.83 ; 
 let c_p['YEAR_2040','LP_H2_GRID'] := 1.0 ; 
-let lifetime['YEAR_2040','LP_H2_GRID'] := 20.0 ; 
+let lifetime['YEAR_2040','LP_H2_GRID'] := 80.0 ; 
 let ref_size['YEAR_2040','LP_H2_GRID'] := 0.002 ; 
 let trl['YEAR_2040','LP_H2_GRID'] := 9.0 ; 
 
@@ -32829,7 +32829,7 @@ let layers_in_out['YEAR_2045','LNG','LNG'] := 1.0 ;
 
 let c_inv['YEAR_2045','LP_H2_GRID'] := 835.83 ; 
 let c_p['YEAR_2045','LP_H2_GRID'] := 1.0 ; 
-let lifetime['YEAR_2045','LP_H2_GRID'] := 20.0 ; 
+let lifetime['YEAR_2045','LP_H2_GRID'] := 80.0 ; 
 let ref_size['YEAR_2045','LP_H2_GRID'] := 0.002 ; 
 let trl['YEAR_2045','LP_H2_GRID'] := 9.0 ; 
 
@@ -38545,7 +38545,7 @@ let layers_in_out['YEAR_2050','LNG','LNG'] := 1.0 ;
 
 let c_inv['YEAR_2050','LP_H2_GRID'] := 835.83 ; 
 let c_p['YEAR_2050','LP_H2_GRID'] := 1.0 ; 
-let lifetime['YEAR_2050','LP_H2_GRID'] := 20.0 ; 
+let lifetime['YEAR_2050','LP_H2_GRID'] := 80.0 ; 
 let ref_size['YEAR_2050','LP_H2_GRID'] := 0.002 ; 
 let trl['YEAR_2050','LP_H2_GRID'] := 9.0 ; 
 

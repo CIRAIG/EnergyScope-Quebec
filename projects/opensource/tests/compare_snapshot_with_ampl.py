@@ -32,8 +32,15 @@ M = ROOT / "shared" / "model"
 
 def julia_all(years, gap, workdir):
     """One Julia process for all years (compilation is paid once)."""
+    sys.path.insert(0, str(ROOT))
+    from shared.utils import snapshot_julia_files          # the list of files is declared there (AMPL side)
+    args = []
+    for y in years:
+        lst = Path(workdir) / f"files_{y}.txt"
+        lst.write_text("\n".join(snapshot_julia_files(y)), encoding="utf8")
+        args.append(f"{y}={lst}")
     subprocess.run([JULIA, f"--project={PKG}", str(PKG / "scripts" / "solve_snapshots.jl"), str(workdir), str(gap)]
-                   + [str(y) for y in years], check=True)
+                   + args, check=True)
     out = {}
     for y in years:
         res = {"cons": {}}

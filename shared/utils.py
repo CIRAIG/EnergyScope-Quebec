@@ -13,6 +13,7 @@ _UTILS_DIR = Path(__file__).parent.absolute()
 _DATA_DIR = _UTILS_DIR / 'data'
 _MODEL_DIR = _UTILS_DIR / 'model'
 _SCENARIOS_DIR = _UTILS_DIR / 'scenarios'
+_PATHWAY_DIR = _UTILS_DIR.parent / 'projects' / 'pathway'
 
 
 def collapse_temporal_index(result: Result, year: str = None) -> Result:
@@ -131,7 +132,7 @@ def run_model(
             raise ValueError("backend='julia' needs a model built by load_snapshot(year).")
         from shared.julia_backend import run_snapshot as _run_snapshot_julia
         changes = [path for _, path in model.files[model.snapshot_n_base_files:]]
-        res, _ = _run_snapshot_julia(year, mip_gap=mip_gap, changes=changes, scenario=model.snapshot_scenario)
+        res, _ = _run_snapshot_julia(year, snapshot_julia_files(year, model.snapshot_scenario), mip_gap=mip_gap, changes=changes)
     elif backend == 'ampl':
         if solver_options is None:
             solver_options = {
@@ -149,6 +150,55 @@ def run_model(
     return res
 
 
+def pathway_files(extra_files=()) -> tuple:
+    """AMPL files of a pathway run, in loading order: (mod_1, mod_2, dat_0, dat), where ``dat_0`` is for the first
+    pass and ``dat`` for the windows. The one place where this list is declared; the Julia backend reads the same
+    list (``pathway_julia_files``). ``extra_files`` are loaded after the standard data, before ``fix.mod``."""
+    pth_model = _PATHWAY_DIR / 'model'
+    j = lambda d, f: str(d / f)
+    mod_1 = [j(_MODEL_DIR, 'QC_es_main.mod'), j(pth_model, 'PES_main.mod'),
+             j(pth_model, 'PES_obj_pathway.mod'), j(pth_model, 'PES_store_variables.mod')]
+    mod_2 = [j(pth_model, 'EXTRA_INFOS.dat'), j(_DATA_DIR, 'QC_data.dat'), j(pth_model, 'PES_scenarios.mod'),
+             j(_DATA_DIR, 'EUD/out_eud.dat'), j(_DATA_DIR, 'Techs/out_techs.dat'), j(_DATA_DIR, 'Shares/out_shares.dat'),
+             j(pth_model, 'PES_data_pathway.dat'), j(pth_model, 'PES_data_decom_allowed_2020.dat'),
+             *extra_files, j(pth_model, 'fix.mod')]
+    dat_base = [j(pth_model, 'PES_data_years_active.dat'), j(pth_model, 'PES_seq_opti.dat'),
+                j(pth_model, 'PES_data_set_AGE_2020.dat')]
+    return mod_1, mod_2, dat_base + [j(pth_model, 'PES_data_remaining.dat')], dat_base + [j(pth_model, 'PES_data_remaining_wnd.dat')]
+
+
+def pathway_julia_files() -> list:
+    """Files of a pathway for the Julia backend: the ``.mod`` and ``.dat`` of ``pathway_files`` (the first-pass data),
+    without ``fix.mod`` (Julia fixes the past itself) and ``PES_seq_opti.dat`` (the window sets, built or read per window).
+    Julia reads the ``default`` clauses of the ``.mod`` and loads the ``.dat`` in this order."""
+    mod_1, mod_2, dat_0, _ = pathway_files()
+    return [p for p in mod_1 + mod_2 + dat_0 if Path(p).name not in ('fix.mod', 'PES_seq_opti.dat')]
+
+
+def snapshot_files(year: int, scenario: bool = True) -> list:
+    """AMPL files of a snapshot, in loading order: [('mod' | 'dat', path), ...]. The one place where this list is
+    declared; the Julia backend reads the same list (``snapshot_julia_files``)."""
+    snapshot_file = _DATA_DIR / 'QC_set_snapshot.dat'
+    files = [
+        ('mod', str(_MODEL_DIR / 'QC_es_main.mod')),
+        ('mod', str(_MODEL_DIR / 'QC_objective_function.mod')),
+        ('dat', str(snapshot_file)),
+        ('dat', str(_DATA_DIR / 'QC_data.dat')),
+        ('dat', str(_DATA_DIR / 'Techs' / f'QC_techs_{year}.dat')),
+        ('dat', str(_DATA_DIR / 'Shares' / f'QC_shares_{year}.dat')),
+        ('dat', str(_DATA_DIR / 'EUD' / f'QC_eud_{year}.dat')),
+    ]
+    if year == 2050 and scenario:
+        files.append(('dat', str(_SCENARIOS_DIR / f'QC_generic_scenario_{year}.dat')))
+    return files
+
+
+def snapshot_julia_files(year: int, scenario: bool = True) -> list:
+    """Files of a snapshot for the Julia backend: the ``.mod`` and ``.dat`` of ``snapshot_files``, without the file of
+    year sets (Julia builds those sets in memory instead of rewriting ``QC_set_snapshot.dat``)."""
+    return [p for _, p in snapshot_files(year, scenario) if Path(p).name != 'QC_set_snapshot.dat']
+
+
 def load_snapshot(year: int, scenario: bool = True) -> Model:
 
     # The year 2020 is approximated with 2021 data, and 2025 with 2023 data (until we have more recent data)
@@ -159,25 +209,13 @@ def load_snapshot(year: int, scenario: bool = True) -> Model:
 
     # To load a snapshot model using the transition framework, we set one unique time step
     # Therefore, we re-write QC_set_snapshot.dat accordingly
-    snapshot_file = _DATA_DIR / 'QC_set_snapshot.dat'
-    with open(snapshot_file, 'w') as f:
+    with open(_DATA_DIR / 'QC_set_snapshot.dat', 'w') as f:
         f.write(f'set YEARS := YEAR_{year};\n')
         f.write('set YEAR_ONE := ;\n')
         f.write(f'set YEARS_WND := YEAR_{year};\n')
         f.write(f'set YEARS_UP_TO := YEAR_{year};')
 
-    files = [
-        ('mod', str(_MODEL_DIR / 'QC_es_main.mod')),
-        ('mod', str(_MODEL_DIR / 'QC_objective_function.mod')),
-        ('dat', str(snapshot_file)),
-        ('dat', str(_DATA_DIR / 'QC_data.dat')),
-        ('dat', str(_DATA_DIR / 'Techs' / f'QC_techs_{year}.dat')),
-        ('dat', str(_DATA_DIR / 'Shares' / f'QC_shares_{year}.dat')),
-        ('dat', str(_DATA_DIR / 'EUD' / f'QC_eud_{year}.dat')),
-    ]
-
-    if year == 2050 and scenario:
-        files.append(('dat', str(_SCENARIOS_DIR / f'QC_generic_scenario_{year}.dat')))
+    files = snapshot_files(year, scenario)
 
     model = Model(files)
     # Remembered for run_model(..., backend='julia'), which rebuilds the same snapshot from the year
@@ -307,10 +345,7 @@ def run_pathway(
     import time as _time_mod
 
     _REPO_DIR         = _UTILS_DIR.parent
-    _PATHWAY_DIR      = _REPO_DIR / 'projects' / 'pathway'
     _pth_model        = str(_PATHWAY_DIR / 'model')
-    _pth_data         = str(_UTILS_DIR / 'data')
-    _pth_shared_model = str(_UTILS_DIR / 'model')
 
     _pylib = str(_PATHWAY_DIR / 'pylib')
     if _pylib not in sys.path:
@@ -338,32 +373,7 @@ def run_pathway(
 
     _extra = list(extra_files or [])
 
-    mod_1_path = [
-        os.path.join(_pth_shared_model, 'QC_es_main.mod'),
-        os.path.join(_pth_model,        'PES_main.mod'),
-        os.path.join(_pth_model,        'PES_obj_pathway.mod'),
-        os.path.join(_pth_model,        'PES_store_variables.mod'),
-    ]
-    mod_2_path = [
-        os.path.join(_pth_model, 'EXTRA_INFOS.dat'),
-        os.path.join(_pth_data,  'QC_data.dat'),
-        os.path.join(_pth_model, 'PES_scenarios.mod'),
-        os.path.join(_pth_data,  'EUD/out_eud.dat'),
-        os.path.join(_pth_data,  'Techs/out_techs.dat'),
-        os.path.join(_pth_data,  'Shares/out_shares.dat'),
-        os.path.join(_pth_model, 'PES_data_pathway.dat'),
-        os.path.join(_pth_model, 'PES_data_decom_allowed_2020.dat'),
-    ] + _extra + [
-        os.path.join(_pth_model, 'fix.mod'),
-    ]
-
-    dat_path_base = [
-        os.path.join(_pth_model, 'PES_data_years_active.dat'),
-        os.path.join(_pth_model, 'PES_seq_opti.dat'),
-        os.path.join(_pth_model, 'PES_data_set_AGE_2020.dat'),
-    ]
-    dat_path_0 = dat_path_base + [os.path.join(_pth_model, 'PES_data_remaining.dat')]
-    dat_path   = dat_path_base + [os.path.join(_pth_model, 'PES_data_remaining_wnd.dat')]
+    mod_1_path, mod_2_path, dat_path_0, dat_path = pathway_files(_extra)
 
     _outlev = 1 if verbose else 0
     gurobi_opts = ' '.join([
@@ -406,7 +416,7 @@ def run_pathway(
 
     if backend == 'julia':
         # one Julia process for all windows; it reads the sets of window i from the files AmplPreProcessor writes for AMPL
-        _jl_session = JuliaSession(os.path.join(_jl_tmp.name, 'julia'), len(ampl_pre.years_opti), changes=_extra,
+        _jl_session = JuliaSession(os.path.join(_jl_tmp.name, 'julia'), len(ampl_pre.years_opti), pathway_julia_files(), changes=_extra,
                                    mip_gap=5e-4 if mip_gap is None else mip_gap,
                                    time_limit=3600.0 if time_limit is None else time_limit)
         _jl_session.write_windows(ampl_pre)

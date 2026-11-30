@@ -1,11 +1,13 @@
 # Builds and solves the JuMP snapshot model for several years in ONE Julia process
 # (compilation is paid once); writes one TSV per year in the output folder.
-# usage: julia --project=. scripts/solve_snapshots.jl output_folder gap year [year ...]
+# usage: julia --project=. scripts/solve_snapshots.jl output_folder gap year=files.txt [year=files.txt ...]
 using EnergyScopeQC.AmplDat, EnergyScopeQC.QCFiles, EnergyScopeQC.QCEsMain
 using JuMP, HiGHS
 outdir, gap = ARGS[1], parse(Float64, ARGS[2])
-for year in parse.(Int, ARGS[3:end])
-    db = load_snapshot(year)
+for arg in ARGS[3:end]
+    y, list = split(arg, '=')
+    year = parse(Int, y)
+    db = load_snapshot(year, read_file_list(list))
     M = build_qc_model(db)
     set_optimizer(M.model, HiGHS.Optimizer)
     set_attribute(M.model, "mip_rel_gap", gap)

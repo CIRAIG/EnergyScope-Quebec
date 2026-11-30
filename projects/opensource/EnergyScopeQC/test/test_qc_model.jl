@@ -13,11 +13,12 @@ using EnergyScopeQC.QCEsMain
 end
 
 @testset "snapshot model: construction, solve, user constraint" begin
-    root = repo_root()
-    if !all(isfile, vcat(snapshot_files(2020, root), mod_files(root)))
-        @info "ES-QC files not found: model test skipped"
+    sn_list = get(ENV, "ESQC_SNAPSHOT_FILES", "")      # list declared in Python; tests/check_port.py sets it
+    if !isfile(sn_list)
+        @info "list of ES-QC files not given (ESQC_SNAPSHOT_FILES): model test skipped"
     else
-        db = load_snapshot(2020)
+        files = read_file_list(sn_list)
+        db = load_snapshot(2020, files)
         # user constraint: a relation on a model variable, written as in a scenario file
         load_dat_string!(db, "subject to test_extra {y in YEARS}: Annual_Prod[y,'HYDRO_RIVER'] >= 0;"; name="<test>")
         load_dat_string!(db, "subject to test_sum {y in YEARS}: sum {i in TECHNOLOGIES} F_Mult[y,i] >= 0;"; name="<test>")
@@ -25,7 +26,7 @@ end
         @test M.attempted["test_extra"] == 1
         @test M.attempted["test_sum"] == 1
         # unknown technology in a constraint: the message names the bad value and suggests one
-        db2 = load_snapshot(2020)
+        db2 = load_snapshot(2020, files)
         load_dat_string!(db2, "subject to bad {y in YEARS}: F_Mult[y,'WIND_ONSHOR'] >= 0;"; name="<test>")
         err = try build_qc_model(db2); nothing catch e; e end
         @test err isa DatSyntaxError

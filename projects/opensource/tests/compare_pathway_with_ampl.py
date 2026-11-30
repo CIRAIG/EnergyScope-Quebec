@@ -78,7 +78,11 @@ def ampl_side(tmp, spec=None):
 
 def julia_side(tmp, spec=None):
     out = tmp / "jl_counts.tsv"
-    cmd = [JULIA, f"--project={PKG}", str(PKG / "scripts" / "dump_pathway_counts.jl"), str(out)]
+    sys.path.insert(0, str(ROOT))
+    from shared.utils import pathway_julia_files           # the list of files is declared there (AMPL side)
+    lst = tmp / "files.txt"
+    lst.write_text("\n".join(pathway_julia_files()), encoding="utf8")
+    cmd = [JULIA, f"--project={PKG}", str(PKG / "scripts" / "dump_pathway_counts.jl"), str(out), str(lst)]
     if spec is not None:
         cmd.append(str(tmp / "PES_seq_opti.dat"))        # written by ampl_side (same file on both sides)
     subprocess.run(cmd, check=True)

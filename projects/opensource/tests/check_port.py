@@ -7,7 +7,7 @@ usage: python check_port.py [--refresh]      (--refresh: run AMPL again, full co
 Exit code 0 if everything passes.
 Julia executable: environment variable JULIA, or `julia` on the PATH.
 """
-import os, shutil, subprocess, sys
+import os, shutil, subprocess, sys, tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -26,7 +26,15 @@ def step(title, cmd):
 
 
 def main():
-    step("Julia tests", [JULIA, f"--project={PKG}", str(PKG / "test" / "runtests.jl")])
+    # the lists of data files are declared in shared/utils.py (the AMPL side); Julia receives them as text files
+    sys.path.insert(0, str(HERE.parents[1]))
+    from shared.utils import pathway_julia_files, snapshot_julia_files
+    with tempfile.TemporaryDirectory() as td:
+        for var, files in (("ESQC_PATHWAY_FILES", pathway_julia_files()), ("ESQC_SNAPSHOT_FILES", snapshot_julia_files(2020))):
+            lst = Path(td) / f"{var}.txt"
+            lst.write_text("\n".join(files), encoding="utf8")
+            os.environ[var] = str(lst)
+        step("Julia tests", [JULIA, f"--project={PKG}", str(PKG / "test" / "runtests.jl")])
     step("JuMP / AMPL parity (snapshot)", [sys.executable, "-u", str(HERE / "compare_snapshot_with_ampl.py")] + sys.argv[1:])
     print("\nJulia port: all checks passed.", flush=True)
 

@@ -19,7 +19,7 @@ for p in (ROOT, ROOT / "projects" / "pathway" / "pylib"):
 from ampl_preprocessor import AmplPreProcessor                     # noqa: E402
 from shared import julia_backend                                   # noqa: E402
 from shared.julia_pathway import JuliaSession, read_output, window_source   # noqa: E402
-from shared.utils import PathwayResults, run_pathway                # noqa: E402
+from shared.utils import PathwayResults, pathway_julia_files, run_pathway                # noqa: E402
 
 
 def _sets(seq_file):
@@ -31,7 +31,7 @@ def _sets(seq_file):
 def test_windows_written_for_every_window(tmp_path, n_opti, n_overlap):
     src = window_source(MODEL, tmp_path)
     pre = AmplPreProcessor(src, n_opti, n_overlap)
-    session = JuliaSession(tmp_path / "julia", len(pre.years_opti))
+    session = JuliaSession(tmp_path / "julia", len(pre.years_opti), pathway_julia_files())
     before = (MODEL / "PES_seq_opti.dat").read_bytes()
     session.write_windows(pre)
 

@@ -90,7 +90,12 @@ def main():
     dump = sys.argv[1] if len(sys.argv) > 1 else None
     if dump is None:
         dump = os.path.join(tempfile.gettempdir(), "jl_dump.tsv")
-        subprocess.run([JULIA, f"--project={PKG}", str(PKG / "scripts" / "dump_pathway.jl"), dump], check=True)
+        sys.path.insert(0, str(ROOT))
+        from shared.utils import pathway_files            # the list of files is declared there (AMPL side)
+        mod_1, mod_2, _, dat = pathway_files()            # same files as the AMPL side of this comparison (window sets included)
+        lst = os.path.join(tempfile.gettempdir(), "jl_files.txt")
+        Path(lst).write_text("\n".join(p for p in mod_1 + mod_2 + dat if not p.endswith("fix.mod")), encoding="utf8")
+        subprocess.run([JULIA, f"--project={PKG}", str(PKG / "scripts" / "dump_pathway.jl"), dump, lst], check=True)
     P, S, I = load_julia(dump)
     a = load_ampl()
 

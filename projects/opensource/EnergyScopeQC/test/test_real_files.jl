@@ -5,23 +5,23 @@
 using EnergyScopeQC.QCFiles
 
 @testset "real files: structure only" begin
-    pw, sn = pathway_files(), snapshot_files(2030)
-    if !all(isfile, vcat(pw, sn))
-        @info "ES-QC files not found: real-file test skipped"
+    # lists of files declared in Python (shared/utils.py); tests/check_port.py sets these variables
+    pw_list, sn_list = get(ENV, "ESQC_PATHWAY_FILES", ""), get(ENV, "ESQC_SNAPSHOT_FILES", "")
+    if !isfile(pw_list) || !isfile(sn_list)
+        @info "lists of ES-QC files not given (ESQC_PATHWAY_FILES, ESQC_SNAPSHOT_FILES): real-file test skipped"
     else
-        defaults = read_param_defaults(mod_files())
-
+        pw, sn = read_file_list(pw_list), read_file_list(sn_list)
         # 1. the whole pathway set is readable: no syntax error, no read before definition
-        db = load_dat_files(pw; defaults, derived=derived_sets())
+        db, dats = new_store(pw); load_dat_files!(db, dats)
         @test !isempty(db.params) && !isempty(db.sets)
 
         # 2. the snapshot is readable and contains no PES_* file (the two modes are isolated)
-        snap = load_dat_files(sn; defaults, derived=derived_sets())
+        snap, dats = new_store(sn); load_dat_files!(snap, dats)
         @test !isempty(snap.params)
         @test !any(f -> occursin("PES_", basename(f)), values(snap.provenance))
 
         # 3. no shared state: loading the snapshot twice gives the same result
-        snap2 = load_dat_files(sn; defaults, derived=derived_sets())
+        snap2, dats2 = new_store(sn); load_dat_files!(snap2, dats2)
         @test snap.params == snap2.params && snap.sets == snap2.sets
 
         # 4. no parameter mixes keys of different arity

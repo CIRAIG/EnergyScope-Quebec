@@ -664,10 +664,11 @@ def run_opti(
         lines[6] = f"{'#' if constraint_on_territorial_ghg_emissions is None else ''}let limit_territorial[{iam_ssp_rcp_index}'YEAR_2050','m_CCS_all'] := {0.0 if constraint_on_territorial_ghg_emissions == 'energy' else -11.8e3} / {max_CCS_tot} ; # (limit [kt CO2-eq] / max_CCS_all) the limit of 11.8 Mt corresponds to hard-to-abate emissions in QC in 2023. \n"
 
         # Potential constraint on the system total cost
-        if constraint_on_total_cost is not None:
-            lines[12] = f"let total_cost_limit_max := {constraint_on_total_cost};\n"
-        else:
-            lines[12] = '\n'
+        if SUB_PROJECT_TO_WORK_IN == '04_Burden_shifting':
+            if constraint_on_total_cost is not None:
+                lines[12] = f"let total_cost_limit_max := {constraint_on_total_cost};\n"
+            else:
+                lines[12] = '\n'
 
         with open(path_data / 'QC_scenarios.dat', 'w') as f:
             f.writelines(lines)
@@ -679,7 +680,12 @@ def run_opti(
             # ('mod', path_model / 'QC_objectives_lca_direct.mod'),
             ('mod', path_model / 'QC_objectives_lca_territorial.mod'),
             ('mod', path_model / 'QC_objective_function.mod'),
-            ('dat', path_data / 'common_sets.dat'),
+        ]
+
+        if SUB_PROJECT_TO_WORK_IN == '04_Burden_shifting':
+            ampl_files += [('dat', path_data / 'common_sets.dat')]
+
+        ampl_files += [
             ('dat', path_lca_files / 'QC_techs_lca.dat'),
             # ('dat', path_lca_files / 'QC_techs_lca_direct.dat'),
             ('dat', path_lca_files / 'QC_techs_lca_territorial.dat'),

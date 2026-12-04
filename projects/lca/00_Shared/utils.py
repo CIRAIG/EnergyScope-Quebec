@@ -1332,6 +1332,7 @@ def update_ampl_files(
         year = None,
         specific_lcia_abbrev: list[str] = None,
         main_database: Database = None,
+        life_cycle_emissions_files: bool = True,
         direct_emissions_files: bool = True,
         territorial_emissions_files: bool = True,
         ecoinvent_version: str = '3.10',
@@ -1485,16 +1486,17 @@ def update_ampl_files(
                 contrib_processes['Year'] = 2025 if year == 2023 else year
 
             # Create .dat file
-            esm.normalize_lca_metrics(
-                R=R_long,
-                mip_gap=1e-9,
-                lcia_methods=methods,
-                specific_lcia_abbrev=specific_lcia_abbrev,
-                impact_abbrev=impact_abbrev,
-                path=path_data_lca,
-                metadata=metadata,
-                file_name='/QC_techs_lca',
-            )
+            if life_cycle_emissions_files:
+                esm.normalize_lca_metrics(
+                    R=R_long,
+                    mip_gap=1e-9,
+                    lcia_methods=methods,
+                    specific_lcia_abbrev=specific_lcia_abbrev,
+                    impact_abbrev=impact_abbrev,
+                    path=path_data_lca,
+                    metadata=metadata,
+                    file_name='/QC_techs_lca',
+                )
 
             # Create .dat file for direct emissions
             if direct_emissions_files:

@@ -894,6 +894,9 @@ def plot_relative_cost_difference_heatmap(
 
     KNEE = 2.5 if grouping else (0 if min_cost or min_imp else 2.0)
     FRAC = 0.8
+    # min_cost: log10 values at or below this (exact zeros = -inf, or numerical noise such as 1e-12 %)
+    # are treated as "zero": they get the colour of the lowest value above it and never stretch the scale.
+    LOG_FLOOR = -3.0
 
     # ---------- data ----------
     if grouping or min_cost or min_imp:
@@ -936,16 +939,16 @@ def plot_relative_cost_difference_heatmap(
         return [[float(pi), c] for pi, c in zip(p, colors)]
 
     # --- handle log10(0) = -inf ---
-    neg_inf = np.isneginf(z)
+    neg_inf = (z <= LOG_FLOOR) if min_cost else np.isneginf(z)   # NaN -> False
     z_finite = np.where(neg_inf, np.nan, z)
 
     zmax = max(np.nanmax(z_finite), KNEE * 1.01)
     zmin = np.nanmin(z_finite) if min_cost or min_imp else 0
     z_plot = z.copy()
-    z_plot[np.isneginf(z_plot)] = zmin      # finite replacement
+    z_plot[neg_inf] = zmin                  # colour of the lowest non-zero value
 
     if min_cost:  # center colorscale on 0
-        lim = max(abs(zmin), abs(zmax))
+        lim = max(abs(zmin), abs(zmax), 2.0)   # at least the +/-2 covered by the ticks
         zmin, zmax = -lim, lim
     elif min_imp:
         if difference_type == 'Climate change, short term, total (abroad)':

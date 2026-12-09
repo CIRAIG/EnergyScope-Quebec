@@ -276,7 +276,7 @@ LCV_EV,LCV Electric,Electric-Powered Light Commercial Vehicle,Véhicule utilitai
 LCV_FC_CH4,LCV Methane FC,Methane Fuel Cell-Powered Light Commercial Vehicle,Véhicule utilitaire léger à pile à combustible méthane,Freight transport,Road,CA,tkm/h,#39BCC3
 LCV_FC_H2,LCV Hydrogen FC,Hydrogen Fuel Cell-Powered Light Commercial Vehicle,Véhicule utilitaire léger à pile à combustible hydrogène,Freight transport,Road,CA,tkm/h,#38B2CC
 LCV_GASOLINE,LCV Gasoline,Gasoline-Powered Light Commercial Vehicle,Véhicule utilitaire léger à essence,Freight transport,Road,CA,tkm/h,#BB5128
-LCV_PHEV_DIESEL,LCV Diesel,Diesel-Powered Light Commercial Vehicle,Véhicule utilitaire léger au diesel,Freight transport,Road,CA,tkm/h,#824917
+LCV_PHEV_DIESEL,LCV Plug-in Hybrid Diesel,Plug-in Hybrid Diesel-Powered Light Commercial Vehicle,Véhicule utilitaire léger hybride rechargeable au diesel,Freight transport,Road,CA,tkm/h,#824947
 LCV_PHEV_GASOLINE,LCV Plug-in Hybrid Gasoline,Plug-in Hybrid Gasoline-Powered Light Commercial Vehicle,Véhicule utilitaire léger hybride rechargeable à essence,Freight transport,Road,,tkm/h,#C2E390
 LCV_PROPANE,LCV Propane,Propane-Powered Light Commercial Vehicle,Véhicule utilitaire léger au propane,Freight transport,Road,CA,tkm/h,#B26634
 LFO,Light fuel oil,Light fuel oil,Fioul léger,Resource,Resource,,kWh,#5C351B

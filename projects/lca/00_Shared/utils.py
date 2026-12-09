@@ -737,7 +737,8 @@ def run_opti_multi_iam(  # only for 04_Burden_shifting
         constraint_on_territorial_ghg_emissions: float | str = None,
         constraint_on_total_cost: float | str = None,
         constraint_on_ccs: float | str = None,
-):
+        returns: str = 'results',
+) -> Energyscope | energyscope.result.Result | tuple[Energyscope,energyscope.result.Result]:
     path_model = AMPL_FILES_DIR / 'model'
     path_data = AMPL_FILES_DIR / 'data' / '2050'
 
@@ -831,13 +832,20 @@ def run_opti_multi_iam(  # only for 04_Burden_shifting
     # Initialize the EnergyScope model
     es = Energyscope(model=model, solver_options=solver_options)
 
+    if returns == 'model':
+        return es
+
     # Solve the model and get results
     res = es.calc()
     res = filter_numerical_errors(res)
     res = collapse_temporal_index(res)
     res = postprocessing(res)
 
-    return res
+    if returns == 'results':
+        return res
+
+    if returns == 'both':
+        return es, res
 
 
 def filter_numerical_errors(

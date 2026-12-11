@@ -149,7 +149,6 @@ function route() {
     refreshJobs().then(renderHistory);
     renderHistory();
   }
-  if (page === "run") renderRecent();
   if (page === "about" && arg && arg.startsWith("g-")) {
     const t = document.getElementById(arg);
     if (t) t.scrollIntoView();

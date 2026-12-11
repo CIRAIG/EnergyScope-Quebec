@@ -1,19 +1,4 @@
-/* ---------- recent + history ---------- */
-function jobLine(j) {
-  const s = j.summary;
-  return `<div class="jobrow" data-id="${j.id}"><div class="meta"><div><b>${title(j)}</b> ${status(j)}</div><div class="sm">${esc(label(j))} · ${fmtDate(j.created)}${runTime(j).text ? " · " + runTime(j).text : ""}</div></div>
-   ${s ? `<div style="text-align:right"><div><b class="mono">${(s.cost / (j.mode === "pathway" ? 1e6 : 1e3)).toFixed(2)} ${j.mode === "pathway" ? "T$" : "G$"}</b></div>${delta(s.cost, s.base_cost)}</div>` : ""}</div>`;
-}
-function renderRecent() {
-  const js = Object.values(store.jobs)
-    .filter((j) => j.status === "done" || j.status === "error")
-    .sort((a, b) => b.created - a.created)
-    .slice(0, 5);
-  $("#recent").innerHTML = js.length
-    ? js.map(jobLine).join("")
-    : '<div class="note" style="padding:6px 0">No run yet. Your results will appear here.</div>';
-  $$("#recent .jobrow").forEach((r) => (r.onclick = () => (location.hash = "#/results/" + r.dataset.id)));
-}
+/* ---------- history ---------- */
 let hfilter = "all",
   hsel = new Set(),
   hlast = null;

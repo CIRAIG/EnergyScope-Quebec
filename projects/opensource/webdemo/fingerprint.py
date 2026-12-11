@@ -12,11 +12,14 @@ _MEMO = {}  # (path, mtime, size) -> hash of the content: a file is read again o
 
 
 def _files(kind):
-    if kind == "data":  # the data and the model equations; QC_set_snapshot.dat is rewritten by every snapshot run
-        fs = [
-            p for p in (ROOT / "shared").rglob("*") if p.suffix in (".dat", ".mod") and p.name != "QC_set_snapshot.dat"
+    if kind == "data":  # the data and the model equations, without the files that the AMPL runs write themselves
+        generated = ("QC_set_snapshot.dat", "fix.mod")
+        fs = [p for p in (ROOT / "shared").rglob("*") if p.suffix in (".dat", ".mod") and p.name not in generated]
+        fs += [
+            p
+            for p in (ROOT / "projects" / "pathway" / "model").glob("*")
+            if p.suffix in (".dat", ".mod") and p.name not in generated
         ]
-        fs += [p for p in (ROOT / "projects" / "pathway" / "model").glob("*") if p.suffix in (".dat", ".mod")]
     else:  # the code that computes the results
         os_ = ROOT / "projects" / "opensource"
         fs = list((os_ / "EnergyScopeQC" / "src").glob("*.jl")) + [

@@ -251,6 +251,7 @@ def run_pathway(
         backend: str = 'ampl',
         mip_gap: float = None,
         time_limit: float = None,
+        accept_time_limit: bool = False,
         materials: bool = False,
         **materials_options,
 ) -> dict:
@@ -300,6 +301,9 @@ def run_pathway(
     time_limit : float, optional
         Julia backend only: time limit of the solver for each window [s], default 3600. When it is reached, run_pathway
         stops with an error that says so; raise ``time_limit`` or loosen ``mip_gap``.
+    accept_time_limit : bool, optional
+        Julia backend only. If True, a window that reaches ``time_limit`` with a feasible solution keeps that best solution
+        (a warning is issued, the solution is not proven optimal) instead of stopping with an error. Default False.
     materials : bool
         If True, runs projects/critical_materials' run_pathway_materials (Constraints.mod, material data,
         extra material-flow results). Default False: identical behaviour to before this parameter existed.
@@ -418,7 +422,8 @@ def run_pathway(
         # one Julia process for all windows; it reads the sets of window i from the files AmplPreProcessor writes for AMPL
         _jl_session = JuliaSession(os.path.join(_jl_tmp.name, 'julia'), len(ampl_pre.years_opti), pathway_julia_files(), changes=_extra,
                                    mip_gap=5e-4 if mip_gap is None else mip_gap,
-                                   time_limit=3600.0 if time_limit is None else time_limit)
+                                   time_limit=3600.0 if time_limit is None else time_limit,
+                                   accept_time_limit=accept_time_limit)
         _jl_session.write_windows(ampl_pre)
 
     t_total = _time_mod.time()

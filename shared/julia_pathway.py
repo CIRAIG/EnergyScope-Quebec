@@ -19,6 +19,7 @@ import re
 import shutil
 import sys
 import time
+import warnings
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -67,6 +68,18 @@ def read_output(path: Path) -> PathwayData:
     return d
 
 
+_last_meta: dict = {}  # metadata of the last solved window (status, t_solver, relative_gap)
+
+
+def last_window_meta() -> dict:
+    """Solver metadata (status, solver time, gap) of the last window solved by a Julia pathway run."""
+    return dict(_last_meta)
+
+
+def reset_window_meta() -> None:
+    _last_meta.clear()
+
+
 class JuliaSession:
     """The Julia side of a run: all the windows of one ``run_pathway`` call (``EnergyScopeQC.Runner``, through ``juliacall``).
 
@@ -77,10 +90,12 @@ class JuliaSession:
     (``write_windows``).
     """
 
-    def __init__(self, work_dir, n_windows: int, files, mip_gap: float = 5e-4, changes=(), time_limit: float = 3600.0):
+    def __init__(self, work_dir, n_windows: int, files, mip_gap: float = 5e-4, changes=(), time_limit: float = 3600.0,
+                 accept_time_limit: bool = False):
         self.files = [str(Path(f)) for f in files]      # data files, declared in shared.utils.pathway_files
         self.dir, self.n_windows, self.mip_gap, self.time_limit = Path(work_dir), n_windows, mip_gap, time_limit
         self.changes = [str(Path(c)) for c in changes]
+        self.accept_time_limit = accept_time_limit      # keep the best solution found when the time limit is reached
         self.overrides: dict = {}
         self._run = None            # the Julia PathwayRun
         self._solved = 0            # windows solved so far
@@ -318,8 +333,12 @@ def julia_amplobject_class():
             data = self._session.window(self._index)
             self.t = float(data.meta.get("t_solver", time.time() - t0))
             status = data.meta.get("status", "")
-            if "LIMIT" in status:                            # time limit: reported as such, whatever the solution found
-                return "limit", 400
+            _last_meta.clear()
+            _last_meta.update(data.meta)
+            if "LIMIT" in status:                            # time limit: reported as such, unless the best solution found is accepted
+                if not (self._session.accept_time_limit and "objective" in data.meta):
+                    return "limit", 400
+                warnings.warn(f"window {self._index + 1}: time limit reached, the best solution found is used (not proven optimal)")
             if "objective" not in data.meta:
                 return ("infeasible" if "INFEASIBLE" in status else "failure"), 1
             self.ampl = PathwayAmpl(data, self._signature)

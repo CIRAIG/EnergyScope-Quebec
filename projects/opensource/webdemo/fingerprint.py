@@ -27,7 +27,8 @@ def _files(kind):
             os_ / "python" / "esqc_run.py",
         ]
         fs += [ROOT / "shared" / n for n in ("utils.py", "julia_pathway.py", "julia_backend.py", "models.py")]
-    return sorted(p for p in fs if p.is_file())
+    # sorted on the text of the path: Windows would otherwise ignore the case, and the fingerprint would differ from macOS/Linux
+    return sorted((p for p in fs if p.is_file()), key=lambda p: p.relative_to(ROOT).as_posix())
 
 
 def _digest(p):

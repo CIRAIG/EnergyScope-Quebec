@@ -307,10 +307,12 @@ def main():
             return create_shortcut_unix()
         return create_shortcut()
     py = python_exe()
-    if subprocess.run([py, "-c", "import plotly"], capture_output=True, creationflags=NO_WINDOW).returncode:
-        fail(
-            f"Missing Python package 'plotly' for {py}.\n\nInstall the project first:  pip install -e .  (from {ROOT})"
-        )
+    for package in ("plotly", "juliacall"):
+        if subprocess.run([py, "-c", f"import {package}"], capture_output=True, creationflags=NO_WINDOW).returncode:
+            fail(
+                f"Missing Python package '{package}' for {py}.\n\n"
+                f'Install the project first:  pip install -e ".[julia]"  (from {ROOT}), then  pip install plotly'
+            )
     sys.path.insert(0, str(HERE))
     from find_julia import find_julia
 

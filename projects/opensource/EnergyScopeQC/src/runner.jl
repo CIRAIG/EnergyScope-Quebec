@@ -109,7 +109,7 @@ function solve_window(run::PathwayRun, db, logfile)
     # phase 0 options (AMPL: mip:lpsolver=hipo mip:ipmsolver=hipo bar:crossover=off mip:gap=5e-4)
     for (name, val) in ("mip_rel_gap" => run.gap, "mip_lp_solver" => "hipo", "mip_ipm_solver" => "hipo",
                         "run_crossover" => "off", "time_limit" => run.time_limit, "threads" => 0, "log_file" => logfile,
-                        "log_to_console" => false)
+                        "log_to_console" => false, "mip_heuristic_run_rens" => false, "mip_heuristic_run_rins" => false)
         set_attribute(M.model, name, val)
     end
     t_solve = @elapsed optimize!(M.model)
@@ -137,6 +137,7 @@ function write_results(path, M, db, t_data, t_build, t_solve)
         println(io, "META\tt_data\t", t_data); println(io, "META\tt_build\t", t_build)
         println(io, "META\tt_solve\t", t_solve); println(io, "META\tt_solver\t", solve_time(M.model))
         has_values(M.model) || return
+        println(io, "META\trelative_gap\t", relative_gap(M.model))        # distance to the best possible cost (MIP gap)
         println(io, "META\tobjective\t", repr(objective_value(M.model)))
         for (nm, arr) in exported
             if arr isa VariableRef
@@ -225,6 +226,12 @@ function solve_snapshot(year, gap, outdir, files; overrides_file="", changes=Str
     t_build = @elapsed M = build_qc_model(db)
     set_optimizer(M.model, HiGHS.Optimizer)
     set_attribute(M.model, "mip_rel_gap", Float64(gap))
+    # Faster than the HiGHS defaults, same optimum: interior-point LPs without crossover, and no RENS/RINS sub-MIP heuristics
+    # (they took ~25 of the 50 s of a snapshot and found nothing the root dive did not find).
+    for (name, val) in ("mip_lp_solver" => "hipo", "mip_ipm_solver" => "hipo", "run_crossover" => "off",
+                        "mip_heuristic_run_rens" => false, "mip_heuristic_run_rins" => false)
+        set_attribute(M.model, name, val)
+    end
     set_silent(M.model)
     t_solve = @elapsed optimize!(M.model)
 
@@ -235,6 +242,7 @@ function solve_snapshot(year, gap, outdir, files; overrides_file="", changes=Str
         println(io, "META\tt_solve\t", t_solve)
         println(io, "META\tt_solver\t", solve_time(M.model))     # HiGHS solver time only
         if has_values(M.model)
+            println(io, "META\trelative_gap\t", relative_gap(M.model))
             println(io, "META\tobjective\t", repr(objective_value(M.model)))
             tables = ("F_Mult" => M.v.F_Mult, "F_Mult_t" => M.v.F_Mult_t, "Annual_Prod" => M.v.Annual_Prod,
                       "Annual_Res" => M.v.Annual_Res, "TotalCost" => M.v.TotalCost, "TotalGWP" => M.v.TotalGWP,

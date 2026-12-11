@@ -1,0 +1,3086 @@
+{
+ "technologies": [
+  {
+   "id": "CARBON_MINERALIZATION",
+   "name": "Carbon Mineralization",
+   "group": "Carbon capture and storage",
+   "sub": "Capture, use and storage",
+   "label": "Carbon Mineralization"
+  },
+  {
+   "id": "CARBON_TRANSPORT_INJECTION",
+   "name": "Carbon Transport and Injection",
+   "group": "Carbon capture and storage",
+   "sub": "Capture, use and storage",
+   "label": "Carbon Transport and Injection"
+  },
+  {
+   "id": "DAC_HT",
+   "name": "Direct Air Capture at High Temperature",
+   "group": "Carbon capture and storage",
+   "sub": "Capture, use and storage",
+   "label": "Direct Air Capture at High Temperature"
+  },
+  {
+   "id": "DAC_LT",
+   "name": "Direct Air Capture at Low Temperature",
+   "group": "Carbon capture and storage",
+   "sub": "Capture, use and storage",
+   "label": "Direct Air Capture at Low Temperature"
+  },
+  {
+   "id": "CARBON_CAPTURE",
+   "name": "Post-Combustion Carbon Capture",
+   "group": "Carbon capture and storage",
+   "sub": "Capture, use and storage",
+   "label": "Post-Combustion Carbon Capture"
+  },
+  {
+   "id": "CARBON_CAPTURE_AMINES",
+   "name": "Post-Combustion Carbon Capture using Amines",
+   "group": "Carbon capture and storage",
+   "sub": "Capture, use and storage",
+   "label": "Post-Combustion Carbon Capture using Amines"
+  },
+  {
+   "id": "CARBON_CAPTURE_MOF",
+   "name": "Post-Combustion Carbon Capture using MOFs",
+   "group": "Carbon capture and storage",
+   "sub": "Capture, use and storage",
+   "label": "Post-Combustion Carbon Capture using MOFs"
+  },
+  {
+   "id": "CARBON_CAPTURE_MEMBRANES",
+   "name": "Post-Combustion Carbon Capture using Membranes",
+   "group": "Carbon capture and storage",
+   "sub": "Capture, use and storage",
+   "label": "Post-Combustion Carbon Capture using Membranes"
+  },
+  {
+   "id": "HYDRO_DAM",
+   "name": "Hydroelectric Dam",
+   "group": "Electricity",
+   "sub": "Hydro",
+   "label": "Hydroelectric Dam"
+  },
+  {
+   "id": "HYDRO_RIVER",
+   "name": "Hydroelectric Power from River Flow",
+   "group": "Electricity",
+   "sub": "Hydro",
+   "label": "Hydroelectric Power from River Flow"
+  },
+  {
+   "id": "NEW_HYDRO_DAM",
+   "name": "New Hydroelectric Dam",
+   "group": "Electricity",
+   "sub": "Hydro",
+   "label": "New Hydroelectric Dam"
+  },
+  {
+   "id": "NEW_HYDRO_RIVER",
+   "name": "New Hydroelectric Power from River Flow",
+   "group": "Electricity",
+   "sub": "Hydro",
+   "label": "New Hydroelectric Power from River Flow"
+  },
+  {
+   "id": "NUCLEAR",
+   "name": "Nuclear Power Generation",
+   "group": "Electricity",
+   "sub": "Nuclear",
+   "label": "Nuclear Power Generation"
+  },
+  {
+   "id": "PV_GROUND",
+   "name": "Open Ground Photovoltaic Solar Energy",
+   "group": "Electricity",
+   "sub": "Solar PV",
+   "label": "Open Ground Photovoltaic Solar Energy"
+  },
+  {
+   "id": "PV_ROOF",
+   "name": "Slanted-Roof Photovoltaic Solar Energy",
+   "group": "Electricity",
+   "sub": "Solar PV",
+   "label": "Slanted-Roof Photovoltaic Solar Energy"
+  },
+  {
+   "id": "AN_DIG_SI",
+   "name": "Anaerobic Digestion of Sewage Sludge Cogeneration",
+   "group": "Electricity",
+   "sub": "Thermal and other power plants",
+   "label": "Anaerobic Digestion of Sewage Sludge Cogeneration"
+  },
+  {
+   "id": "COAL_US",
+   "name": "Coal Ultra-Supercritical",
+   "group": "Electricity",
+   "sub": "Thermal and other power plants",
+   "label": "Coal Ultra-Supercritical"
+  },
+  {
+   "id": "H2_CCGT",
+   "name": "Combine Cycle Gas Turbine Hydrogen",
+   "group": "Electricity",
+   "sub": "Thermal and other power plants",
+   "label": "Combine Cycle Gas Turbine Hydrogen"
+  },
+  {
+   "id": "CCGT_BIOGAS",
+   "name": "Combined Cycle BioGas Turbine",
+   "group": "Electricity",
+   "sub": "Thermal and other power plants",
+   "label": "Combined Cycle BioGas Turbine"
+  },
+  {
+   "id": "CCGT",
+   "name": "Combined Cycle Gas Turbine",
+   "group": "Electricity",
+   "sub": "Thermal and other power plants",
+   "label": "Combined Cycle Gas Turbine"
+  },
+  {
+   "id": "H2_NG_CCGT",
+   "name": "Combined Cycle Gas Turbine Hydrogen and Natural Gas Mix",
+   "group": "Electricity",
+   "sub": "Thermal and other power plants",
+   "label": "Combined Cycle Gas Turbine Hydrogen and Natural Gas Mix"
+  },
+  {
+   "id": "H2_SNG_CCGT",
+   "name": "Combined Cycle Gas Turbine Hydrogen and Synthetic Natural Gas Mix",
+   "group": "Electricity",
+   "sub": "Thermal and other power plants",
+   "label": "Combined Cycle Gas Turbine Hydrogen and Synthetic Natural Gas Mix"
+  },
+  {
+   "id": "HYDRO_GAS_CHP",
+   "name": "Hydrothermal Gasification with Combined Heat and Power",
+   "group": "Electricity",
+   "sub": "Thermal and other power plants",
+   "label": "Hydrothermal Gasification with Combined Heat and Power"
+  },
+  {
+   "id": "COAL_IGCC",
+   "name": "Integrated Gasification Combined Cycle",
+   "group": "Electricity",
+   "sub": "Thermal and other power plants",
+   "label": "Integrated Gasification Combined Cycle"
+  },
+  {
+   "id": "OCGT_BIOGAS_SMALL",
+   "name": "Open Cycle BioGas Turbine 100 MW",
+   "group": "Electricity",
+   "sub": "Thermal and other power plants",
+   "label": "Open Cycle BioGas Turbine 100 MW"
+  },
+  {
+   "id": "OCGT_BIOGAS_LARGE",
+   "name": "Open Cycle BioGas Turbine 243 MW",
+   "group": "Electricity",
+   "sub": "Thermal and other power plants",
+   "label": "Open Cycle BioGas Turbine 243 MW"
+  },
+  {
+   "id": "OCGT_SMALL",
+   "name": "Open Cycle Gas Turbine 100 MW",
+   "group": "Electricity",
+   "sub": "Thermal and other power plants",
+   "label": "Open Cycle Gas Turbine 100 MW"
+  },
+  {
+   "id": "OCGT_LARGE",
+   "name": "Open Cycle Gas Turbine 243 MW",
+   "group": "Electricity",
+   "sub": "Thermal and other power plants",
+   "label": "Open Cycle Gas Turbine 243 MW"
+  },
+  {
+   "id": "TIDAL",
+   "name": "Tidal power",
+   "group": "Electricity",
+   "sub": "Tidal and geothermal",
+   "label": "Tidal power"
+  },
+  {
+   "id": "NEW_WIND_ONSHORE",
+   "name": "New Wind Energy Onshore",
+   "group": "Electricity",
+   "sub": "Wind",
+   "label": "New Wind Energy Onshore"
+  },
+  {
+   "id": "WIND_OFFSHORE",
+   "name": "Wind Energy Offshore",
+   "group": "Electricity",
+   "sub": "Wind",
+   "label": "Wind Energy Offshore"
+  },
+  {
+   "id": "WIND_ONSHORE",
+   "name": "Wind Energy Onshore",
+   "group": "Electricity",
+   "sub": "Wind",
+   "label": "Wind Energy Onshore"
+  },
+  {
+   "id": "EHV_GRID",
+   "name": "Electric Grid at Extra High Voltage",
+   "group": "Grids and infrastructure",
+   "sub": "Electricity grid",
+   "label": "Electric Grid at Extra High Voltage"
+  },
+  {
+   "id": "HV_GRID",
+   "name": "Electric Grid at High Voltage",
+   "group": "Grids and infrastructure",
+   "sub": "Electricity grid",
+   "label": "Electric Grid at High Voltage"
+  },
+  {
+   "id": "LV_GRID",
+   "name": "Electric Grid at Low Voltage",
+   "group": "Grids and infrastructure",
+   "sub": "Electricity grid",
+   "label": "Electric Grid at Low Voltage"
+  },
+  {
+   "id": "MV_GRID",
+   "name": "Electric Grid at Medium Voltage",
+   "group": "Grids and infrastructure",
+   "sub": "Electricity grid",
+   "label": "Electric Grid at Medium Voltage"
+  },
+  {
+   "id": "H2_COMP_HE",
+   "name": "Hydrogen Compression from High Pressure to Extra High Pressure",
+   "group": "Grids and infrastructure",
+   "sub": "Gas and hydrogen grid",
+   "label": "Hydrogen Compression from High Pressure to Extra High Pressure"
+  },
+  {
+   "id": "H2_COMP_LM",
+   "name": "Hydrogen Compression from Low Pressure to Medium Pressure",
+   "group": "Grids and infrastructure",
+   "sub": "Gas and hydrogen grid",
+   "label": "Hydrogen Compression from Low Pressure to Medium Pressure"
+  },
+  {
+   "id": "H2_COMP_MH",
+   "name": "Hydrogen Compression from Medium Pressure to High Pressure",
+   "group": "Grids and infrastructure",
+   "sub": "Gas and hydrogen grid",
+   "label": "Hydrogen Compression from Medium Pressure to High Pressure"
+  },
+  {
+   "id": "H2_EXP_EH",
+   "name": "Hydrogen Expansion from Extra High Pressure to High Pressure",
+   "group": "Grids and infrastructure",
+   "sub": "Gas and hydrogen grid",
+   "label": "Hydrogen Expansion from Extra High Pressure to High Pressure"
+  },
+  {
+   "id": "H2_EXP_HM",
+   "name": "Hydrogen Expansion from High Pressure to Medium Pressure",
+   "group": "Grids and infrastructure",
+   "sub": "Gas and hydrogen grid",
+   "label": "Hydrogen Expansion from High Pressure to Medium Pressure"
+  },
+  {
+   "id": "H2_EXP_ML",
+   "name": "Hydrogen Expansion from Medium Pressure to Low Pressure",
+   "group": "Grids and infrastructure",
+   "sub": "Gas and hydrogen grid",
+   "label": "Hydrogen Expansion from Medium Pressure to Low Pressure"
+  },
+  {
+   "id": "H2_EXP_EH_COGEN",
+   "name": "Hydrogen Expansion with Cogeneration from Extra High Pressure to High Pressure",
+   "group": "Grids and infrastructure",
+   "sub": "Gas and hydrogen grid",
+   "label": "Hydrogen Expansion with Cogeneration from Extra High Pressure to High Pressure"
+  },
+  {
+   "id": "H2_EXP_HM_COGEN",
+   "name": "Hydrogen Expansion with Cogeneration from High Pressure to Medium Pressure",
+   "group": "Grids and infrastructure",
+   "sub": "Gas and hydrogen grid",
+   "label": "Hydrogen Expansion with Cogeneration from High Pressure to Medium Pressure"
+  },
+  {
+   "id": "H2_EXP_ML_COGEN",
+   "name": "Hydrogen Expansion with Cogeneration from Medium Pressure to Low Pressure",
+   "group": "Grids and infrastructure",
+   "sub": "Gas and hydrogen grid",
+   "label": "Hydrogen Expansion with Cogeneration from Medium Pressure to Low Pressure"
+  },
+  {
+   "id": "EHP_H2_GRID",
+   "name": "Hydrogen Grid at Extra High Pressure",
+   "group": "Grids and infrastructure",
+   "sub": "Gas and hydrogen grid",
+   "label": "Hydrogen Grid at Extra High Pressure"
+  },
+  {
+   "id": "HP_H2_GRID",
+   "name": "Hydrogen Grid at High Pressure",
+   "group": "Grids and infrastructure",
+   "sub": "Gas and hydrogen grid",
+   "label": "Hydrogen Grid at High Pressure"
+  },
+  {
+   "id": "LP_H2_GRID",
+   "name": "Hydrogen Grid at Low Pressure",
+   "group": "Grids and infrastructure",
+   "sub": "Gas and hydrogen grid",
+   "label": "Hydrogen Grid at Low Pressure"
+  },
+  {
+   "id": "MP_H2_GRID",
+   "name": "Hydrogen Grid at Medium Pressure",
+   "group": "Grids and infrastructure",
+   "sub": "Gas and hydrogen grid",
+   "label": "Hydrogen Grid at Medium Pressure"
+  },
+  {
+   "id": "NG_COMP_HE",
+   "name": "Natural Gas Compression from High Pressure to Extra High Pressure",
+   "group": "Grids and infrastructure",
+   "sub": "Gas and hydrogen grid",
+   "label": "Natural Gas Compression from High Pressure to Extra High Pressure"
+  },
+  {
+   "id": "NG_COMP_LM",
+   "name": "Natural Gas Compression from Low Pressure to Medium Pressure",
+   "group": "Grids and infrastructure",
+   "sub": "Gas and hydrogen grid",
+   "label": "Natural Gas Compression from Low Pressure to Medium Pressure"
+  },
+  {
+   "id": "NG_COMP_MH",
+   "name": "Natural Gas Compression from Medium Pressure to High Pressure",
+   "group": "Grids and infrastructure",
+   "sub": "Gas and hydrogen grid",
+   "label": "Natural Gas Compression from Medium Pressure to High Pressure"
+  },
+  {
+   "id": "NG_EXP_EH",
+   "name": "Natural Gas Expansion from Extra High Pressure to High Pressure",
+   "group": "Grids and infrastructure",
+   "sub": "Gas and hydrogen grid",
+   "label": "Natural Gas Expansion from Extra High Pressure to High Pressure"
+  },
+  {
+   "id": "NG_EXP_HM",
+   "name": "Natural Gas Expansion from High Pressure to Medium Pressure",
+   "group": "Grids and infrastructure",
+   "sub": "Gas and hydrogen grid",
+   "label": "Natural Gas Expansion from High Pressure to Medium Pressure"
+  },
+  {
+   "id": "NG_EXP_ML",
+   "name": "Natural Gas Expansion from Medium Pressure to Low Pressure",
+   "group": "Grids and infrastructure",
+   "sub": "Gas and hydrogen grid",
+   "label": "Natural Gas Expansion from Medium Pressure to Low Pressure"
+  },
+  {
+   "id": "NG_EXP_EH_COGEN",
+   "name": "Natural Gas Expansion with Cogeneration from Extra High Pressure to High Pressure",
+   "group": "Grids and infrastructure",
+   "sub": "Gas and hydrogen grid",
+   "label": "Natural Gas Expansion with Cogeneration from Extra High Pressure to High Pressure"
+  },
+  {
+   "id": "NG_EXP_HM_COGEN",
+   "name": "Natural Gas Expansion with Cogeneration from High Pressure to Medium Pressure",
+   "group": "Grids and infrastructure",
+   "sub": "Gas and hydrogen grid",
+   "label": "Natural Gas Expansion with Cogeneration from High Pressure to Medium Pressure"
+  },
+  {
+   "id": "NG_EXP_ML_COGEN",
+   "name": "Natural Gas Expansion with Cogeneration from Medium Pressure to Low Pressure",
+   "group": "Grids and infrastructure",
+   "sub": "Gas and hydrogen grid",
+   "label": "Natural Gas Expansion with Cogeneration from Medium Pressure to Low Pressure"
+  },
+  {
+   "id": "EHP_NG_GRID",
+   "name": "Natural Gas Grid at Extra High Pressure",
+   "group": "Grids and infrastructure",
+   "sub": "Gas and hydrogen grid",
+   "label": "Natural Gas Grid at Extra High Pressure"
+  },
+  {
+   "id": "HP_NG_GRID",
+   "name": "Natural Gas Grid at High Pressure",
+   "group": "Grids and infrastructure",
+   "sub": "Gas and hydrogen grid",
+   "label": "Natural Gas Grid at High Pressure"
+  },
+  {
+   "id": "LP_NG_GRID",
+   "name": "Natural Gas Grid at Low Pressure",
+   "group": "Grids and infrastructure",
+   "sub": "Gas and hydrogen grid",
+   "label": "Natural Gas Grid at Low Pressure"
+  },
+  {
+   "id": "MP_NG_GRID",
+   "name": "Natural Gas Grid at Medium Pressure",
+   "group": "Grids and infrastructure",
+   "sub": "Gas and hydrogen grid",
+   "label": "Natural Gas Grid at Medium Pressure"
+  },
+  {
+   "id": "SNG_COMP_HE",
+   "name": "Synthetic Natural Gas Compression from High Pressure to Extra High Pressure",
+   "group": "Grids and infrastructure",
+   "sub": "Gas and hydrogen grid",
+   "label": "Synthetic Natural Gas Compression from High Pressure to Extra High Pressure"
+  },
+  {
+   "id": "SNG_COMP_LM",
+   "name": "Synthetic Natural Gas Compression from Low Pressure to Medium Pressure",
+   "group": "Grids and infrastructure",
+   "sub": "Gas and hydrogen grid",
+   "label": "Synthetic Natural Gas Compression from Low Pressure to Medium Pressure"
+  },
+  {
+   "id": "SNG_COMP_MH",
+   "name": "Synthetic Natural Gas Compression from Medium Pressure to High Pressure",
+   "group": "Grids and infrastructure",
+   "sub": "Gas and hydrogen grid",
+   "label": "Synthetic Natural Gas Compression from Medium Pressure to High Pressure"
+  },
+  {
+   "id": "SNG_EXP_EH",
+   "name": "Synthetic Natural Gas Expansion from Extra High Pressure to High Pressure",
+   "group": "Grids and infrastructure",
+   "sub": "Gas and hydrogen grid",
+   "label": "Synthetic Natural Gas Expansion from Extra High Pressure to High Pressure"
+  },
+  {
+   "id": "SNG_EXP_HM",
+   "name": "Synthetic Natural Gas Expansion from High Pressure to Medium Pressure",
+   "group": "Grids and infrastructure",
+   "sub": "Gas and hydrogen grid",
+   "label": "Synthetic Natural Gas Expansion from High Pressure to Medium Pressure"
+  },
+  {
+   "id": "SNG_EXP_ML",
+   "name": "Synthetic Natural Gas Expansion from Medium Pressure to Low Pressure",
+   "group": "Grids and infrastructure",
+   "sub": "Gas and hydrogen grid",
+   "label": "Synthetic Natural Gas Expansion from Medium Pressure to Low Pressure"
+  },
+  {
+   "id": "SNG_EXP_EH_COGEN",
+   "name": "Synthetic Natural Gas Expansion with Cogeneration from Extra High Pressure to High Pressure",
+   "group": "Grids and infrastructure",
+   "sub": "Gas and hydrogen grid",
+   "label": "Synthetic Natural Gas Expansion with Cogeneration from Extra High Pressure to High Pressure"
+  },
+  {
+   "id": "SNG_EXP_HM_COGEN",
+   "name": "Synthetic Natural Gas Expansion with Cogeneration from High Pressure to Medium Pressure",
+   "group": "Grids and infrastructure",
+   "sub": "Gas and hydrogen grid",
+   "label": "Synthetic Natural Gas Expansion with Cogeneration from High Pressure to Medium Pressure"
+  },
+  {
+   "id": "SNG_EXP_ML_COGEN",
+   "name": "Synthetic Natural Gas Expansion with Cogeneration from Medium Pressure to Low Pressure",
+   "group": "Grids and infrastructure",
+   "sub": "Gas and hydrogen grid",
+   "label": "Synthetic Natural Gas Expansion with Cogeneration from Medium Pressure to Low Pressure"
+  },
+  {
+   "id": "ALKALINE_ELECTROLYSIS",
+   "name": "Alkaline Electrolysis",
+   "group": "Grids and infrastructure",
+   "sub": "Other infrastructure",
+   "label": "Alkaline Electrolysis"
+  },
+  {
+   "id": "AN_DIG",
+   "name": "Anaerobic Digestion of Sewage Sludge",
+   "group": "Grids and infrastructure",
+   "sub": "Other infrastructure",
+   "label": "Anaerobic Digestion of Sewage Sludge"
+  },
+  {
+   "id": "ATR",
+   "name": "Auto-Thermal Reforming",
+   "group": "Grids and infrastructure",
+   "sub": "Other infrastructure",
+   "label": "Auto-Thermal Reforming"
+  },
+  {
+   "id": "BATTERY",
+   "name": "Battery Energy Storage",
+   "group": "Grids and infrastructure",
+   "sub": "Other infrastructure",
+   "label": "Battery Energy Storage"
+  },
+  {
+   "id": "FT",
+   "name": "BioDiesel Production via Fischer-Tropsch Synthesis",
+   "group": "Grids and infrastructure",
+   "sub": "Other infrastructure",
+   "label": "BioDiesel Production via Fischer-Tropsch Synthesis"
+  },
+  {
+   "id": "BIOGAS_BIOMETHANE",
+   "name": "Biomass to Biomethane",
+   "group": "Grids and infrastructure",
+   "sub": "Other infrastructure",
+   "label": "Biomass to Biomethane"
+  },
+  {
+   "id": "BIOETHANOL_TO_BIOJETFUELS",
+   "name": "Conversion of BioEthanol to Jet Fuels",
+   "group": "Grids and infrastructure",
+   "sub": "Other infrastructure",
+   "label": "Conversion of BioEthanol to Jet Fuels"
+  },
+  {
+   "id": "BIOMETHANOL_TO_AROMATICS",
+   "name": "Conversion of BioMethanol to Aromatic Compounds",
+   "group": "Grids and infrastructure",
+   "sub": "Other infrastructure",
+   "label": "Conversion of BioMethanol to Aromatic Compounds"
+  },
+  {
+   "id": "BIOMETHANOL_TO_OLEFINS",
+   "name": "Conversion of BioMethanol to Olefinic Compounds",
+   "group": "Grids and infrastructure",
+   "sub": "Other infrastructure",
+   "label": "Conversion of BioMethanol to Olefinic Compounds"
+  },
+  {
+   "id": "CO2_TO_DIESEL",
+   "name": "Conversion of CO2 to Diesel",
+   "group": "Grids and infrastructure",
+   "sub": "Other infrastructure",
+   "label": "Conversion of CO2 to Diesel"
+  },
+  {
+   "id": "CO2_TO_JETFUELS",
+   "name": "Conversion of CO2 to Jet Fuels",
+   "group": "Grids and infrastructure",
+   "sub": "Other infrastructure",
+   "label": "Conversion of CO2 to Jet Fuels"
+  },
+  {
+   "id": "CROPS_TO_ETHANOL",
+   "name": "Conversion of Crops to Ethanol",
+   "group": "Grids and infrastructure",
+   "sub": "Other infrastructure",
+   "label": "Conversion of Crops to Ethanol"
+  },
+  {
+   "id": "CROPS_TO_JETFUELS",
+   "name": "Conversion of Crops to Jet Fuels",
+   "group": "Grids and infrastructure",
+   "sub": "Other infrastructure",
+   "label": "Conversion of Crops to Jet Fuels"
+  },
+  {
+   "id": "ETHANE_TO_ETHYLENE",
+   "name": "Conversion of Ethane to Ethylene",
+   "group": "Grids and infrastructure",
+   "sub": "Other infrastructure",
+   "label": "Conversion of Ethane to Ethylene"
+  },
+  {
+   "id": "ETHANOL_TO_JETFUELS",
+   "name": "Conversion of Ethanol to Jet Fuels",
+   "group": "Grids and infrastructure",
+   "sub": "Other infrastructure",
+   "label": "Conversion of Ethanol to Jet Fuels"
+  },
+  {
+   "id": "METHANOL_TO_AROMATICS",
+   "name": "Conversion of Methanol to Aromatic Compounds",
+   "group": "Grids and infrastructure",
+   "sub": "Other infrastructure",
+   "label": "Conversion of Methanol to Aromatic Compounds"
+  },
+  {
+   "id": "METHANOL_TO_OLEFINS",
+   "name": "Conversion of Methanol to Olefinic Compounds",
+   "group": "Grids and infrastructure",
+   "sub": "Other infrastructure",
+   "label": "Conversion of Methanol to Olefinic Compounds"
+  },
+  {
+   "id": "DHN",
+   "name": "District Heating Network",
+   "group": "Grids and infrastructure",
+   "sub": "Other infrastructure",
+   "label": "District Heating Network"
+  },
+  {
+   "id": "ETHANE_CRACKING",
+   "name": "Ethane Cracking Process",
+   "group": "Grids and infrastructure",
+   "sub": "Other infrastructure",
+   "label": "Ethane Cracking Process"
+  },
+  {
+   "id": "GASIFICATION_H2",
+   "name": "Hydrogen Production via Gasification",
+   "group": "Grids and infrastructure",
+   "sub": "Other infrastructure",
+   "label": "Hydrogen Production via Gasification"
+  },
+  {
+   "id": "COAL_GAS_H2_ADV",
+   "name": "Hydrogen from Advanced Coal Gasification",
+   "group": "Grids and infrastructure",
+   "sub": "Other infrastructure",
+   "label": "Hydrogen from Advanced Coal Gasification"
+  },
+  {
+   "id": "BIOMASS_GAS_EF_H2",
+   "name": "Hydrogen from Biomass Gasification Entrained Flow",
+   "group": "Grids and infrastructure",
+   "sub": "Other infrastructure",
+   "label": "Hydrogen from Biomass Gasification Entrained Flow"
+  },
+  {
+   "id": "BIOMASS_GAS_FB_H2",
+   "name": "Hydrogen from Biomass Gasification Fuidized Bed",
+   "group": "Grids and infrastructure",
+   "sub": "Other infrastructure",
+   "label": "Hydrogen from Biomass Gasification Fuidized Bed"
+  },
+  {
+   "id": "COAL_GAS_H2",
+   "name": "Hydrogen from Coal Gasification",
+   "group": "Grids and infrastructure",
+   "sub": "Other infrastructure",
+   "label": "Hydrogen from Coal Gasification"
+  },
+  {
+   "id": "HYDRO_GAS",
+   "name": "Hydrothermal Gasification",
+   "group": "Grids and infrastructure",
+   "sub": "Other infrastructure",
+   "label": "Hydrothermal Gasification"
+  },
+  {
+   "id": "SMART_PROCESS",
+   "name": "Implementation of SMART Process from ethylbenzene to styrene",
+   "group": "Grids and infrastructure",
+   "sub": "Other infrastructure",
+   "label": "Implementation of SMART Process from ethylbenzene to styrene"
+  },
+  {
+   "id": "LT_DEC_WH",
+   "name": "Low Temperature Decentralized Waste Heat",
+   "group": "Grids and infrastructure",
+   "sub": "Other infrastructure",
+   "label": "Low Temperature Decentralized Waste Heat"
+  },
+  {
+   "id": "METHANATION",
+   "name": "Methanation Process",
+   "group": "Grids and infrastructure",
+   "sub": "Other infrastructure",
+   "label": "Methanation Process"
+  },
+  {
+   "id": "NG_REFORMING",
+   "name": "Natural Gas Reforming",
+   "group": "Grids and infrastructure",
+   "sub": "Other infrastructure",
+   "label": "Natural Gas Reforming"
+  },
+  {
+   "id": "METATHESIS_PROPYLENE",
+   "name": "Propylene Production via Metathesis",
+   "group": "Grids and infrastructure",
+   "sub": "Other infrastructure",
+   "label": "Propylene Production via Metathesis"
+  },
+  {
+   "id": "PEM_ELECTROLYSIS",
+   "name": "Proton Exchange Membrane Electrolysis",
+   "group": "Grids and infrastructure",
+   "sub": "Other infrastructure",
+   "label": "Proton Exchange Membrane Electrolysis"
+  },
+  {
+   "id": "PYROLYSIS",
+   "name": "Pyrolysis Process",
+   "group": "Grids and infrastructure",
+   "sub": "Other infrastructure",
+   "label": "Pyrolysis Process"
+  },
+  {
+   "id": "SOEC_ELECTROLYSIS",
+   "name": "Solid Oxide Electrolysis Cell Electrolysis",
+   "group": "Grids and infrastructure",
+   "sub": "Other infrastructure",
+   "label": "Solid Oxide Electrolysis Cell Electrolysis"
+  },
+  {
+   "id": "SMR",
+   "name": "Steam Methane Reforming",
+   "group": "Grids and infrastructure",
+   "sub": "Other infrastructure",
+   "label": "Steam Methane Reforming"
+  },
+  {
+   "id": "GASIFICATION_SNG",
+   "name": "Synthetic Natural Gas Production via Gasification",
+   "group": "Grids and infrastructure",
+   "sub": "Other infrastructure",
+   "label": "Synthetic Natural Gas Production via Gasification"
+  },
+  {
+   "id": "SNG_REFORMING",
+   "name": "Synthetic Natural Gas Reforming",
+   "group": "Grids and infrastructure",
+   "sub": "Other infrastructure",
+   "label": "Synthetic Natural Gas Reforming"
+  },
+  {
+   "id": "TRAFO_EH",
+   "name": "Extra High to High Voltage Transformer",
+   "group": "Grids and infrastructure",
+   "sub": "Transformers and grids",
+   "label": "Extra High to High Voltage Transformer"
+  },
+  {
+   "id": "TRAFO_HE",
+   "name": "High to Extra High Voltage Transformer",
+   "group": "Grids and infrastructure",
+   "sub": "Transformers and grids",
+   "label": "High to Extra High Voltage Transformer"
+  },
+  {
+   "id": "TRAFO_HM",
+   "name": "High to Medium Voltage Transformer",
+   "group": "Grids and infrastructure",
+   "sub": "Transformers and grids",
+   "label": "High to Medium Voltage Transformer"
+  },
+  {
+   "id": "TRAFO_LM",
+   "name": "Low to Medium Voltage Transformer",
+   "group": "Grids and infrastructure",
+   "sub": "Transformers and grids",
+   "label": "Low to Medium Voltage Transformer"
+  },
+  {
+   "id": "TRAFO_MH",
+   "name": "Medium to High Voltage Transformer",
+   "group": "Grids and infrastructure",
+   "sub": "Transformers and grids",
+   "label": "Medium to High Voltage Transformer"
+  },
+  {
+   "id": "TRAFO_ML",
+   "name": "Medium to Low Voltage Transformer",
+   "group": "Grids and infrastructure",
+   "sub": "Transformers and grids",
+   "label": "Medium to Low Voltage Transformer"
+  },
+  {
+   "id": "IND_BOILER_BIOGAS",
+   "name": "Industrial Boiler with BioGas Combustion",
+   "group": "Heat",
+   "sub": "High temperature (industry)",
+   "label": "Industrial Boiler with BioGas Combustion"
+  },
+  {
+   "id": "IND_BOILER_BIOOIL",
+   "name": "Industrial Boiler with BioOil Combustion",
+   "group": "Heat",
+   "sub": "High temperature (industry)",
+   "label": "Industrial Boiler with BioOil Combustion"
+  },
+  {
+   "id": "IND_BOILER_COAL",
+   "name": "Industrial Boiler with Coal Combustion",
+   "group": "Heat",
+   "sub": "High temperature (industry)",
+   "label": "Industrial Boiler with Coal Combustion"
+  },
+  {
+   "id": "IND_BOILER_GAS",
+   "name": "Industrial Boiler with Gas Combustion",
+   "group": "Heat",
+   "sub": "High temperature (industry)",
+   "label": "Industrial Boiler with Gas Combustion"
+  },
+  {
+   "id": "IND_BOILER_OIL",
+   "name": "Industrial Boiler with Oil Combustion",
+   "group": "Heat",
+   "sub": "High temperature (industry)",
+   "label": "Industrial Boiler with Oil Combustion"
+  },
+  {
+   "id": "IND_BOILER_WASTE",
+   "name": "Industrial Boiler with Waste Combustion",
+   "group": "Heat",
+   "sub": "High temperature (industry)",
+   "label": "Industrial Boiler with Waste Combustion"
+  },
+  {
+   "id": "IND_BOILER_WOOD",
+   "name": "Industrial Boiler with Wood Combustion",
+   "group": "Heat",
+   "sub": "High temperature (industry)",
+   "label": "Industrial Boiler with Wood Combustion"
+  },
+  {
+   "id": "IND_COGEN_WASTE",
+   "name": "Industrial Cogeneration using Waste Combustion",
+   "group": "Heat",
+   "sub": "High temperature (industry)",
+   "label": "Industrial Cogeneration using Waste Combustion"
+  },
+  {
+   "id": "IND_COGEN_BIOGAS",
+   "name": "Industrial Cogeneration with BioGas Combustion",
+   "group": "Heat",
+   "sub": "High temperature (industry)",
+   "label": "Industrial Cogeneration with BioGas Combustion"
+  },
+  {
+   "id": "IND_COGEN_GAS",
+   "name": "Industrial Cogeneration with Gas Combustion",
+   "group": "Heat",
+   "sub": "High temperature (industry)",
+   "label": "Industrial Cogeneration with Gas Combustion"
+  },
+  {
+   "id": "IND_COGEN_WOOD",
+   "name": "Industrial Cogeneration with Wood Combustion",
+   "group": "Heat",
+   "sub": "High temperature (industry)",
+   "label": "Industrial Cogeneration with Wood Combustion"
+  },
+  {
+   "id": "IND_DIRECT_ELEC",
+   "name": "Industrial Direct Electricity Usage",
+   "group": "Heat",
+   "sub": "High temperature (industry)",
+   "label": "Industrial Direct Electricity Usage"
+  },
+  {
+   "id": "AFC",
+   "name": "Alkaline Fuel Cell",
+   "group": "Heat",
+   "sub": "Low temperature, decentralised",
+   "label": "Alkaline Fuel Cell"
+  },
+  {
+   "id": "DEC_BOILER_BIOGAS",
+   "name": "Decentralized Boiler with BioGas Combustion",
+   "group": "Heat",
+   "sub": "Low temperature, decentralised",
+   "label": "Decentralized Boiler with BioGas Combustion"
+  },
+  {
+   "id": "DEC_BOILER_BIOOIL",
+   "name": "Decentralized Boiler with BioOil Combustion",
+   "group": "Heat",
+   "sub": "Low temperature, decentralised",
+   "label": "Decentralized Boiler with BioOil Combustion"
+  },
+  {
+   "id": "DEC_BOILER_GAS",
+   "name": "Decentralized Boiler with Gas Combustion",
+   "group": "Heat",
+   "sub": "Low temperature, decentralised",
+   "label": "Decentralized Boiler with Gas Combustion"
+  },
+  {
+   "id": "DEC_BOILER_OIL",
+   "name": "Decentralized Boiler with Oil Combustion",
+   "group": "Heat",
+   "sub": "Low temperature, decentralised",
+   "label": "Decentralized Boiler with Oil Combustion"
+  },
+  {
+   "id": "DEC_BOILER_WOOD",
+   "name": "Decentralized Boiler with Wood Combustion",
+   "group": "Heat",
+   "sub": "Low temperature, decentralised",
+   "label": "Decentralized Boiler with Wood Combustion"
+  },
+  {
+   "id": "DEC_COGEN_BIOGAS",
+   "name": "Decentralized Cogeneration with BioGas Combustion",
+   "group": "Heat",
+   "sub": "Low temperature, decentralised",
+   "label": "Decentralized Cogeneration with BioGas Combustion"
+  },
+  {
+   "id": "DEC_COGEN_BIOOIL",
+   "name": "Decentralized Cogeneration with BioOil Combustion",
+   "group": "Heat",
+   "sub": "Low temperature, decentralised",
+   "label": "Decentralized Cogeneration with BioOil Combustion"
+  },
+  {
+   "id": "DEC_COGEN_GAS",
+   "name": "Decentralized Cogeneration with Gas Combustion",
+   "group": "Heat",
+   "sub": "Low temperature, decentralised",
+   "label": "Decentralized Cogeneration with Gas Combustion"
+  },
+  {
+   "id": "DEC_ADVCOGEN_H2",
+   "name": "Decentralized Cogeneration with Hydrogen",
+   "group": "Heat",
+   "sub": "Low temperature, decentralised",
+   "label": "Decentralized Cogeneration with Hydrogen"
+  },
+  {
+   "id": "DEC_COGEN_OIL",
+   "name": "Decentralized Cogeneration with Oil Combustion",
+   "group": "Heat",
+   "sub": "Low temperature, decentralised",
+   "label": "Decentralized Cogeneration with Oil Combustion"
+  },
+  {
+   "id": "DEC_COGEN_WOOD",
+   "name": "Decentralized Cogeneration with Wood Combustion",
+   "group": "Heat",
+   "sub": "Low temperature, decentralised",
+   "label": "Decentralized Cogeneration with Wood Combustion"
+  },
+  {
+   "id": "DEC_DIRECT_ELEC",
+   "name": "Decentralized Direct Electricity",
+   "group": "Heat",
+   "sub": "Low temperature, decentralised",
+   "label": "Decentralized Direct Electricity"
+  },
+  {
+   "id": "DEC_RENOVATION",
+   "name": "Decentralized Energy System Renovation",
+   "group": "Heat",
+   "sub": "Low temperature, decentralised",
+   "label": "Decentralized Energy System Renovation"
+  },
+  {
+   "id": "DEC_HP_ELEC",
+   "name": "Decentralized Heat Pump Electricity",
+   "group": "Heat",
+   "sub": "Low temperature, decentralised",
+   "label": "Decentralized Heat Pump Electricity"
+  },
+  {
+   "id": "DEC_SOLAR",
+   "name": "Decentralized Solar Thermal",
+   "group": "Heat",
+   "sub": "Low temperature, decentralised",
+   "label": "Decentralized Solar Thermal"
+  },
+  {
+   "id": "PAFC",
+   "name": "Phosphoric Acid Fuel Cell",
+   "group": "Heat",
+   "sub": "Low temperature, decentralised",
+   "label": "Phosphoric Acid Fuel Cell"
+  },
+  {
+   "id": "PEMFC",
+   "name": "Proton Exchange Membrane Fuel Cell",
+   "group": "Heat",
+   "sub": "Low temperature, decentralised",
+   "label": "Proton Exchange Membrane Fuel Cell"
+  },
+  {
+   "id": "SOFC",
+   "name": "Solid Oxide Fuel Cell",
+   "group": "Heat",
+   "sub": "Low temperature, decentralised",
+   "label": "Solid Oxide Fuel Cell"
+  },
+  {
+   "id": "DHN_BOILER_BIOGAS",
+   "name": "District Heating Network Boiler with BioGas Combustion",
+   "group": "Heat",
+   "sub": "Low temperature, district heating",
+   "label": "District Heating Network Boiler with BioGas Combustion"
+  },
+  {
+   "id": "DHN_BOILER_BIOOIL",
+   "name": "District Heating Network Boiler with BioOil Combustion",
+   "group": "Heat",
+   "sub": "Low temperature, district heating",
+   "label": "District Heating Network Boiler with BioOil Combustion"
+  },
+  {
+   "id": "DHN_BOILER_GAS",
+   "name": "District Heating Network Boiler with Gas Combustion",
+   "group": "Heat",
+   "sub": "Low temperature, district heating",
+   "label": "District Heating Network Boiler with Gas Combustion"
+  },
+  {
+   "id": "DHN_BOILER_OIL",
+   "name": "District Heating Network Boiler with Oil Combustion",
+   "group": "Heat",
+   "sub": "Low temperature, district heating",
+   "label": "District Heating Network Boiler with Oil Combustion"
+  },
+  {
+   "id": "DHN_BOILER_WOOD",
+   "name": "District Heating Network Boiler with Wood Combustion",
+   "group": "Heat",
+   "sub": "Low temperature, district heating",
+   "label": "District Heating Network Boiler with Wood Combustion"
+  },
+  {
+   "id": "DHN_COGEN_BIOGAS",
+   "name": "District Heating Network Cogeneration with BioGas Combustion",
+   "group": "Heat",
+   "sub": "Low temperature, district heating",
+   "label": "District Heating Network Cogeneration with BioGas Combustion"
+  },
+  {
+   "id": "DHN_COGEN_GAS",
+   "name": "District Heating Network Cogeneration with Gas Combustion",
+   "group": "Heat",
+   "sub": "Low temperature, district heating",
+   "label": "District Heating Network Cogeneration with Gas Combustion"
+  },
+  {
+   "id": "DHN_COGEN_WASTE",
+   "name": "District Heating Network Cogeneration with Waste Combustion",
+   "group": "Heat",
+   "sub": "Low temperature, district heating",
+   "label": "District Heating Network Cogeneration with Waste Combustion"
+  },
+  {
+   "id": "DHN_COGEN_WOOD",
+   "name": "District Heating Network Cogeneration with Wood Combustion",
+   "group": "Heat",
+   "sub": "Low temperature, district heating",
+   "label": "District Heating Network Cogeneration with Wood Combustion"
+  },
+  {
+   "id": "DHN_DEEP_GEO",
+   "name": "District Heating Network with Deep Geothermal Heat",
+   "group": "Heat",
+   "sub": "Low temperature, district heating",
+   "label": "District Heating Network with Deep Geothermal Heat"
+  },
+  {
+   "id": "DHN_HP_ELEC",
+   "name": "District Heating Network with Heat Pump Electricity",
+   "group": "Heat",
+   "sub": "Low temperature, district heating",
+   "label": "District Heating Network with Heat Pump Electricity"
+  },
+  {
+   "id": "BIOMETHANOL_CARBONYLATION",
+   "name": "BioMethanol Cabonylation Process",
+   "group": "Industry and materials",
+   "sub": "Acetic Acid",
+   "label": "BioMethanol Cabonylation Process"
+  },
+  {
+   "id": "ETHANE_OXIDATION",
+   "name": "Ethane Oxidation Process",
+   "group": "Industry and materials",
+   "sub": "Acetic Acid",
+   "label": "Ethane Oxidation Process"
+  },
+  {
+   "id": "METHANOL_CARBONYLATION",
+   "name": "Methanol Cabonylation Process",
+   "group": "Industry and materials",
+   "sub": "Acetic Acid",
+   "label": "Methanol Cabonylation Process"
+  },
+  {
+   "id": "CUMENE_PROCESS",
+   "name": "Cumene Production Process",
+   "group": "Industry and materials",
+   "sub": "Acetone",
+   "label": "Cumene Production Process"
+  },
+  {
+   "id": "BIOMETHANOL_FT",
+   "name": "BioMethanol Synthesis via Fischer-Tropsch Process",
+   "group": "Industry and materials",
+   "sub": "Bio Methanol",
+   "label": "BioMethanol Synthesis via Fischer-Tropsch Process"
+  },
+  {
+   "id": "BIOMETHANE_TO_BIOMETHANOL",
+   "name": "Conversion of BioMethane to Methanol",
+   "group": "Industry and materials",
+   "sub": "Bio Methanol",
+   "label": "Conversion of BioMethane to Methanol"
+  },
+  {
+   "id": "WOOD_METHANOL",
+   "name": "Conversion of Wood to Methanol",
+   "group": "Industry and materials",
+   "sub": "Bio Methanol",
+   "label": "Conversion of Wood to Methanol"
+  },
+  {
+   "id": "CO2_METHANOL",
+   "name": "Conversion of CO2 to Methanol",
+   "group": "Industry and materials",
+   "sub": "Methanol",
+   "label": "Conversion of CO2 to Methanol"
+  },
+  {
+   "id": "METHANE_TO_METHANOL",
+   "name": "Conversion of Methane to Methanol",
+   "group": "Industry and materials",
+   "sub": "Methanol",
+   "label": "Conversion of Methane to Methanol"
+  },
+  {
+   "id": "METHANOL_FT",
+   "name": "Methanol Synthesis via Fischer-Tropsch Process",
+   "group": "Industry and materials",
+   "sub": "Methanol",
+   "label": "Methanol Synthesis via Fischer-Tropsch Process"
+  },
+  {
+   "id": "ETHYLENE_POLYMERIZATION",
+   "name": "Ethylene Polymerization",
+   "group": "Industry and materials",
+   "sub": "Pe",
+   "label": "Ethylene Polymerization"
+  },
+  {
+   "id": "STYRENE_POLYMERIZATION",
+   "name": "Styrene Polymerization Process",
+   "group": "Industry and materials",
+   "sub": "Ps",
+   "label": "Styrene Polymerization Process"
+  },
+  {
+   "id": "TRAIN_FREIGHT_DIESEL_ELD",
+   "name": "Diesel-Powered Freight Train, extra-long distance",
+   "group": "Mobility, freight",
+   "sub": "Extra-long distance",
+   "label": "Diesel-Powered Freight Train, extra-long distance"
+  },
+  {
+   "id": "SEMI_LH_DIESEL_ELD",
+   "name": "Diesel-Powered Long Distance Semi-trailer truck, extra-long distance",
+   "group": "Mobility, freight",
+   "sub": "Extra-long distance",
+   "label": "Diesel-Powered Long Distance Semi-trailer truck, extra-long distance"
+  },
+  {
+   "id": "BULK_CARRIER_ELD",
+   "name": "Oil-Powered Bulk Carrier Ship, extra-long distance",
+   "group": "Mobility, freight",
+   "sub": "Extra-long distance",
+   "label": "Oil-Powered Bulk Carrier Ship, extra-long distance"
+  },
+  {
+   "id": "CONTAINER_ELD",
+   "name": "Oil-Powered Container Ship, extra-long distance",
+   "group": "Mobility, freight",
+   "sub": "Extra-long distance",
+   "label": "Oil-Powered Container Ship, extra-long distance"
+  },
+  {
+   "id": "OIL_TANKER_ELD",
+   "name": "Oil-Powered Oil Tanker Ship, extra-long distance",
+   "group": "Mobility, freight",
+   "sub": "Extra-long distance",
+   "label": "Oil-Powered Oil Tanker Ship, extra-long distance"
+  },
+  {
+   "id": "PLANE_FREIGHT_ELD",
+   "name": "Plane Freight, extra-long distance",
+   "group": "Mobility, freight",
+   "sub": "Extra-long distance",
+   "label": "Plane Freight, extra-long distance"
+  },
+  {
+   "id": "TRAIN_FREIGHT_DIESEL_LD",
+   "name": "Diesel-Powered Freight Train, long distance",
+   "group": "Mobility, freight",
+   "sub": "Long distance",
+   "label": "Diesel-Powered Freight Train, long distance"
+  },
+  {
+   "id": "SEMI_LH_DIESEL_LD",
+   "name": "Diesel-Powered Long Distance Semi-trailer truck, long distance",
+   "group": "Mobility, freight",
+   "sub": "Long distance",
+   "label": "Diesel-Powered Long Distance Semi-trailer truck, long distance"
+  },
+  {
+   "id": "TRUCK_LH_DIESEL_LD",
+   "name": "Diesel-Powered Long Distance Truck, long distance",
+   "group": "Mobility, freight",
+   "sub": "Long distance",
+   "label": "Diesel-Powered Long Distance Truck, long distance"
+  },
+  {
+   "id": "TRUCK_LH_GASOLINE_LD",
+   "name": "Gasoline-Powered Long Distance Truck, long distance",
+   "group": "Mobility, freight",
+   "sub": "Long distance",
+   "label": "Gasoline-Powered Long Distance Truck, long distance"
+  },
+  {
+   "id": "LCV_DIESEL_MD",
+   "name": "Diesel-Powered Light Commercial Vehicle, medium distance",
+   "group": "Mobility, freight",
+   "sub": "Medium distance",
+   "label": "Diesel-Powered Light Commercial Vehicle, medium distance"
+  },
+  {
+   "id": "SEMI_SH_DIESEL_MD",
+   "name": "Diesel-Powered Short Distance Semi-trailer truck, medium distance",
+   "group": "Mobility, freight",
+   "sub": "Medium distance",
+   "label": "Diesel-Powered Short Distance Semi-trailer truck, medium distance"
+  },
+  {
+   "id": "TRUCK_SH_DIESEL_MD",
+   "name": "Diesel-Powered Short Distance Truck, medium distance",
+   "group": "Mobility, freight",
+   "sub": "Medium distance",
+   "label": "Diesel-Powered Short Distance Truck, medium distance"
+  },
+  {
+   "id": "LCV_GASOLINE_MD",
+   "name": "Gasoline-Powered Light Commercial Vehicle, medium distance",
+   "group": "Mobility, freight",
+   "sub": "Medium distance",
+   "label": "Gasoline-Powered Light Commercial Vehicle, medium distance"
+  },
+  {
+   "id": "TRUCK_SH_GASOLINE_MD",
+   "name": "Gasoline-Powered Short Distance Truck, medium distance",
+   "group": "Mobility, freight",
+   "sub": "Medium distance",
+   "label": "Gasoline-Powered Short Distance Truck, medium distance"
+  },
+  {
+   "id": "LCV_PROPANE_MD",
+   "name": "Propane-Powered Light Commercial Vehicle, medium distance",
+   "group": "Mobility, freight",
+   "sub": "Medium distance",
+   "label": "Propane-Powered Light Commercial Vehicle, medium distance"
+  },
+  {
+   "id": "LCV_DIESEL_SD",
+   "name": "Diesel-Powered Light Commercial Vehicle, short distance",
+   "group": "Mobility, freight",
+   "sub": "Short distance",
+   "label": "Diesel-Powered Light Commercial Vehicle, short distance"
+  },
+  {
+   "id": "TRUCK_SH_DIESEL_SD",
+   "name": "Diesel-Powered Short Distance Truck, short distance",
+   "group": "Mobility, freight",
+   "sub": "Short distance",
+   "label": "Diesel-Powered Short Distance Truck, short distance"
+  },
+  {
+   "id": "LCV_GASOLINE_SD",
+   "name": "Gasoline-Powered Light Commercial Vehicle, short distance",
+   "group": "Mobility, freight",
+   "sub": "Short distance",
+   "label": "Gasoline-Powered Light Commercial Vehicle, short distance"
+  },
+  {
+   "id": "TRUCK_SH_GASOLINE_SD",
+   "name": "Gasoline-Powered Short Distance Truck, short distance",
+   "group": "Mobility, freight",
+   "sub": "Short distance",
+   "label": "Gasoline-Powered Short Distance Truck, short distance"
+  },
+  {
+   "id": "LCV_PROPANE_SD",
+   "name": "Propane-Powered Light Commercial Vehicle, short distance",
+   "group": "Mobility, freight",
+   "sub": "Short distance",
+   "label": "Propane-Powered Light Commercial Vehicle, short distance"
+  },
+  {
+   "id": "CAR_DIESEL_LD",
+   "name": "Diesel-Powered Car, long distance",
+   "group": "Mobility, private passenger",
+   "sub": "Long distance",
+   "label": "Diesel-Powered Car, long distance"
+  },
+  {
+   "id": "SUV_DIESEL_LD",
+   "name": "Diesel-Powered Sport Utility Vehicle, long distance",
+   "group": "Mobility, private passenger",
+   "sub": "Long distance",
+   "label": "Diesel-Powered Sport Utility Vehicle, long distance"
+  },
+  {
+   "id": "CAR_EV_LD",
+   "name": "Electric-Powered Car, long distance",
+   "group": "Mobility, private passenger",
+   "sub": "Long distance",
+   "label": "Electric-Powered Car, long distance"
+  },
+  {
+   "id": "SUV_EV_LD",
+   "name": "Electric-Powered Sport Utility Vehicle, long distance",
+   "group": "Mobility, private passenger",
+   "sub": "Long distance",
+   "label": "Electric-Powered Sport Utility Vehicle, long distance"
+  },
+  {
+   "id": "SUV_HY_GASOLINE_LD",
+   "name": "Gasoline Hybrid Sport Utility Vehicle, long distance",
+   "group": "Mobility, private passenger",
+   "sub": "Long distance",
+   "label": "Gasoline Hybrid Sport Utility Vehicle, long distance"
+  },
+  {
+   "id": "CAR_GASOLINE_LD",
+   "name": "Gasoline-Powered Car, long distance",
+   "group": "Mobility, private passenger",
+   "sub": "Long distance",
+   "label": "Gasoline-Powered Car, long distance"
+  },
+  {
+   "id": "SUV_GASOLINE_LD",
+   "name": "Gasoline-Powered Sport Utility Vehicle, long distance",
+   "group": "Mobility, private passenger",
+   "sub": "Long distance",
+   "label": "Gasoline-Powered Sport Utility Vehicle, long distance"
+  },
+  {
+   "id": "CAR_HEV_LD",
+   "name": "Hybrid Electric Car, long distance",
+   "group": "Mobility, private passenger",
+   "sub": "Long distance",
+   "label": "Hybrid Electric Car, long distance"
+  },
+  {
+   "id": "CAR_PHEV_LD",
+   "name": "Plug-in Hybrid Electric Car, long distance",
+   "group": "Mobility, private passenger",
+   "sub": "Long distance",
+   "label": "Plug-in Hybrid Electric Car, long distance"
+  },
+  {
+   "id": "SUV_PHEV_GASOLINE_LD",
+   "name": "Plug-in Hybrid Gasoline-Powered Sport Utility Vehicle, long distance",
+   "group": "Mobility, private passenger",
+   "sub": "Long distance",
+   "label": "Plug-in Hybrid Gasoline-Powered Sport Utility Vehicle, long distance"
+  },
+  {
+   "id": "CAR_DIESEL_MD",
+   "name": "Diesel-Powered Car, medium distance",
+   "group": "Mobility, private passenger",
+   "sub": "Medium distance",
+   "label": "Diesel-Powered Car, medium distance"
+  },
+  {
+   "id": "SUV_DIESEL_MD",
+   "name": "Diesel-Powered Sport Utility Vehicle, medium distance",
+   "group": "Mobility, private passenger",
+   "sub": "Medium distance",
+   "label": "Diesel-Powered Sport Utility Vehicle, medium distance"
+  },
+  {
+   "id": "CAR_EV_MD",
+   "name": "Electric-Powered Car, medium distance",
+   "group": "Mobility, private passenger",
+   "sub": "Medium distance",
+   "label": "Electric-Powered Car, medium distance"
+  },
+  {
+   "id": "SUV_EV_MD",
+   "name": "Electric-Powered Sport Utility Vehicle, medium distance",
+   "group": "Mobility, private passenger",
+   "sub": "Medium distance",
+   "label": "Electric-Powered Sport Utility Vehicle, medium distance"
+  },
+  {
+   "id": "SUV_HY_GASOLINE_MD",
+   "name": "Gasoline Hybrid Sport Utility Vehicle, medium distance",
+   "group": "Mobility, private passenger",
+   "sub": "Medium distance",
+   "label": "Gasoline Hybrid Sport Utility Vehicle, medium distance"
+  },
+  {
+   "id": "CAR_GASOLINE_MD",
+   "name": "Gasoline-Powered Car, medium distance",
+   "group": "Mobility, private passenger",
+   "sub": "Medium distance",
+   "label": "Gasoline-Powered Car, medium distance"
+  },
+  {
+   "id": "SUV_GASOLINE_MD",
+   "name": "Gasoline-Powered Sport Utility Vehicle, medium distance",
+   "group": "Mobility, private passenger",
+   "sub": "Medium distance",
+   "label": "Gasoline-Powered Sport Utility Vehicle, medium distance"
+  },
+  {
+   "id": "CAR_HEV_MD",
+   "name": "Hybrid Electric Car, medium distance",
+   "group": "Mobility, private passenger",
+   "sub": "Medium distance",
+   "label": "Hybrid Electric Car, medium distance"
+  },
+  {
+   "id": "CAR_PHEV_MD",
+   "name": "Plug-in Hybrid Electric Car, medium distance",
+   "group": "Mobility, private passenger",
+   "sub": "Medium distance",
+   "label": "Plug-in Hybrid Electric Car, medium distance"
+  },
+  {
+   "id": "SUV_PHEV_GASOLINE_MD",
+   "name": "Plug-in Hybrid Gasoline-Powered Sport Utility Vehicle, medium distance",
+   "group": "Mobility, private passenger",
+   "sub": "Medium distance",
+   "label": "Plug-in Hybrid Gasoline-Powered Sport Utility Vehicle, medium distance"
+  },
+  {
+   "id": "CAR_DIESEL_SD",
+   "name": "Diesel-Powered Car, short distance",
+   "group": "Mobility, private passenger",
+   "sub": "Short distance",
+   "label": "Diesel-Powered Car, short distance"
+  },
+  {
+   "id": "SUV_DIESEL_SD",
+   "name": "Diesel-Powered Sport Utility Vehicle, short distance",
+   "group": "Mobility, private passenger",
+   "sub": "Short distance",
+   "label": "Diesel-Powered Sport Utility Vehicle, short distance"
+  },
+  {
+   "id": "CAR_EV_SD",
+   "name": "Electric-Powered Car, short distance",
+   "group": "Mobility, private passenger",
+   "sub": "Short distance",
+   "label": "Electric-Powered Car, short distance"
+  },
+  {
+   "id": "SUV_EV_SD",
+   "name": "Electric-Powered Sport Utility Vehicle, short distance",
+   "group": "Mobility, private passenger",
+   "sub": "Short distance",
+   "label": "Electric-Powered Sport Utility Vehicle, short distance"
+  },
+  {
+   "id": "SUV_HY_GASOLINE_SD",
+   "name": "Gasoline Hybrid Sport Utility Vehicle, short distance",
+   "group": "Mobility, private passenger",
+   "sub": "Short distance",
+   "label": "Gasoline Hybrid Sport Utility Vehicle, short distance"
+  },
+  {
+   "id": "CAR_GASOLINE_SD",
+   "name": "Gasoline-Powered Car, short distance",
+   "group": "Mobility, private passenger",
+   "sub": "Short distance",
+   "label": "Gasoline-Powered Car, short distance"
+  },
+  {
+   "id": "SUV_GASOLINE_SD",
+   "name": "Gasoline-Powered Sport Utility Vehicle, short distance",
+   "group": "Mobility, private passenger",
+   "sub": "Short distance",
+   "label": "Gasoline-Powered Sport Utility Vehicle, short distance"
+  },
+  {
+   "id": "CAR_HEV_SD",
+   "name": "Hybrid Electric Car, short distance",
+   "group": "Mobility, private passenger",
+   "sub": "Short distance",
+   "label": "Hybrid Electric Car, short distance"
+  },
+  {
+   "id": "CAR_PHEV_SD",
+   "name": "Plug-in Hybrid Electric Car, short distance",
+   "group": "Mobility, private passenger",
+   "sub": "Short distance",
+   "label": "Plug-in Hybrid Electric Car, short distance"
+  },
+  {
+   "id": "SUV_PHEV_GASOLINE_SD",
+   "name": "Plug-in Hybrid Gasoline-Powered Sport Utility Vehicle, short distance",
+   "group": "Mobility, private passenger",
+   "sub": "Short distance",
+   "label": "Plug-in Hybrid Gasoline-Powered Sport Utility Vehicle, short distance"
+  },
+  {
+   "id": "COACH_DIESEL_LD",
+   "name": "Diesel-Powered Coach, long distance",
+   "group": "Mobility, public passenger",
+   "sub": "Long distance",
+   "label": "Diesel-Powered Coach, long distance"
+  },
+  {
+   "id": "TRAIN_DIESEL_LD",
+   "name": "Diesel-Powered Train, long distance",
+   "group": "Mobility, public passenger",
+   "sub": "Long distance",
+   "label": "Diesel-Powered Train, long distance"
+  },
+  {
+   "id": "COACH_GASOLINE_LD",
+   "name": "Gasoline-Powered Coach, long distance",
+   "group": "Mobility, public passenger",
+   "sub": "Long distance",
+   "label": "Gasoline-Powered Coach, long distance"
+  },
+  {
+   "id": "PLANE_SH_LD",
+   "name": "Passenger Plane short haul, long distance",
+   "group": "Mobility, public passenger",
+   "sub": "Long distance",
+   "label": "Passenger Plane short haul, long distance"
+  },
+  {
+   "id": "COACH_DIESEL_MD",
+   "name": "Diesel-Powered Coach, medium distance",
+   "group": "Mobility, public passenger",
+   "sub": "Medium distance",
+   "label": "Diesel-Powered Coach, medium distance"
+  },
+  {
+   "id": "COMMUTER_RAIL_DIESEL_MD",
+   "name": "Diesel-Powered Commuter Train, medium distance",
+   "group": "Mobility, public passenger",
+   "sub": "Medium distance",
+   "label": "Diesel-Powered Commuter Train, medium distance"
+  },
+  {
+   "id": "COACH_GASOLINE_MD",
+   "name": "Gasoline-Powered Coach, medium distance",
+   "group": "Mobility, public passenger",
+   "sub": "Medium distance",
+   "label": "Gasoline-Powered Coach, medium distance"
+  },
+  {
+   "id": "BUS_CNG_SD",
+   "name": "Compressed Natural Gas-Powered Bus, short distance",
+   "group": "Mobility, public passenger",
+   "sub": "Short distance",
+   "label": "Compressed Natural Gas-Powered Bus, short distance"
+  },
+  {
+   "id": "SCHOOLBUS_CNG_SD",
+   "name": "Compressed Natural Gas-Powered School Bus, short distance",
+   "group": "Mobility, public passenger",
+   "sub": "Short distance",
+   "label": "Compressed Natural Gas-Powered School Bus, short distance"
+  },
+  {
+   "id": "BUS_HY_DIESEL_SD",
+   "name": "Diesel Hybrid Bus, short distance",
+   "group": "Mobility, public passenger",
+   "sub": "Short distance",
+   "label": "Diesel Hybrid Bus, short distance"
+  },
+  {
+   "id": "BUS_DIESEL_SD",
+   "name": "Diesel-Powered Bus, short distance",
+   "group": "Mobility, public passenger",
+   "sub": "Short distance",
+   "label": "Diesel-Powered Bus, short distance"
+  },
+  {
+   "id": "SCHOOLBUS_DIESEL_SD",
+   "name": "Diesel-Powered School Bus, short distance",
+   "group": "Mobility, public passenger",
+   "sub": "Short distance",
+   "label": "Diesel-Powered School Bus, short distance"
+  },
+  {
+   "id": "COMMUTER_RAIL_ELEC_SD",
+   "name": "Electric-Powered Commuter Train, short distance",
+   "group": "Mobility, public passenger",
+   "sub": "Short distance",
+   "label": "Electric-Powered Commuter Train, short distance"
+  },
+  {
+   "id": "BUS_GASOLINE_SD",
+   "name": "Gasoline-Powered Bus, short distance",
+   "group": "Mobility, public passenger",
+   "sub": "Short distance",
+   "label": "Gasoline-Powered Bus, short distance"
+  },
+  {
+   "id": "SCHOOLBUS_GASOLINE_SD",
+   "name": "Gasoline-Powered School Bus, short distance",
+   "group": "Mobility, public passenger",
+   "sub": "Short distance",
+   "label": "Gasoline-Powered School Bus, short distance"
+  },
+  {
+   "id": "BUS_BIODIESEL_B100",
+   "name": "100% BioDiesel-Powered Bus",
+   "group": "Mobility, vehicle families",
+   "sub": "Buses",
+   "label": "100% BioDiesel-Powered Bus"
+  },
+  {
+   "id": "BUS_BIODIESEL_B20",
+   "name": "20% BioDiesel-Powered Bus",
+   "group": "Mobility, vehicle families",
+   "sub": "Buses",
+   "label": "20% BioDiesel-Powered Bus"
+  },
+  {
+   "id": "BUS_CNG",
+   "name": "Compressed Natural Gas-Powered Bus",
+   "group": "Mobility, vehicle families",
+   "sub": "Buses",
+   "label": "Compressed Natural Gas-Powered Bus"
+  },
+  {
+   "id": "BUS_CSNG",
+   "name": "Compressed Synthetic Natural Gas-Powered Bus",
+   "group": "Mobility, vehicle families",
+   "sub": "Buses",
+   "label": "Compressed Synthetic Natural Gas-Powered Bus"
+  },
+  {
+   "id": "BUS_HY_DIESEL",
+   "name": "Diesel Hybrid Bus",
+   "group": "Mobility, vehicle families",
+   "sub": "Buses",
+   "label": "Diesel Hybrid Bus"
+  },
+  {
+   "id": "BUS_DIESEL",
+   "name": "Diesel-Powered Bus",
+   "group": "Mobility, vehicle families",
+   "sub": "Buses",
+   "label": "Diesel-Powered Bus"
+  },
+  {
+   "id": "BUS_EV",
+   "name": "Electric-Powered Bus",
+   "group": "Mobility, vehicle families",
+   "sub": "Buses",
+   "label": "Electric-Powered Bus"
+  },
+  {
+   "id": "BUS_GASOLINE",
+   "name": "Gasoline-Powered Bus",
+   "group": "Mobility, vehicle families",
+   "sub": "Buses",
+   "label": "Gasoline-Powered Bus"
+  },
+  {
+   "id": "BUS_FC_H2",
+   "name": "Hydrogen Fuel Cell-Powered Bus",
+   "group": "Mobility, vehicle families",
+   "sub": "Buses",
+   "label": "Hydrogen Fuel Cell-Powered Bus"
+  },
+  {
+   "id": "BUS_PROPANE",
+   "name": "Propane-Powered Bus",
+   "group": "Mobility, vehicle families",
+   "sub": "Buses",
+   "label": "Propane-Powered Bus"
+  },
+  {
+   "id": "CAR_BIODIESEL_B100",
+   "name": "100% BioDiesel-Powered Car",
+   "group": "Mobility, vehicle families",
+   "sub": "Cars",
+   "label": "100% BioDiesel-Powered Car"
+  },
+  {
+   "id": "CAR_BIODIESEL_B20",
+   "name": "20% BioDiesel-Powered Car",
+   "group": "Mobility, vehicle families",
+   "sub": "Cars",
+   "label": "20% BioDiesel-Powered Car"
+  },
+  {
+   "id": "CAR_BIOETOH_E10",
+   "name": "BioEthanol-Powered Car (E10 Blend)",
+   "group": "Mobility, vehicle families",
+   "sub": "Cars",
+   "label": "BioEthanol-Powered Car (E10 Blend)"
+  },
+  {
+   "id": "CAR_BIOETOH_E85",
+   "name": "BioEthanol-Powered Car with E85 Blend",
+   "group": "Mobility, vehicle families",
+   "sub": "Cars",
+   "label": "BioEthanol-Powered Car with E85 Blend"
+  },
+  {
+   "id": "CAR_BIOMEOH",
+   "name": "Biomethanol-Powered Car",
+   "group": "Mobility, vehicle families",
+   "sub": "Cars",
+   "label": "Biomethanol-Powered Car"
+  },
+  {
+   "id": "CAR_CNG",
+   "name": "Compressed Natural Gas-Powered Car",
+   "group": "Mobility, vehicle families",
+   "sub": "Cars",
+   "label": "Compressed Natural Gas-Powered Car"
+  },
+  {
+   "id": "CAR_CSNG",
+   "name": "Compressed Synthetic Natural Gas-Powered Car",
+   "group": "Mobility, vehicle families",
+   "sub": "Cars",
+   "label": "Compressed Synthetic Natural Gas-Powered Car"
+  },
+  {
+   "id": "CAR_DIESEL",
+   "name": "Diesel-Powered Car",
+   "group": "Mobility, vehicle families",
+   "sub": "Cars",
+   "label": "Diesel-Powered Car"
+  },
+  {
+   "id": "CAR_EV",
+   "name": "Electric-Powered Car",
+   "group": "Mobility, vehicle families",
+   "sub": "Cars",
+   "label": "Electric-Powered Car"
+  },
+  {
+   "id": "CAR_ETOH_E10",
+   "name": "Ethanol-Powered Car (E10 Blend)",
+   "group": "Mobility, vehicle families",
+   "sub": "Cars",
+   "label": "Ethanol-Powered Car (E10 Blend)"
+  },
+  {
+   "id": "CAR_ETOH_E85",
+   "name": "Ethanol-Powered Car with E85 Blend",
+   "group": "Mobility, vehicle families",
+   "sub": "Cars",
+   "label": "Ethanol-Powered Car with E85 Blend"
+  },
+  {
+   "id": "CAR_FC_H2",
+   "name": "Fuel Cell-Powered Car with Hydrogen",
+   "group": "Mobility, vehicle families",
+   "sub": "Cars",
+   "label": "Fuel Cell-Powered Car with Hydrogen"
+  },
+  {
+   "id": "CAR_GASOLINE",
+   "name": "Gasoline-Powered Car",
+   "group": "Mobility, vehicle families",
+   "sub": "Cars",
+   "label": "Gasoline-Powered Car"
+  },
+  {
+   "id": "CAR_HEV",
+   "name": "Hybrid Electric Car",
+   "group": "Mobility, vehicle families",
+   "sub": "Cars",
+   "label": "Hybrid Electric Car"
+  },
+  {
+   "id": "CAR_MEOH",
+   "name": "Methanol-Powered Car",
+   "group": "Mobility, vehicle families",
+   "sub": "Cars",
+   "label": "Methanol-Powered Car"
+  },
+  {
+   "id": "CAR_PHEV",
+   "name": "Plug-in Hybrid Electric Car",
+   "group": "Mobility, vehicle families",
+   "sub": "Cars",
+   "label": "Plug-in Hybrid Electric Car"
+  },
+  {
+   "id": "CAR_PROPANE",
+   "name": "Propane-Powered Car",
+   "group": "Mobility, vehicle families",
+   "sub": "Cars",
+   "label": "Propane-Powered Car"
+  },
+  {
+   "id": "COACH_BIOETOH_E10",
+   "name": "10% BioEthanol-Powered Coach",
+   "group": "Mobility, vehicle families",
+   "sub": "Coaches",
+   "label": "10% BioEthanol-Powered Coach"
+  },
+  {
+   "id": "COACH_ETOH_E10",
+   "name": "10% Ethanol-Powered Coach",
+   "group": "Mobility, vehicle families",
+   "sub": "Coaches",
+   "label": "10% Ethanol-Powered Coach"
+  },
+  {
+   "id": "COACH_BIODIESEL_B100",
+   "name": "100% BioDiesel-Powered Coach",
+   "group": "Mobility, vehicle families",
+   "sub": "Coaches",
+   "label": "100% BioDiesel-Powered Coach"
+  },
+  {
+   "id": "COACH_BIODIESEL_B20",
+   "name": "20% BioDiesel-Powered Coach",
+   "group": "Mobility, vehicle families",
+   "sub": "Coaches",
+   "label": "20% BioDiesel-Powered Coach"
+  },
+  {
+   "id": "COACH_CNG",
+   "name": "Compressed Natural Gas-Powered Coach",
+   "group": "Mobility, vehicle families",
+   "sub": "Coaches",
+   "label": "Compressed Natural Gas-Powered Coach"
+  },
+  {
+   "id": "COACH_CSNG",
+   "name": "Compressed Synthetic Natural Gas-Powered Coach",
+   "group": "Mobility, vehicle families",
+   "sub": "Coaches",
+   "label": "Compressed Synthetic Natural Gas-Powered Coach"
+  },
+  {
+   "id": "COACH_HY_DIESEL",
+   "name": "Diesel Hybrid Coach",
+   "group": "Mobility, vehicle families",
+   "sub": "Coaches",
+   "label": "Diesel Hybrid Coach"
+  },
+  {
+   "id": "COACH_DIESEL",
+   "name": "Diesel-Powered Coach",
+   "group": "Mobility, vehicle families",
+   "sub": "Coaches",
+   "label": "Diesel-Powered Coach"
+  },
+  {
+   "id": "COACH_EV",
+   "name": "Electric-Powered Coach",
+   "group": "Mobility, vehicle families",
+   "sub": "Coaches",
+   "label": "Electric-Powered Coach"
+  },
+  {
+   "id": "COACH_GASOLINE",
+   "name": "Gasoline-Powered Coach",
+   "group": "Mobility, vehicle families",
+   "sub": "Coaches",
+   "label": "Gasoline-Powered Coach"
+  },
+  {
+   "id": "COACH_PROPANE",
+   "name": "Propane-Powered Coach",
+   "group": "Mobility, vehicle families",
+   "sub": "Coaches",
+   "label": "Propane-Powered Coach"
+  },
+  {
+   "id": "LCV_ETOH_E10",
+   "name": "10% Ethanol-Powered Light Commercial Vehicle",
+   "group": "Mobility, vehicle families",
+   "sub": "Light commercial vehicles",
+   "label": "10% Ethanol-Powered Light Commercial Vehicle"
+  },
+  {
+   "id": "LCV_BIODIESEL_B100",
+   "name": "100% BioDiesel-Powered Light Commercial Vehicle",
+   "group": "Mobility, vehicle families",
+   "sub": "Light commercial vehicles",
+   "label": "100% BioDiesel-Powered Light Commercial Vehicle"
+  },
+  {
+   "id": "LCV_BIODIESEL_B20",
+   "name": "20% BioDiesel-Powered Light Commercial Vehicle",
+   "group": "Mobility, vehicle families",
+   "sub": "Light commercial vehicles",
+   "label": "20% BioDiesel-Powered Light Commercial Vehicle"
+  },
+  {
+   "id": "LCV_ETOH_E85",
+   "name": "85% Ethanol-Powered Light Commercial Vehicle",
+   "group": "Mobility, vehicle families",
+   "sub": "Light commercial vehicles",
+   "label": "85% Ethanol-Powered Light Commercial Vehicle"
+  },
+  {
+   "id": "LCV_CNG",
+   "name": "Compressed Natural Gas-Powered Light Commercial Vehicle",
+   "group": "Mobility, vehicle families",
+   "sub": "Light commercial vehicles",
+   "label": "Compressed Natural Gas-Powered Light Commercial Vehicle"
+  },
+  {
+   "id": "LCV_CSNG",
+   "name": "Compressed Synthetic Natural Gas-Powered Light Commercial Vehicle",
+   "group": "Mobility, vehicle families",
+   "sub": "Light commercial vehicles",
+   "label": "Compressed Synthetic Natural Gas-Powered Light Commercial Vehicle"
+  },
+  {
+   "id": "LCV_DIESEL",
+   "name": "Diesel-Powered Light Commercial Vehicle",
+   "group": "Mobility, vehicle families",
+   "sub": "Light commercial vehicles",
+   "label": "Diesel-Powered Light Commercial Vehicle (LCV_DIESEL)"
+  },
+  {
+   "id": "LCV_PHEV_DIESEL",
+   "name": "Diesel-Powered Light Commercial Vehicle",
+   "group": "Mobility, vehicle families",
+   "sub": "Light commercial vehicles",
+   "label": "Diesel-Powered Light Commercial Vehicle (LCV_PHEV_DIESEL)"
+  },
+  {
+   "id": "LCV_EV",
+   "name": "Electric-Powered Light Commercial Vehicle",
+   "group": "Mobility, vehicle families",
+   "sub": "Light commercial vehicles",
+   "label": "Electric-Powered Light Commercial Vehicle"
+  },
+  {
+   "id": "LCV_GASOLINE",
+   "name": "Gasoline-Powered Light Commercial Vehicle",
+   "group": "Mobility, vehicle families",
+   "sub": "Light commercial vehicles",
+   "label": "Gasoline-Powered Light Commercial Vehicle"
+  },
+  {
+   "id": "LCV_FC_H2",
+   "name": "Hydrogen Fuel Cell-Powered Light Commercial Vehicle",
+   "group": "Mobility, vehicle families",
+   "sub": "Light commercial vehicles",
+   "label": "Hydrogen Fuel Cell-Powered Light Commercial Vehicle"
+  },
+  {
+   "id": "LCV_PROPANE",
+   "name": "Propane-Powered Light Commercial Vehicle",
+   "group": "Mobility, vehicle families",
+   "sub": "Light commercial vehicles",
+   "label": "Propane-Powered Light Commercial Vehicle"
+  },
+  {
+   "id": "PLANE_FREIGHT_BIO",
+   "name": "Bio-Jet Fuel-Powered Freight Plane",
+   "group": "Mobility, vehicle families",
+   "sub": "Planes",
+   "label": "Bio-Jet Fuel-Powered Freight Plane"
+  },
+  {
+   "id": "PLANE_LH_BIO",
+   "name": "Bio-Jet Fuel-Powered Long Haul Passenger Plane",
+   "group": "Mobility, vehicle families",
+   "sub": "Planes",
+   "label": "Bio-Jet Fuel-Powered Long Haul Passenger Plane"
+  },
+  {
+   "id": "PLANE_SH_BIO",
+   "name": "Bio-Jet Fuel-Powered Short Haul Passenger Plane",
+   "group": "Mobility, vehicle families",
+   "sub": "Planes",
+   "label": "Bio-Jet Fuel-Powered Short Haul Passenger Plane"
+  },
+  {
+   "id": "PLANE_LH",
+   "name": "Passenger Plane long haul",
+   "group": "Mobility, vehicle families",
+   "sub": "Planes",
+   "label": "Passenger Plane long haul"
+  },
+  {
+   "id": "PLANE_SH",
+   "name": "Passenger Plane short haul",
+   "group": "Mobility, vehicle families",
+   "sub": "Planes",
+   "label": "Passenger Plane short haul"
+  },
+  {
+   "id": "PLANE_FREIGHT",
+   "name": "Plane Freight",
+   "group": "Mobility, vehicle families",
+   "sub": "Planes",
+   "label": "Plane Freight"
+  },
+  {
+   "id": "SUV_BIOETOH_E10",
+   "name": "10% BioEthanol-Powered Sport Utility Vehicle",
+   "group": "Mobility, vehicle families",
+   "sub": "SUVs",
+   "label": "10% BioEthanol-Powered Sport Utility Vehicle"
+  },
+  {
+   "id": "SUV_ETOH_E10",
+   "name": "10% Ethanol-Powered Sport Utility Vehicle",
+   "group": "Mobility, vehicle families",
+   "sub": "SUVs",
+   "label": "10% Ethanol-Powered Sport Utility Vehicle"
+  },
+  {
+   "id": "SUV_BIODIESEL_B100",
+   "name": "100% BioDiesel-Powered Sport Utility Vehicle",
+   "group": "Mobility, vehicle families",
+   "sub": "SUVs",
+   "label": "100% BioDiesel-Powered Sport Utility Vehicle"
+  },
+  {
+   "id": "SUV_BIODIESEL_B20",
+   "name": "20% BioDiesel-Powered Sport Utility Vehicle",
+   "group": "Mobility, vehicle families",
+   "sub": "SUVs",
+   "label": "20% BioDiesel-Powered Sport Utility Vehicle"
+  },
+  {
+   "id": "SUV_BIOETOH_E85",
+   "name": "85% BioEthanol-Powered Sport Utility Vehicle",
+   "group": "Mobility, vehicle families",
+   "sub": "SUVs",
+   "label": "85% BioEthanol-Powered Sport Utility Vehicle"
+  },
+  {
+   "id": "SUV_ETOH_E85",
+   "name": "85% Ethanol-Powered Sport Utility Vehicle",
+   "group": "Mobility, vehicle families",
+   "sub": "SUVs",
+   "label": "85% Ethanol-Powered Sport Utility Vehicle"
+  },
+  {
+   "id": "SUV_CNG",
+   "name": "Compressed Natural Gas-Powered Sport Utility Vehicle",
+   "group": "Mobility, vehicle families",
+   "sub": "SUVs",
+   "label": "Compressed Natural Gas-Powered Sport Utility Vehicle"
+  },
+  {
+   "id": "SUV_CSNG",
+   "name": "Compressed Synthetic Natural Gas-Powered Sport Utility Vehicle",
+   "group": "Mobility, vehicle families",
+   "sub": "SUVs",
+   "label": "Compressed Synthetic Natural Gas-Powered Sport Utility Vehicle"
+  },
+  {
+   "id": "SUV_DIESEL",
+   "name": "Diesel-Powered Sport Utility Vehicle",
+   "group": "Mobility, vehicle families",
+   "sub": "SUVs",
+   "label": "Diesel-Powered Sport Utility Vehicle"
+  },
+  {
+   "id": "SUV_EV",
+   "name": "Electric-Powered Sport Utility Vehicle",
+   "group": "Mobility, vehicle families",
+   "sub": "SUVs",
+   "label": "Electric-Powered Sport Utility Vehicle"
+  },
+  {
+   "id": "SUV_HY_GASOLINE",
+   "name": "Gasoline Hybrid Sport Utility Vehicle",
+   "group": "Mobility, vehicle families",
+   "sub": "SUVs",
+   "label": "Gasoline Hybrid Sport Utility Vehicle"
+  },
+  {
+   "id": "SUV_GASOLINE",
+   "name": "Gasoline-Powered Sport Utility Vehicle",
+   "group": "Mobility, vehicle families",
+   "sub": "SUVs",
+   "label": "Gasoline-Powered Sport Utility Vehicle"
+  },
+  {
+   "id": "SUV_FC_H2",
+   "name": "Hydrogen Fuel Cell-Powered Sport Utility Vehicle",
+   "group": "Mobility, vehicle families",
+   "sub": "SUVs",
+   "label": "Hydrogen Fuel Cell-Powered Sport Utility Vehicle"
+  },
+  {
+   "id": "SUV_PHEV_GASOLINE",
+   "name": "Plug-in Hybrid Gasoline-Powered Sport Utility Vehicle",
+   "group": "Mobility, vehicle families",
+   "sub": "SUVs",
+   "label": "Plug-in Hybrid Gasoline-Powered Sport Utility Vehicle"
+  },
+  {
+   "id": "SUV_PROPANE",
+   "name": "Propane-Powered Sport Utility Vehicle",
+   "group": "Mobility, vehicle families",
+   "sub": "SUVs",
+   "label": "Propane-Powered Sport Utility Vehicle"
+  },
+  {
+   "id": "SCHOOLBUS_BIOETOH_E10",
+   "name": "10% BioEthanol-Powered School Bus",
+   "group": "Mobility, vehicle families",
+   "sub": "School buses",
+   "label": "10% BioEthanol-Powered School Bus"
+  },
+  {
+   "id": "SCHOOLBUS_ETOH_E10",
+   "name": "10% Ethanol-Powered School Bus",
+   "group": "Mobility, vehicle families",
+   "sub": "School buses",
+   "label": "10% Ethanol-Powered School Bus"
+  },
+  {
+   "id": "SCHOOLBUS_BIODIESEL_B100",
+   "name": "100% BioDiesel-Powered School Bus",
+   "group": "Mobility, vehicle families",
+   "sub": "School buses",
+   "label": "100% BioDiesel-Powered School Bus"
+  },
+  {
+   "id": "SCHOOLBUS_BIODIESEL_B20",
+   "name": "20% BioDiesel-Powered School Bus",
+   "group": "Mobility, vehicle families",
+   "sub": "School buses",
+   "label": "20% BioDiesel-Powered School Bus"
+  },
+  {
+   "id": "SCHOOLBUS_CNG",
+   "name": "Compressed Natural Gas-Powered School Bus",
+   "group": "Mobility, vehicle families",
+   "sub": "School buses",
+   "label": "Compressed Natural Gas-Powered School Bus"
+  },
+  {
+   "id": "SCHOOLBUS_CSNG",
+   "name": "Compressed Synthetic Natural Gas-Powered School Bus",
+   "group": "Mobility, vehicle families",
+   "sub": "School buses",
+   "label": "Compressed Synthetic Natural Gas-Powered School Bus"
+  },
+  {
+   "id": "SCHOOLBUS_HY_DIESEL",
+   "name": "Diesel Hybrid School Bus",
+   "group": "Mobility, vehicle families",
+   "sub": "School buses",
+   "label": "Diesel Hybrid School Bus"
+  },
+  {
+   "id": "SCHOOLBUS_DIESEL",
+   "name": "Diesel-Powered School Bus",
+   "group": "Mobility, vehicle families",
+   "sub": "School buses",
+   "label": "Diesel-Powered School Bus"
+  },
+  {
+   "id": "SCHOOLBUS_EV",
+   "name": "Electric-Powered School Bus",
+   "group": "Mobility, vehicle families",
+   "sub": "School buses",
+   "label": "Electric-Powered School Bus"
+  },
+  {
+   "id": "SCHOOLBUS_GASOLINE",
+   "name": "Gasoline-Powered School Bus",
+   "group": "Mobility, vehicle families",
+   "sub": "School buses",
+   "label": "Gasoline-Powered School Bus"
+  },
+  {
+   "id": "SCHOOLBUS_PROPANE",
+   "name": "Propane-Powered School Bus",
+   "group": "Mobility, vehicle families",
+   "sub": "School buses",
+   "label": "Propane-Powered School Bus"
+  },
+  {
+   "id": "SEMI_LH_BIODIESEL_B100",
+   "name": "100% BioDiesel-Powered Long Distance Semi-trailer truck",
+   "group": "Mobility, vehicle families",
+   "sub": "Semi-trailers",
+   "label": "100% BioDiesel-Powered Long Distance Semi-trailer truck"
+  },
+  {
+   "id": "SEMI_SH_BIODIESEL_B100",
+   "name": "100% BioDiesel-Powered Short Distance Semi-trailer truck",
+   "group": "Mobility, vehicle families",
+   "sub": "Semi-trailers",
+   "label": "100% BioDiesel-Powered Short Distance Semi-trailer truck"
+  },
+  {
+   "id": "SEMI_LH_BIODIESEL_B20",
+   "name": "20% BioDiesel-Powered Long Distance Semi-trailer truck",
+   "group": "Mobility, vehicle families",
+   "sub": "Semi-trailers",
+   "label": "20% BioDiesel-Powered Long Distance Semi-trailer truck"
+  },
+  {
+   "id": "SEMI_SH_BIODIESEL_B20",
+   "name": "20% BioDiesel-Powered Short Distance Semi-trailer truck",
+   "group": "Mobility, vehicle families",
+   "sub": "Semi-trailers",
+   "label": "20% BioDiesel-Powered Short Distance Semi-trailer truck"
+  },
+  {
+   "id": "SEMI_LH_CNG",
+   "name": "Compressed Natural Gas-Powered Long Distance Semi-trailer truck",
+   "group": "Mobility, vehicle families",
+   "sub": "Semi-trailers",
+   "label": "Compressed Natural Gas-Powered Long Distance Semi-trailer truck"
+  },
+  {
+   "id": "SEMI_SH_CNG",
+   "name": "Compressed Natural Gas-Powered Short Distance Semi-trailer truck",
+   "group": "Mobility, vehicle families",
+   "sub": "Semi-trailers",
+   "label": "Compressed Natural Gas-Powered Short Distance Semi-trailer truck"
+  },
+  {
+   "id": "SEMI_LH_CSNG",
+   "name": "Compressed Synthetic Natural Gas-Powered Long Distance Semi-trailer truck",
+   "group": "Mobility, vehicle families",
+   "sub": "Semi-trailers",
+   "label": "Compressed Synthetic Natural Gas-Powered Long Distance Semi-trailer truck"
+  },
+  {
+   "id": "SEMI_SH_CSNG",
+   "name": "Compressed Synthetic Natural Gas-Powered Short Distance Semi-trailer truck",
+   "group": "Mobility, vehicle families",
+   "sub": "Semi-trailers",
+   "label": "Compressed Synthetic Natural Gas-Powered Short Distance Semi-trailer truck"
+  },
+  {
+   "id": "SEMI_LH_HY_DIESEL",
+   "name": "Diesel Hybrid Long Distance Semi-trailer truck",
+   "group": "Mobility, vehicle families",
+   "sub": "Semi-trailers",
+   "label": "Diesel Hybrid Long Distance Semi-trailer truck"
+  },
+  {
+   "id": "SEMI_SH_HY_DIESEL",
+   "name": "Diesel Hybrid Short Distance Semi-trailer truck",
+   "group": "Mobility, vehicle families",
+   "sub": "Semi-trailers",
+   "label": "Diesel Hybrid Short Distance Semi-trailer truck"
+  },
+  {
+   "id": "SEMI_LH_DIESEL",
+   "name": "Diesel-Powered Long Distance Semi-trailer truck",
+   "group": "Mobility, vehicle families",
+   "sub": "Semi-trailers",
+   "label": "Diesel-Powered Long Distance Semi-trailer truck"
+  },
+  {
+   "id": "SEMI_SH_DIESEL",
+   "name": "Diesel-Powered Short Distance Semi-trailer truck",
+   "group": "Mobility, vehicle families",
+   "sub": "Semi-trailers",
+   "label": "Diesel-Powered Short Distance Semi-trailer truck"
+  },
+  {
+   "id": "SEMI_LH_EV",
+   "name": "Electric-Powered Long Distance Semi-trailer truck",
+   "group": "Mobility, vehicle families",
+   "sub": "Semi-trailers",
+   "label": "Electric-Powered Long Distance Semi-trailer truck"
+  },
+  {
+   "id": "SEMI_SH_EV",
+   "name": "Electric-Powered Short Distance Semi-trailer truck",
+   "group": "Mobility, vehicle families",
+   "sub": "Semi-trailers",
+   "label": "Electric-Powered Short Distance Semi-trailer truck"
+  },
+  {
+   "id": "SEMI_LH_FC_H2",
+   "name": "Hydrogen Fuel Cell-Powered Long Distance Semi-trailer truck",
+   "group": "Mobility, vehicle families",
+   "sub": "Semi-trailers",
+   "label": "Hydrogen Fuel Cell-Powered Long Distance Semi-trailer truck"
+  },
+  {
+   "id": "SEMI_SH_FC_H2",
+   "name": "Hydrogen Fuel Cell-Powered Short Distance Semi-trailer truck",
+   "group": "Mobility, vehicle families",
+   "sub": "Semi-trailers",
+   "label": "Hydrogen Fuel Cell-Powered Short Distance Semi-trailer truck"
+  },
+  {
+   "id": "SEMI_LH_PROPANE",
+   "name": "Propane-Powered Long Distance Semi-trailer truck",
+   "group": "Mobility, vehicle families",
+   "sub": "Semi-trailers",
+   "label": "Propane-Powered Long Distance Semi-trailer truck"
+  },
+  {
+   "id": "SEMI_SH_PROPANE",
+   "name": "Propane-Powered Short Distance Semi-trailer truck",
+   "group": "Mobility, vehicle families",
+   "sub": "Semi-trailers",
+   "label": "Propane-Powered Short Distance Semi-trailer truck"
+  },
+  {
+   "id": "BULK_CARRIER_BIOMEOH",
+   "name": "BioMethanol-Powered Bulk Carrier Ship",
+   "group": "Mobility, vehicle families",
+   "sub": "Ships",
+   "label": "BioMethanol-Powered Bulk Carrier Ship"
+  },
+  {
+   "id": "CONTAINER_BIOMEOH",
+   "name": "BioMethanol-Powered Container Ship",
+   "group": "Mobility, vehicle families",
+   "sub": "Ships",
+   "label": "BioMethanol-Powered Container Ship"
+  },
+  {
+   "id": "OIL_TANKER_BIOMEOH",
+   "name": "BioMethanol-Powered Oil Tanker Ship",
+   "group": "Mobility, vehicle families",
+   "sub": "Ships",
+   "label": "BioMethanol-Powered Oil Tanker Ship"
+  },
+  {
+   "id": "BULK_CARRIER_BIO",
+   "name": "BioOil-Powered Bulk Carrier Ship",
+   "group": "Mobility, vehicle families",
+   "sub": "Ships",
+   "label": "BioOil-Powered Bulk Carrier Ship"
+  },
+  {
+   "id": "CONTAINER_BIO",
+   "name": "BioOil-Powered Container Ship",
+   "group": "Mobility, vehicle families",
+   "sub": "Ships",
+   "label": "BioOil-Powered Container Ship"
+  },
+  {
+   "id": "OIL_TANKER_BIO",
+   "name": "BioOil-Powered Oil Tanker Ship",
+   "group": "Mobility, vehicle families",
+   "sub": "Ships",
+   "label": "BioOil-Powered Oil Tanker Ship"
+  },
+  {
+   "id": "BULK_CARRIER_MEOH",
+   "name": "Methanol-Powered Bulk Carrier Ship",
+   "group": "Mobility, vehicle families",
+   "sub": "Ships",
+   "label": "Methanol-Powered Bulk Carrier Ship"
+  },
+  {
+   "id": "CONTAINER_MEOH",
+   "name": "Methanol-Powered Container Ship",
+   "group": "Mobility, vehicle families",
+   "sub": "Ships",
+   "label": "Methanol-Powered Container Ship"
+  },
+  {
+   "id": "OIL_TANKER_MEOH",
+   "name": "Methanol-Powered Oil Tanker Ship",
+   "group": "Mobility, vehicle families",
+   "sub": "Ships",
+   "label": "Methanol-Powered Oil Tanker Ship"
+  },
+  {
+   "id": "BULK_CARRIER",
+   "name": "Oil-Powered Bulk Carrier Ship",
+   "group": "Mobility, vehicle families",
+   "sub": "Ships",
+   "label": "Oil-Powered Bulk Carrier Ship"
+  },
+  {
+   "id": "CONTAINER",
+   "name": "Oil-Powered Container Ship",
+   "group": "Mobility, vehicle families",
+   "sub": "Ships",
+   "label": "Oil-Powered Container Ship"
+  },
+  {
+   "id": "OIL_TANKER",
+   "name": "Oil-Powered Oil Tanker Ship",
+   "group": "Mobility, vehicle families",
+   "sub": "Ships",
+   "label": "Oil-Powered Oil Tanker Ship"
+  },
+  {
+   "id": "TRAIN_BIODIESEL",
+   "name": "BioDiesel-Powered Train",
+   "group": "Mobility, vehicle families",
+   "sub": "Trains",
+   "label": "BioDiesel-Powered Train"
+  },
+  {
+   "id": "TRAIN_FREIGHT_BIODIESEL",
+   "name": "Biodiesel-Powered Freight Train",
+   "group": "Mobility, vehicle families",
+   "sub": "Trains",
+   "label": "Biodiesel-Powered Freight Train"
+  },
+  {
+   "id": "COMMUTER_RAIL_DIESEL",
+   "name": "Diesel-Powered Commuter Train",
+   "group": "Mobility, vehicle families",
+   "sub": "Trains",
+   "label": "Diesel-Powered Commuter Train"
+  },
+  {
+   "id": "TRAIN_FREIGHT_DIESEL",
+   "name": "Diesel-Powered Freight Train",
+   "group": "Mobility, vehicle families",
+   "sub": "Trains",
+   "label": "Diesel-Powered Freight Train"
+  },
+  {
+   "id": "TRAIN_DIESEL",
+   "name": "Diesel-Powered Train",
+   "group": "Mobility, vehicle families",
+   "sub": "Trains",
+   "label": "Diesel-Powered Train"
+  },
+  {
+   "id": "COMMUTER_RAIL_ELEC",
+   "name": "Electric-Powered Commuter Train",
+   "group": "Mobility, vehicle families",
+   "sub": "Trains",
+   "label": "Electric-Powered Commuter Train"
+  },
+  {
+   "id": "TRAIN_FREIGHT_ELEC",
+   "name": "Electric-Powered Freight Train",
+   "group": "Mobility, vehicle families",
+   "sub": "Trains",
+   "label": "Electric-Powered Freight Train"
+  },
+  {
+   "id": "TRAIN_ELEC",
+   "name": "Electric-Powered Train",
+   "group": "Mobility, vehicle families",
+   "sub": "Trains",
+   "label": "Electric-Powered Train"
+  },
+  {
+   "id": "TRAIN_FREIGHT_H2",
+   "name": "Hydrogen-Powered Freight Train",
+   "group": "Mobility, vehicle families",
+   "sub": "Trains",
+   "label": "Hydrogen-Powered Freight Train"
+  },
+  {
+   "id": "TRAIN_H2",
+   "name": "Hydrogen-Powered Train",
+   "group": "Mobility, vehicle families",
+   "sub": "Trains",
+   "label": "Hydrogen-Powered Train"
+  },
+  {
+   "id": "TRAIN_FREIGHT_NG",
+   "name": "Natural Gas-Powered Freight Train",
+   "group": "Mobility, vehicle families",
+   "sub": "Trains",
+   "label": "Natural Gas-Powered Freight Train"
+  },
+  {
+   "id": "TRAIN_NG",
+   "name": "Natural Gas-Powered Train",
+   "group": "Mobility, vehicle families",
+   "sub": "Trains",
+   "label": "Natural Gas-Powered Train"
+  },
+  {
+   "id": "TRAIN_FREIGHT_SNG",
+   "name": "Natural Synthetic Gas-Powered Freight Train",
+   "group": "Mobility, vehicle families",
+   "sub": "Trains",
+   "label": "Natural Synthetic Gas-Powered Freight Train"
+  },
+  {
+   "id": "TRAIN_SNG",
+   "name": "Synthetic Natural Gas-Powered Train",
+   "group": "Mobility, vehicle families",
+   "sub": "Trains",
+   "label": "Synthetic Natural Gas-Powered Train"
+  },
+  {
+   "id": "TRUCK_LH_BIODIESEL_B100",
+   "name": "100% BioDiesel-Powered Long Distance Truck",
+   "group": "Mobility, vehicle families",
+   "sub": "Trucks",
+   "label": "100% BioDiesel-Powered Long Distance Truck"
+  },
+  {
+   "id": "TRUCK_SH_BIODIESEL_B100",
+   "name": "100% BioDiesel-Powered Short Distance Truck",
+   "group": "Mobility, vehicle families",
+   "sub": "Trucks",
+   "label": "100% BioDiesel-Powered Short Distance Truck"
+  },
+  {
+   "id": "TRUCK_LH_BIODIESEL_B20",
+   "name": "20% BioDiesel-Powered Long Distance Truck",
+   "group": "Mobility, vehicle families",
+   "sub": "Trucks",
+   "label": "20% BioDiesel-Powered Long Distance Truck"
+  },
+  {
+   "id": "TRUCK_SH_BIODIESEL_B20",
+   "name": "20% BioDiesel-Powered Short Distance Truck",
+   "group": "Mobility, vehicle families",
+   "sub": "Trucks",
+   "label": "20% BioDiesel-Powered Short Distance Truck"
+  },
+  {
+   "id": "TRUCK_LH_CNG",
+   "name": "Compressed Natural Gas-Powered Long Distance Truck",
+   "group": "Mobility, vehicle families",
+   "sub": "Trucks",
+   "label": "Compressed Natural Gas-Powered Long Distance Truck"
+  },
+  {
+   "id": "TRUCK_SH_CNG",
+   "name": "Compressed Natural Gas-Powered Short Distance Truck",
+   "group": "Mobility, vehicle families",
+   "sub": "Trucks",
+   "label": "Compressed Natural Gas-Powered Short Distance Truck"
+  },
+  {
+   "id": "TRUCK_LH_CSNG",
+   "name": "Compressed Synthetic Natural Gas-Powered Long Distance Truck",
+   "group": "Mobility, vehicle families",
+   "sub": "Trucks",
+   "label": "Compressed Synthetic Natural Gas-Powered Long Distance Truck"
+  },
+  {
+   "id": "TRUCK_SH_CSNG",
+   "name": "Compressed Synthetic Natural Gas-Powered Short Distance Truck",
+   "group": "Mobility, vehicle families",
+   "sub": "Trucks",
+   "label": "Compressed Synthetic Natural Gas-Powered Short Distance Truck"
+  },
+  {
+   "id": "TRUCK_LH_HY_DIESEL",
+   "name": "Diesel Hybrid Long Distance Truck",
+   "group": "Mobility, vehicle families",
+   "sub": "Trucks",
+   "label": "Diesel Hybrid Long Distance Truck"
+  },
+  {
+   "id": "TRUCK_SH_HY_DIESEL",
+   "name": "Diesel Hybrid Short Distance Truck",
+   "group": "Mobility, vehicle families",
+   "sub": "Trucks",
+   "label": "Diesel Hybrid Short Distance Truck"
+  },
+  {
+   "id": "TRUCK_LH_DIESEL",
+   "name": "Diesel-Powered Long Distance Truck",
+   "group": "Mobility, vehicle families",
+   "sub": "Trucks",
+   "label": "Diesel-Powered Long Distance Truck"
+  },
+  {
+   "id": "TRUCK_SH_DIESEL",
+   "name": "Diesel-Powered Short Distance Truck",
+   "group": "Mobility, vehicle families",
+   "sub": "Trucks",
+   "label": "Diesel-Powered Short Distance Truck"
+  },
+  {
+   "id": "TRUCK_LH_EV",
+   "name": "Electric-Powered Long Distance Truck",
+   "group": "Mobility, vehicle families",
+   "sub": "Trucks",
+   "label": "Electric-Powered Long Distance Truck"
+  },
+  {
+   "id": "TRUCK_SH_EV",
+   "name": "Electric-Powered Short Distance Truck",
+   "group": "Mobility, vehicle families",
+   "sub": "Trucks",
+   "label": "Electric-Powered Short Distance Truck"
+  },
+  {
+   "id": "TRUCK_LH_GASOLINE",
+   "name": "Gasoline-Powered Long Distance Truck",
+   "group": "Mobility, vehicle families",
+   "sub": "Trucks",
+   "label": "Gasoline-Powered Long Distance Truck"
+  },
+  {
+   "id": "TRUCK_SH_GASOLINE",
+   "name": "Gasoline-Powered Short Distance Truck",
+   "group": "Mobility, vehicle families",
+   "sub": "Trucks",
+   "label": "Gasoline-Powered Short Distance Truck"
+  },
+  {
+   "id": "TRUCK_LH_PROPANE",
+   "name": "Propane-Powered Long Distance Truck",
+   "group": "Mobility, vehicle families",
+   "sub": "Trucks",
+   "label": "Propane-Powered Long Distance Truck"
+  },
+  {
+   "id": "TRUCK_SH_PROPANE",
+   "name": "Propane-Powered Short Distance Truck",
+   "group": "Mobility, vehicle families",
+   "sub": "Trucks",
+   "label": "Propane-Powered Short Distance Truck"
+  },
+  {
+   "id": "H2_STO",
+   "name": "Hydrogen to Storage",
+   "group": "Storage",
+   "sub": "Gas and hydrogen storage",
+   "label": "Hydrogen to Storage"
+  },
+  {
+   "id": "NG_STO",
+   "name": "Natural Gas to Storage",
+   "group": "Storage",
+   "sub": "Gas and hydrogen storage",
+   "label": "Natural Gas to Storage"
+  },
+  {
+   "id": "SNG_STO",
+   "name": "Synthetic Natural Gas to Storage",
+   "group": "Storage",
+   "sub": "Gas and hydrogen storage",
+   "label": "Synthetic Natural Gas to Storage"
+  },
+  {
+   "id": "CO2_STO",
+   "name": "CO2 Storage (input)",
+   "group": "Storage",
+   "sub": "Other storage",
+   "label": "CO2 Storage (input)"
+  },
+  {
+   "id": "DIE_STO",
+   "name": "Diesel to Storage",
+   "group": "Storage",
+   "sub": "Other storage",
+   "label": "Diesel to Storage"
+  },
+  {
+   "id": "GASO_STO",
+   "name": "Gasoline to Storage",
+   "group": "Storage",
+   "sub": "Other storage",
+   "label": "Gasoline to Storage"
+  },
+  {
+   "id": "DEC_TH_STORAGE",
+   "name": "Decentralized Thermal Storage",
+   "group": "Storage",
+   "sub": "Thermal and hydro storage",
+   "label": "Decentralized Thermal Storage"
+  },
+  {
+   "id": "DHN_TH_STORAGE",
+   "name": "District Heating Network Thermal Storage",
+   "group": "Storage",
+   "sub": "Thermal and hydro storage",
+   "label": "District Heating Network Thermal Storage"
+  }
+ ],
+ "resources": [
+  {
+   "id": "BIOMASS_AGRICULTURE_DEJECTION",
+   "name": "Animal manure",
+   "group": "Biofuels and biomass",
+   "sub": "Biofuels and biomass",
+   "label": "Animal manure"
+  },
+  {
+   "id": "BIO_DIESEL",
+   "name": "Bio-diesel",
+   "group": "Biofuels and biomass",
+   "sub": "Biofuels and biomass",
+   "label": "Bio-diesel"
+  },
+  {
+   "id": "BIO_ETHANOL",
+   "name": "Bio-ethanol",
+   "group": "Biofuels and biomass",
+   "sub": "Biofuels and biomass",
+   "label": "Bio-ethanol"
+  },
+  {
+   "id": "BIOMASS_FORESTRY_LEFTOVER1",
+   "name": "By-products from primary processing",
+   "group": "Biofuels and biomass",
+   "sub": "Biofuels and biomass",
+   "label": "By-products from primary processing"
+  },
+  {
+   "id": "BIOMASS_FORESTRY_LEFTOVER2",
+   "name": "By-products from secondary processing",
+   "group": "Biofuels and biomass",
+   "sub": "Biofuels and biomass",
+   "label": "By-products from secondary processing"
+  },
+  {
+   "id": "BIOMASS_WASTE_BUILDING",
+   "name": "Construction, renovation, and demolition wood waste",
+   "group": "Biofuels and biomass",
+   "sub": "Biofuels and biomass",
+   "label": "Construction, renovation, and demolition wood waste"
+  },
+  {
+   "id": "BIOMASS_AGRICULTURE_RESIDUAL",
+   "name": "Crop production and residues",
+   "group": "Biofuels and biomass",
+   "sub": "Biofuels and biomass",
+   "label": "Crop production and residues"
+  },
+  {
+   "id": "ETHANOL",
+   "name": "Ethanol",
+   "group": "Biofuels and biomass",
+   "sub": "Biofuels and biomass",
+   "label": "Ethanol"
+  },
+  {
+   "id": "BIOMASS_WASTE_ORGANIC",
+   "name": "Food waste, green waste, and other organic matter",
+   "group": "Biofuels and biomass",
+   "sub": "Biofuels and biomass",
+   "label": "Food waste, green waste, and other organic matter"
+  },
+  {
+   "id": "METHANOL",
+   "name": "Methanol",
+   "group": "Biofuels and biomass",
+   "sub": "Biofuels and biomass",
+   "label": "Methanol"
+  },
+  {
+   "id": "BIOMASS_WASTE_MUNICIPAL",
+   "name": "Municipal sludge",
+   "group": "Biofuels and biomass",
+   "sub": "Biofuels and biomass",
+   "label": "Municipal sludge"
+  },
+  {
+   "id": "BIOMASS_WASTE_PAPER",
+   "name": "Paper and cardboard",
+   "group": "Biofuels and biomass",
+   "sub": "Biofuels and biomass",
+   "label": "Paper and cardboard"
+  },
+  {
+   "id": "BIOMASS_WASTE_PAPER_FABRIC",
+   "name": "Pulp and paper mill residues",
+   "group": "Biofuels and biomass",
+   "sub": "Biofuels and biomass",
+   "label": "Pulp and paper mill residues"
+  },
+  {
+   "id": "BIOMASS_FORESTRY_RESIDUAL",
+   "name": "Residual forest biomass",
+   "group": "Biofuels and biomass",
+   "sub": "Biofuels and biomass",
+   "label": "Residual forest biomass"
+  },
+  {
+   "id": "SNG_EHP",
+   "name": "Synthetic natural gas",
+   "group": "Biofuels and biomass",
+   "sub": "Biofuels and biomass",
+   "label": "Synthetic natural gas"
+  },
+  {
+   "id": "BIOMASS_FORESTRY_UNEXPLOITED",
+   "name": "Unharvested wood",
+   "group": "Biofuels and biomass",
+   "sub": "Biofuels and biomass",
+   "label": "Unharvested wood"
+  },
+  {
+   "id": "CO2_E",
+   "name": "CO2 emitted",
+   "group": "Carbon",
+   "sub": "Carbon",
+   "label": "CO2 emitted"
+  },
+  {
+   "id": "ACETIC_ACID",
+   "name": "Acetic acid",
+   "group": "Chemicals and plastics",
+   "sub": "Chemicals and plastics",
+   "label": "Acetic acid"
+  },
+  {
+   "id": "ACETONE",
+   "name": "Acetone",
+   "group": "Chemicals and plastics",
+   "sub": "Chemicals and plastics",
+   "label": "Acetone"
+  },
+  {
+   "id": "BENZENE",
+   "name": "Benzene",
+   "group": "Chemicals and plastics",
+   "sub": "Chemicals and plastics",
+   "label": "Benzene"
+  },
+  {
+   "id": "ETHANE",
+   "name": "Ethane",
+   "group": "Chemicals and plastics",
+   "sub": "Chemicals and plastics",
+   "label": "Ethane"
+  },
+  {
+   "id": "ETHYLBENZENE",
+   "name": "Ethylbenzene",
+   "group": "Chemicals and plastics",
+   "sub": "Chemicals and plastics",
+   "label": "Ethylbenzene"
+  },
+  {
+   "id": "ETHYLENE",
+   "name": "Ethylene",
+   "group": "Chemicals and plastics",
+   "sub": "Chemicals and plastics",
+   "label": "Ethylene"
+  },
+  {
+   "id": "PHENOL",
+   "name": "Phenol",
+   "group": "Chemicals and plastics",
+   "sub": "Chemicals and plastics",
+   "label": "Phenol"
+  },
+  {
+   "id": "PE",
+   "name": "Polyethylene",
+   "group": "Chemicals and plastics",
+   "sub": "Chemicals and plastics",
+   "label": "Polyethylene"
+  },
+  {
+   "id": "PET",
+   "name": "Polyethylene terephthalate",
+   "group": "Chemicals and plastics",
+   "sub": "Chemicals and plastics",
+   "label": "Polyethylene terephthalate"
+  },
+  {
+   "id": "PP",
+   "name": "Polypropylene",
+   "group": "Chemicals and plastics",
+   "sub": "Chemicals and plastics",
+   "label": "Polypropylene"
+  },
+  {
+   "id": "PS",
+   "name": "Polystyrene",
+   "group": "Chemicals and plastics",
+   "sub": "Chemicals and plastics",
+   "label": "Polystyrene"
+  },
+  {
+   "id": "PVC",
+   "name": "Polyvinyl chloride",
+   "group": "Chemicals and plastics",
+   "sub": "Chemicals and plastics",
+   "label": "Polyvinyl chloride"
+  },
+  {
+   "id": "PROPYLENE",
+   "name": "Propylene",
+   "group": "Chemicals and plastics",
+   "sub": "Chemicals and plastics",
+   "label": "Propylene"
+  },
+  {
+   "id": "STYRENE",
+   "name": "Styrene",
+   "group": "Chemicals and plastics",
+   "sub": "Chemicals and plastics",
+   "label": "Styrene"
+  },
+  {
+   "id": "TOLUENE",
+   "name": "Toluene",
+   "group": "Chemicals and plastics",
+   "sub": "Chemicals and plastics",
+   "label": "Toluene"
+  },
+  {
+   "id": "XYLENE",
+   "name": "Xylene",
+   "group": "Chemicals and plastics",
+   "sub": "Chemicals and plastics",
+   "label": "Xylene"
+  },
+  {
+   "id": "ELEC_EXPORT_EHV",
+   "name": "Electricity exports, extra-high voltage",
+   "group": "Electricity, hydrogen and imports",
+   "sub": "Electricity, hydrogen and imports",
+   "label": "Electricity exports, extra-high voltage"
+  },
+  {
+   "id": "ELEC_EXPORT_HV",
+   "name": "Electricity exports, high voltage",
+   "group": "Electricity, hydrogen and imports",
+   "sub": "Electricity, hydrogen and imports",
+   "label": "Electricity exports, high voltage"
+  },
+  {
+   "id": "ELEC_EXPORT_LV",
+   "name": "Electricity exports, low voltage",
+   "group": "Electricity, hydrogen and imports",
+   "sub": "Electricity, hydrogen and imports",
+   "label": "Electricity exports, low voltage"
+  },
+  {
+   "id": "ELEC_EXPORT_MV",
+   "name": "Electricity exports, medium voltage",
+   "group": "Electricity, hydrogen and imports",
+   "sub": "Electricity, hydrogen and imports",
+   "label": "Electricity exports, medium voltage"
+  },
+  {
+   "id": "ELECTRICITY_EHV",
+   "name": "Electricity import",
+   "group": "Electricity, hydrogen and imports",
+   "sub": "Electricity, hydrogen and imports",
+   "label": "Electricity import"
+  },
+  {
+   "id": "H2_EHP",
+   "name": "Hydrogen",
+   "group": "Electricity, hydrogen and imports",
+   "sub": "Electricity, hydrogen and imports",
+   "label": "Hydrogen"
+  },
+  {
+   "id": "COAL",
+   "name": "Coal",
+   "group": "Fossil fuels and uranium",
+   "sub": "Fossil fuels and uranium",
+   "label": "Coal"
+  },
+  {
+   "id": "DIESEL",
+   "name": "Diesel",
+   "group": "Fossil fuels and uranium",
+   "sub": "Fossil fuels and uranium",
+   "label": "Diesel"
+  },
+  {
+   "id": "GASOLINE",
+   "name": "Gasoline",
+   "group": "Fossil fuels and uranium",
+   "sub": "Fossil fuels and uranium",
+   "label": "Gasoline"
+  },
+  {
+   "id": "HFO",
+   "name": "Heavy fuel oil",
+   "group": "Fossil fuels and uranium",
+   "sub": "Fossil fuels and uranium",
+   "label": "Heavy fuel oil"
+  },
+  {
+   "id": "JETFUEL",
+   "name": "Jetfuel",
+   "group": "Fossil fuels and uranium",
+   "sub": "Fossil fuels and uranium",
+   "label": "Jetfuel"
+  },
+  {
+   "id": "LFO",
+   "name": "Light fuel oil",
+   "group": "Fossil fuels and uranium",
+   "sub": "Fossil fuels and uranium",
+   "label": "Light fuel oil"
+  },
+  {
+   "id": "LNG",
+   "name": "Liquified natural gas",
+   "group": "Fossil fuels and uranium",
+   "sub": "Fossil fuels and uranium",
+   "label": "Liquified natural gas"
+  },
+  {
+   "id": "NG_EHP",
+   "name": "Natural gas",
+   "group": "Fossil fuels and uranium",
+   "sub": "Fossil fuels and uranium",
+   "label": "Natural gas"
+  },
+  {
+   "id": "PROPANE",
+   "name": "Propane",
+   "group": "Fossil fuels and uranium",
+   "sub": "Fossil fuels and uranium",
+   "label": "Propane"
+  },
+  {
+   "id": "URANIUM",
+   "name": "Uranium",
+   "group": "Fossil fuels and uranium",
+   "sub": "Fossil fuels and uranium",
+   "label": "Uranium"
+  },
+  {
+   "id": "RES_GEO",
+   "name": "Geothermal resource",
+   "group": "Renewable flows",
+   "sub": "Renewable flows",
+   "label": "Geothermal resource"
+  },
+  {
+   "id": "RES_HYDRO",
+   "name": "Hydro resource",
+   "group": "Renewable flows",
+   "sub": "Renewable flows",
+   "label": "Hydro resource"
+  },
+  {
+   "id": "RES_WIND_OFFSHORE",
+   "name": "Offshore wind resource",
+   "group": "Renewable flows",
+   "sub": "Renewable flows",
+   "label": "Offshore wind resource"
+  },
+  {
+   "id": "RES_WIND_ONSHORE",
+   "name": "Onshore wind resource",
+   "group": "Renewable flows",
+   "sub": "Renewable flows",
+   "label": "Onshore wind resource"
+  },
+  {
+   "id": "RES_SOLAR",
+   "name": "Solar resource",
+   "group": "Renewable flows",
+   "sub": "Renewable flows",
+   "label": "Solar resource"
+  },
+  {
+   "id": "RES_TIDAL",
+   "name": "Tidal resource",
+   "group": "Renewable flows",
+   "sub": "Renewable flows",
+   "label": "Tidal resource"
+  }
+ ]
+}

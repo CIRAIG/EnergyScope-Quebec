@@ -1,0 +1,5 @@
+# Results live in ../out/webdemo (git-ignored); these are local leftovers
+__pycache__/
+*.log
+*_backup*
+backups_pre_tornado/

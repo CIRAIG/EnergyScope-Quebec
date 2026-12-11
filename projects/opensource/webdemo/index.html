@@ -1,0 +1,665 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ES-QC</title>
+    <link rel="icon" type="image/png" href="/assets/icon.png" />
+    <link rel="stylesheet" href="/static/app.css" />
+    <script>
+      window.SCHEMA = "__SCHEMA__"; // replaced by the server with the parameter schema
+    </script>
+  </head>
+  <body>
+    <header class="top">
+      <a class="brand" href="#/run"
+        ><span class="logo"><img src="/assets/icon.png" alt="" /></span><b>ES-QC</b><em>EnergyScope Québec</em></a
+      >
+      <nav>
+        <a href="#/run" id="n-run">New run</a><a href="#/results" id="n-results">Results</a
+        ><a href="#/sens" id="n-sens">Sensitivity</a><a href="#/tornado" id="n-tornado">Tornado</a
+        ><a href="#/history" id="n-history">History</a><a href="#/about" id="n-about">Guide</a>
+      </nav>
+      <div class="right">
+        <button
+          id="bell"
+          class="iconbtn"
+          aria-label="Sound and notification when a run ends"
+          title="Sound and notification when a run ends"
+        ></button
+        ><button
+          id="quit"
+          class="iconbtn"
+          aria-label="Quit the application"
+          title="Quit the application"
+          style="font-weight: 700"
+        >
+          &#x23FB;</button
+        ><button
+          id="theme"
+          class="iconbtn"
+          aria-label="Switch between light and dark mode"
+          title="Light / dark mode"
+        ></button>
+      </div>
+    </header>
+    <div id="runpanel" role="status" aria-live="polite"></div>
+    <div
+      id="stalewarn"
+      style="
+        display: none;
+        background: var(--warn-soft);
+        color: var(--warn-ink);
+        padding: 9px 24px;
+        font-size: 13.5px;
+        border-bottom: 1px solid var(--line);
+      "
+    ></div>
+    <div
+      id="diskwarn"
+      style="
+        display: none;
+        background: var(--warn-soft);
+        color: var(--warn-ink);
+        padding: 9px 24px;
+        font-size: 13.5px;
+        border-bottom: 1px solid var(--line);
+      "
+    ></div>
+    <main>
+      <section class="page" id="page-run">
+        <div class="wrap">
+          <div class="pagehead">
+            <h1>New run</h1>
+            <p>
+              Choose a calculation, shape a scenario, then run the model. Everything is compared with the reference
+              scenario.
+            </p>
+          </div>
+          <div class="layout">
+            <div>
+              <section class="card step">
+                <div class="stephead">
+                  <span class="num">1</span>
+                  <div>
+                    <h3>Calculation</h3>
+                    <p>What do you want to compute?</p>
+                  </div>
+                </div>
+                <div class="modecards" id="modecards" role="radiogroup" aria-label="Type of calculation">
+                  <button class="mc on" data-v="snapshot" role="radio" aria-checked="true">
+                    <svg
+                      width="34"
+                      height="34"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.7"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <rect x="3" y="5" width="18" height="16" rx="2.5" />
+                      <path d="M3 10h18M8 3v4M16 3v4" /></svg
+                    ><b>Snapshot</b><span>One year of the energy system</span><em>under 1 min</em>
+                  </button>
+                  <button class="mc" data-v="pathway" role="radio" aria-checked="false">
+                    <svg
+                      width="34"
+                      height="34"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.7"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M3 18c4 0 4-12 9-12s5 12 9 12" />
+                      <circle cx="3" cy="18" r="1.3" />
+                      <circle cx="21" cy="18" r="1.3" /></svg
+                    ><b>Pathway</b><span>The whole transition, 2020 to 2050</span
+                    ><em>about 5 to 8 min, with dashboard</em>
+                  </button>
+                </div>
+                <div class="sub" id="subyear">
+                  <label class="f" for="year">Year</label
+                  ><select id="year" style="max-width: 200px">
+                    <option>2020</option>
+                    <option>2025</option>
+                    <option selected>2030</option>
+                    <option>2035</option>
+                    <option>2040</option>
+                    <option>2045</option>
+                    <option>2050</option>
+                  </select>
+                </div>
+                <div class="sub" id="sublimit" style="display: none">
+                  <label class="f" for="limit"
+                    >Solver time limit <span id="o_limit" style="float: right; color: var(--brand-ink)"></span></label
+                  ><input type="range" id="limit" min="3" max="60" step="1" value="5" />
+                  <p class="note" style="margin-top: 6px">
+                    Only the solver is limited. Reading the data and building the dashboard add about 2 min. If the
+                    limit is reached, the best solution found is kept and flagged. Around 5 min is usually needed.
+                  </p>
+                </div>
+              </section>
+
+              <section class="card step">
+                <div class="stephead">
+                  <span class="num">2</span>
+                  <div>
+                    <h3>Scenario</h3>
+                    <p>
+                      Change costs, set limits, change the demand or add emission constraints. Skip it to run the
+                      reference.
+                    </p>
+                  </div>
+                </div>
+                <label class="f">Quick start</label>
+                <div class="chips" id="presets"></div>
+                <div class="tabs2" id="stab" role="tablist">
+                  <button data-v="costs" class="on">Costs</button><button data-v="limits">Limits</button
+                  ><button data-v="demand">Demand</button><button data-v="carbon">Emissions</button
+                  ><button data-v="transition" id="tabtrans" style="display: none">Transition</button>
+                </div>
+
+                <div class="tabpanel" id="tabpanel">
+                  <div id="pane-model">
+                    <div class="grid2" style="margin-bottom: 14px">
+                      <div>
+                        <label class="f">Applies to</label>
+                        <div class="seg" id="kindseg">
+                          <button data-v="tech" class="on">Technologies</button><button data-v="res">Resources</button>
+                        </div>
+                      </div>
+                      <div>
+                        <label class="f" for="b-param">What to change</label
+                        ><select id="b-param"></select>
+                      </div>
+                    </div>
+                    <label class="f" for="b-search">What do you want to change?</label>
+                    <div class="search">
+                      <svg
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                      >
+                        <circle cx="11" cy="11" r="7" />
+                        <path d="m20 20-3.5-3.5" /></svg
+                      ><input
+                        type="search"
+                        id="b-search"
+                        placeholder="Search by name, e.g. wind, nuclear, electric car, gas..."
+                        autocomplete="off"
+                      />
+                    </div>
+                    <p class="note" style="margin: 6px 0 8px"><span id="b-count"></span></p>
+                    <select id="b-item" size="6" aria-label="Matching items" class="itemlist"></select>
+                    <details class="browse">
+                      <summary>Browse by category instead</summary>
+                      <div class="grid2" style="margin-top: 10px">
+                        <div>
+                          <label class="f" for="b-group">Category</label
+                          ><select id="b-group"></select>
+                        </div>
+                        <div>
+                          <label class="f" for="b-sub">Sub-category</label
+                          ><select id="b-sub"></select>
+                        </div>
+                      </div>
+                    </details>
+                    <div class="sub" style="margin-top: 16px">
+                      <label class="f">New value</label>
+                      <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap">
+                        <div class="seg" id="opseg">
+                          <button data-v="mult" class="on">multiply by</button><button data-v="set">set to</button>
+                        </div>
+                        <input type="number" id="b-val" step="any" min="0" aria-label="Value" /><span
+                          class="note"
+                          id="b-unit"
+                        ></span>
+                      </div>
+                      <div class="refline" id="b-ref"></div>
+                      <div id="yearsbox" style="display: none; margin-top: 12px">
+                        <label class="f">Apply to these years</label>
+                        <div class="chips" id="b-years"></div>
+                      </div>
+                      <div style="margin-top: 10px"><span class="preview" id="b-prev"></span></div>
+                      <div class="errline" id="b-err" role="alert"></div>
+                      <p class="note" id="b-hint" style="margin-top: 8px"></p>
+                    </div>
+                    <div class="rowfoot"><span></span><button class="primary" id="b-add">Add to scenario</button></div>
+                  </div>
+
+                  <div id="pane-transition" style="display: none"></div>
+
+                  <div id="pane-demand" style="display: none">
+                    <div class="dtop">
+                      <p class="hint">
+                        Each bar is the reference demand. Type a multiplier to change it: 1 keeps the reference, 0.8 is
+                        20 % less, 1.2 is 20 % more. Changes appear in your scenario.
+                      </p>
+                      <div class="dctl">
+                        <span id="d-showbox" style="display: none"
+                          ><label class="f" for="d-show">Show values for</label
+                          ><select id="d-show"></select
+                        ></span>
+                        <span id="d-yearsbox" style="display: none"
+                          ><label class="f">Apply to these years</label>
+                          <div class="chips" id="d-years"></div
+                        ></span>
+                        <button class="link" id="d-reset">Reset demand</button>
+                      </div>
+                    </div>
+                    <div id="d-panel"></div>
+                  </div>
+
+                  <div id="pane-carbon" style="display: none">
+                    <div id="budgetbox" style="display: none; margin-bottom: 20px">
+                      <label class="f">Cumulative emission budget, 2020 to 2050</label>
+                      <div class="optcards" id="budgetseg">
+                        <button class="opt on" data-v="">
+                          <b>No budget</b><span>Only the yearly caps apply</span>
+                        </button>
+                        <button class="opt" data-v="67">
+                          <b>2 &deg;C, 67 %</b
+                          ><span
+                            >883,428 kt CO2-eq. IPCC scenario: limits warming to 2 &deg;C with a 67 % probability</span
+                          >
+                        </button>
+                        <button class="opt" data-v="83">
+                          <b>2 &deg;C, 83 %</b
+                          ><span>691,000 kt CO2-eq. Stricter: 2 &deg;C with an 83 % probability</span>
+                        </button>
+                      </div>
+                      <div class="bslider" id="bslider">
+                        <div class="bsrow">
+                          <label for="bsr">Or choose any budget</label
+                          ><span class="bsval"
+                            ><input type="number" id="bsn" step="5000" aria-label="Budget in kt CO2-eq" />
+                            <small>kt CO2-eq</small></span
+                          >
+                        </div>
+                        <input type="range" id="bsr" step="5000" aria-label="Cumulative emission budget" />
+                        <div class="bsscale"><span id="bsmin"></span><span id="bsmax"></span></div>
+                        <p class="note" id="bsnote"></p>
+                      </div>
+                    </div>
+                    <label class="f">Emission cap for a given year</label>
+                    <div class="seg" id="capopseg">
+                      <button data-v="set" class="on">set to</button><button data-v="mult">x reference emissions</button
+                      ><button data-v="none" id="capnone">remove the cap</button>
+                    </div>
+                    <div style="display: flex; gap: 10px; align-items: center; margin-top: 12px">
+                      <input type="number" id="cap-val" step="any" min="0" aria-label="Cap value" /><span
+                        class="note"
+                        id="cap-unit"
+                      ></span>
+                    </div>
+                    <div id="capyearsbox" style="display: none; margin-top: 12px">
+                      <label class="f">Years</label>
+                      <div class="chips" id="cap-years"></div>
+                    </div>
+                    <p class="note" id="capnote" style="margin-top: 10px"></p>
+                    <div class="rowfoot">
+                      <span></span><button class="primary" id="cap-add">Add cap to scenario</button>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <section class="card step">
+                <div class="sumhead"><h3>Recent runs</h3></div>
+                <div id="recent"></div>
+              </section>
+            </div>
+
+            <aside class="aside">
+              <div class="card" id="chbox">
+                <div class="sumhead">
+                  <h3>Your scenario <span class="count" id="chn">0</span></h3>
+                  <button class="link" id="chclear">Clear all</button>
+                </div>
+                <div class="sumline" id="sumline"></div>
+                <div id="chlist"></div>
+                <div class="scbtns">
+                  <button class="ghost" id="sc-save" title="Write these settings to a small file you can keep or send">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M12 4v11m0 0l-4-4m4 4l4-4M4 17v3h16v-3" /></svg
+                    >Save scenario</button
+                  ><button class="ghost" id="sc-open" title="Load settings saved earlier">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M12 15V4m0 0L8 8m4-4l4 4M4 17v3h16v-3" /></svg
+                    >Open scenario</button
+                  ><input type="file" id="sc-file" accept=".json,application/json" hidden />
+                </div>
+                <div class="runbox">
+                  <label class="fl" for="runname">Name this run <span>(optional)</span></label>
+                  <input
+                    type="text"
+                    id="runname"
+                    class="txt"
+                    maxlength="60"
+                    placeholder="e.g. Wind boost 2040"
+                    aria-label="Name of the run"
+                    autocomplete="off"
+                  />
+                  <label id="savebox" class="chk"
+                    ><input type="checkbox" id="saveres" /><span
+                      ><b>Save results</b
+                      ><small>Keep the full <code>_Results.pkl</code> to analyse the run in Python</small></span
+                    ></label
+                  >
+                  <button class="primary big" id="go">Run the model</button>
+                  <p class="note" id="goinfo"></p>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="page-results"></section>
+
+      <section class="page" id="page-sens"></section>
+      <section class="page" id="page-tornado"></section>
+      <section class="page" id="page-about">
+        <div class="wrap guide">
+          <div class="pagehead">
+            <h1>Guide</h1>
+            <p>What the reference scenario is, what each setting means, and how to read the results.</p>
+          </div>
+          <nav class="toc card">
+            <a href="#/about/g-calc">Snapshot or pathway</a><a href="#/about/g-ref">Reference scenario</a
+            ><a href="#/about/g-params">Settings</a><a href="#/about/g-res">Reading results</a
+            ><a href="#/about/g-time">Run times</a><a href="#/about/g-files">Your files</a
+            ><a href="#/about/g-trouble">When something goes wrong</a>
+          </nav>
+
+          <section class="card" id="g-calc">
+            <h2>Snapshot or pathway</h2>
+            <p>
+              <b>Snapshot</b>: the energy system of <i>one year</i> (2020 to 2050), optimised for the lowest total cost
+              of that year. Takes under 1 minute. Good for exploring a question quickly.
+            </p>
+            <p>
+              <b>Pathway</b>: the whole trajectory 2020 to 2050 in 5-year phases. The model chooses when to invest so
+              that the <i>transition</i> costs the least, with the pace of change limited by the transition settings.
+              Takes about 5 to 8 minutes and produces the full dashboard.
+            </p>
+          </section>
+
+          <section class="card" id="g-ref">
+            <h2>The reference scenario</h2>
+            <p>
+              The <b>reference scenario</b> is the model run with the project's standard data and no change at all.
+              Every result on this site is compared with it: &ldquo;+3 %&rdquo; always means &ldquo;3 % more than the
+              reference&rdquo;.
+            </p>
+            <h3>What both calculations share</h3>
+            <ul>
+              <li>
+                <b>Where it comes from:</b> the data files of the repository (<code>shared/data</code> for the
+                technologies, resources and demands; <code>projects/pathway/model</code> for the pathway). The reference
+                is computed once, then kept. It is <b>recomputed automatically</b> when the data or the model code are
+                edited.
+              </li>
+              <li>
+                <b>Years:</b> 2020 and 2025 are historical, so they cannot be changed. You can change 2030, 2035, 2040,
+                2045 and 2050.
+              </li>
+              <li>
+                <b>Demand:</b> a <b>business-as-usual (BAU)</b> projection: no additional sobriety or efficiency policy.
+                You can scale it with the demand multipliers.
+              </li>
+              <li>
+                <b>International trips:</b> passenger and freight transport include the
+                <b>extra-long-distance (ELD)</b> trips, that is international aviation (passengers and cargo),
+                international shipping (bulk carriers, container ships and oil tankers) and long-distance rail and road.
+                Their demand is part of the reference, and their fuel use and emissions are counted in the results like
+                any other transport. This is a wider scope than the national inventory, which leaves international
+                aviation and shipping out of the provincial total, so the emissions of the model are higher than the
+                inventory for transport.
+              </li>
+              <li>
+                <b>Cost:</b> all costs are in Canadian dollars (M$CAD = million), spread and discounted as the model
+                defines them.
+              </li>
+            </ul>
+
+            <h3>Reference snapshot</h3>
+            <ul>
+              <li>The data of the chosen year, optimised on its own: no link with the other years.</li>
+              <li>
+                <b>Discount and hurdle rates:</b> <b>4 %</b> for both. The <b>hurdle rate</b> is used to spread the
+                investment cost of each technology over its lifetime (annuity); the <b>social discount rate</b> brings
+                costs of different years to a common date. The snapshot has no value of its own for them, so it uses the
+                model default of 4 %.
+              </li>
+              <li>
+                <b>Emissions:</b> a snapshot has <b>no emission cap</b>, whatever the year. Emissions are a result, not
+                a constraint, unless you add a cap.
+              </li>
+              <li>
+                <b>2050:</b> the 2050 snapshot includes the assumptions of the Qu&eacute;bec 2050 scenario, which
+                describe what is realistic for the province at that horizon (they are not an emission target): no
+                plug-in carbon capture and no depleted-field carbon storage; existing hydropower kept at its present
+                capacity and used at least at its present level; nuclear at most 12 GW; limited new hydropower and solar
+                potential; no imports of biofuels or hydrogen; electricity imports and exports kept at their 2023 level;
+                the existing onshore wind fleet retired (end of life); no tramways; no industrial electric heat pumps
+                for very high temperature.
+              </li>
+            </ul>
+
+            <h3>Reference pathway</h3>
+            <ul>
+              <li>
+                <b>Discount and hurdle rates:</b> a <b>hurdle rate of 6 %</b> for every technology and year (it spreads
+                each investment over the lifetime of the technology), and a <b>social discount rate of 2.85 %</b> (it
+                brings the costs of all years back to a common date, so that a cost paid later weighs less).
+              </li>
+              <li>
+                <b>Capacity over time (stocks):</b> the installed capacity of each technology at the end of a phase is
+                the capacity at its start, plus what is built during the phase, minus what reaches the end of its
+                lifetime. The plants of 2020 are known by age, so each one retires when its life ends. A technology can
+                be retired earlier only where the data allows it.
+              </li>
+              <li>
+                <b>Limits on change:</b> in one 5-year phase, only a given share of the heat demand, of the electricity
+                supply, of passenger mobility and of freight can change technology; the cost of a single phase is also
+                capped as a share of the whole transition (see Transition below). This prevents a whole system from
+                being replaced in 5 years. The reference value of each limit is shown next to its field.
+              </li>
+              <li>
+                <b>Emissions:</b> a <b>yearly cap</b> applies from 2035: 37,816 kt CO2-eq in 2035, 2040 and 2045, then 0
+                (net zero) in 2050. These caps follow the targets of the Qu&eacute;bec government (a 37.5 % cut below
+                1990 in 2035 and carbon neutrality in 2050), applied to the share of emissions that comes from energy.
+                There is no cap in 2030.
+              </li>
+              <li>
+                <b>Cumulative budget:</b> the reference has <b>no cumulative budget</b>. You can add one in the
+                Emissions tab: <span id="g-budgets"></span>. The first corresponds to the maximum cumulative budget
+                compatible with the IPCC global trajectory of 2 &deg;C at 67 % probability, allocated to Qu&eacute;bec
+                per capita.
+              </li>
+            </ul>
+          </section>
+
+          <section class="card" id="g-params">
+            <h2>Settings</h2>
+            <h3>Costs</h3>
+            <ul id="g-costs"></ul>
+            <p class="note">
+              &ldquo;Multiply by&rdquo; works on the reference value of each year: 1.5 means 50 % more than the
+              reference, every year.
+            </p>
+            <h3>Limits</h3>
+            <ul id="g-limits"></ul>
+            <h3>Demand</h3>
+            <p>
+              The demand panel shows the reference demand of each end use and sector, a business-as-usual (BAU)
+              projection. A multiplier of 1 is the reference, 0.8 is 20 % less. In a pathway you can set a different
+              multiplier for each future year. Mobility distances: <b>SD</b> short (below 40 km), <b>MD</b> medium (40
+              to 320 km), <b>LD</b> long (320 to 1,000 km), <b>ELD</b> extra-long (above 1,000 km). Mobility is in
+              passenger-km (Mpkm) or tonne-km (Mtkm), the other demands in GWh per year.
+            </p>
+            <h3>Emissions</h3>
+            <ul>
+              <li>
+                <b>Cumulative budget</b> (pathway): total emissions allowed from 2020 to 2050. Choose one of the two
+                IPCC budgets or any value with the slider. The lowest value is what the years 2020 and 2025 and the
+                first phase already emit (history).
+              </li>
+              <li>
+                <b>Yearly cap</b> (kt CO2-eq): an upper limit on the emissions of one year. A cap you add replaces the
+                default one of that year. Too tight a cap makes the model infeasible.
+              </li>
+            </ul>
+            <h3>Transition (pathway only)</h3>
+            <p>
+              These settings control how fast the system can change in one 5-year phase. The reference value is shown
+              next to each field.
+            </p>
+            <ul id="g-trans"></ul>
+          </section>
+
+          <section class="card" id="g-res">
+            <h2>Reading the results</h2>
+            <ul>
+              <li>
+                <b>Total cost</b> (snapshot): the yearly cost of the energy system of that year.
+                <b>Transition cost</b> (pathway): the cost of the whole transition, as the model computes it.
+              </li>
+              <li><b>Emissions</b>: CO2-equivalent of that year (snapshot) or cumulated over the pathway.</li>
+              <li>
+                <b>Solver: Optimal</b> means the best possible solution was found (within a tiny tolerance: 0.05 % for a
+                pathway, 0.01 % for a snapshot). <b>Time limit</b> means the solver stopped early. The <b>gap</b> then
+                tells how far the solution can be from the best possible cost: a gap of 1 % means the true optimum is at
+                most 1 % lower.
+              </li>
+              <li>
+                <b>Compared with</b>: instead of the reference, you can compare a run with another run of the same kind.
+              </li>
+              <li>
+                <b>Export to Excel</b> gives the summary, scenario, capacities, resource use and (pathway) yearly
+                results. <b>Save results</b> before a run keeps everything the model computed in a
+                <code>_Results.pkl</code> file for analysis in Python.
+              </li>
+            </ul>
+          </section>
+
+          <section class="card" id="g-time">
+            <h2>Run times</h2>
+            <ul>
+              <li>
+                The very first calculation on a computer is slow: Julia and its packages are installed and compiled
+                once.
+              </li>
+              <li>Each time the application starts, the first run also loads Julia (about 1 minute).</li>
+              <li>
+                The reference is computed once, the first time it is needed (a pathway reference takes about 5 minutes),
+                then kept.
+              </li>
+              <li>
+                The <b>solver time limit</b> of a pathway only bounds the solver. Reading the data, building the model
+                and the dashboard come on top. If the limit is too short, no solution may be found yet: increase it (5
+                minutes is typical).
+              </li>
+              <li>Only one calculation runs at a time; the others wait in the queue, shown in the panel at the top.</li>
+            </ul>
+          </section>
+
+          <section class="card" id="g-files">
+            <h2>Your files</h2>
+            <ul>
+              <li>
+                Everything you produce stays on your computer, in <code>projects/opensource/out/webdemo</code> (not
+                tracked by git). Nothing is sent online.
+              </li>
+              <li>
+                <b>Save scenario</b> (in the scenario box) writes your settings to a small file you can keep, send to a
+                colleague, and open again with <b>Open scenario</b>.
+              </li>
+              <li>
+                The History keeps every run until you delete it. A warning appears when the saved results exceed 10 GB.
+              </li>
+              <li>
+                Closing the window stops the application. If a calculation is running, it keeps going; start ES-QC again
+                to see it.
+              </li>
+            </ul>
+          </section>
+
+          <section class="card" id="g-trouble">
+            <h2>When something goes wrong</h2>
+            <ul>
+              <li>
+                <b>&ldquo;Infeasible&rdquo; or no solution:</b> the settings contradict each other (for example a
+                capacity maximum below what already exists, or an emission cap that cannot be met). Relax one of them.
+              </li>
+              <li>
+                <b>The calculation process stopped unexpectedly:</b> usually not enough memory. Close other programs: a
+                pathway needs several GB free.
+              </li>
+              <li><b>Anything else:</b> the details are in <code>projects/opensource/out/webdemo/worker.log</code>.</li>
+            </ul>
+          </section>
+        </div>
+      </section>
+
+      <section class="page" id="page-history">
+        <div class="wrap">
+          <div class="pagehead">
+            <h1>History</h1>
+            <p>Every run is kept on the server until you delete it.</p>
+          </div>
+          <div class="card">
+            <div class="histtop">
+              <div class="seg" id="hfilter">
+                <button data-v="all" class="on">All</button><button data-v="pathway">Pathway</button
+                ><button data-v="snapshot">Snapshot</button><button data-v="sens">Sensitivity</button
+                ><button data-v="tornado">Tornado</button>
+              </div>
+              <span class="note" id="hcount"></span>
+            </div>
+            <div id="histbox"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <div id="toast"></div>
+    <script src="/plotly.min.js"></script>
+    <script src="/static/js/sens.js"></script>
+    <script src="/static/js/tornado.js"></script>
+    <script src="/static/js/core.js"></script>
+    <script src="/static/js/run-form.js"></script>
+    <script src="/static/js/demand.js"></script>
+    <script src="/static/js/run-launch.js"></script>
+    <script src="/static/js/guide.js"></script>
+    <script src="/static/js/scenario.js"></script>
+    <script src="/static/js/notify.js"></script>
+    <script src="/static/js/panel.js"></script>
+    <script src="/static/js/history.js"></script>
+    <script src="/static/js/results.js"></script>
+    <script src="/static/js/app.js"></script>
+  </body>
+</html>

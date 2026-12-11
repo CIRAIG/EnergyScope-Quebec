@@ -28,25 +28,42 @@ function askNotifyPermission() {
   } catch (e) {}
 }
 function chime(ok) {
+  // success: a quick rising arpeggio (G4, C5, E5) that rings out on the last note, like a confirmation; failure: two falling notes.
+  // Sine waves, slow attack and a low-pass filter keep it soft and free of clipping.
   try {
     const A = window.AudioContext || window.webkitAudioContext,
       c = new A();
     c.resume && c.resume();
-    const t = c.currentTime;
-    (ok ? [659.25, 880] : [392, 311.13]).forEach((f, i) => {
-      const o = c.createOscillator(),
+    const t = c.currentTime,
+      lp = c.createBiquadFilter();
+    lp.type = "lowpass";
+    lp.frequency.value = 1800;
+    lp.connect(c.destination);
+    const notes = ok
+      ? [
+          [392, 0, 0.5],
+          [523.25, 0.11, 0.5],
+          [659.25, 0.22, 1.5],
+        ]
+      : [
+          [293.66, 0, 0.9],
+          [220, 0.22, 1.3],
+        ];
+    notes.forEach(([f, dt, len]) => {
+      const at = t + dt,
+        o = c.createOscillator(),
         g = c.createGain();
       o.type = "sine";
       o.frequency.value = f;
       o.connect(g);
-      g.connect(c.destination);
-      g.gain.setValueAtTime(0, t + i * 0.18);
-      g.gain.linearRampToValueAtTime(0.16, t + i * 0.18 + 0.02);
-      g.gain.exponentialRampToValueAtTime(0.001, t + i * 0.18 + 0.9);
-      o.start(t + i * 0.18);
-      o.stop(t + i * 0.18 + 1);
+      g.connect(lp);
+      g.gain.setValueAtTime(0, at);
+      g.gain.linearRampToValueAtTime(ok ? 0.13 : 0.11, at + 0.025);
+      g.gain.exponentialRampToValueAtTime(0.001, at + len);
+      o.start(at);
+      o.stop(at + len + 0.1);
     });
-    setTimeout(() => c.close(), 2000);
+    setTimeout(() => c.close(), 2500);
   } catch (e) {}
 }
 function notifyEnd(id, name, ok, link) {

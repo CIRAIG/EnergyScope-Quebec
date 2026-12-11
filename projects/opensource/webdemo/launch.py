@@ -4,10 +4,13 @@ The window's power button (top right) stops everything."""
 
 import json
 import os
+import plistlib
+import shlex
 import shutil
 import socket
 import subprocess
 import sys
+import tempfile
 import time
 import urllib.request
 import webbrowser
@@ -266,16 +269,81 @@ def create_shortcut():
     print("Shortcut ES-QC created on the desktop. Pin it to the taskbar from there (right-click).")
 
 
+APP_SCRIPT = """#!/bin/sh
+# Starts ES-QC in the background; messages go to out/webdemo/launcher.log
+export PATH="/opt/homebrew/bin:/usr/local/bin:$HOME/.juliaup/bin:$PATH"
+cd {here}
+PY=python3
+for d in .venv312 .venv venv; do
+  if [ -x {root}/$d/bin/python ]; then PY={root}/$d/bin/python; break; fi
+done
+mkdir -p ../out/webdemo
+nohup "$PY" launch.py >> ../out/webdemo/launcher.log 2>&1 &
+"""
+
+
+def make_icns(png, dest):
+    """Converts a PNG into an .icns with the tools of macOS (sips, iconutil). Returns False when they are not available."""
+    sizes = {
+        "icon_16x16.png": 16,
+        "icon_16x16@2x.png": 32,
+        "icon_32x32.png": 32,
+        "icon_32x32@2x.png": 64,
+        "icon_128x128.png": 128,
+        "icon_128x128@2x.png": 256,
+    }
+    try:
+        with tempfile.TemporaryDirectory() as d:
+            iconset = Path(d) / "icon.iconset"
+            iconset.mkdir()
+            for name, px in sizes.items():
+                cmd = ["sips", "-z", str(px), str(px), str(png), "--out", str(iconset / name)]
+                subprocess.run(cmd, check=True, capture_output=True)
+            subprocess.run(["iconutil", "-c", "icns", str(iconset), "-o", str(dest)], check=True, capture_output=True)
+        return True
+    except (OSError, subprocess.CalledProcessError):
+        return False
+
+
+def create_macos_app(desk):
+    """macOS: ES-QC.app on the desktop, with the icon and no Terminal window. Returns its path."""
+    app = desk / "ES-QC.app"
+    if app.exists():
+        if not (app / "Contents" / "Info.plist").is_file():
+            fail(f"{app} already exists and is not an ES-QC application: remove or rename it, then try again.")
+        shutil.rmtree(app)  # the application created by an earlier run of this command
+    macos, resources = app / "Contents" / "MacOS", app / "Contents" / "Resources"
+    macos.mkdir(parents=True)
+    resources.mkdir(parents=True)
+    script = macos / "ES-QC"
+    script.write_text(APP_SCRIPT.format(here=shlex.quote(str(HERE)), root=shlex.quote(str(ROOT))))
+    script.chmod(0o755)
+    has_icon = make_icns(HERE / "assets" / "icon.png", resources / "icon.icns")
+    info = {
+        "CFBundleName": "ES-QC",
+        "CFBundleDisplayName": "ES-QC",
+        "CFBundleIdentifier": APP_ID,
+        "CFBundleExecutable": "ES-QC",
+        "CFBundlePackageType": "APPL",
+        "CFBundleVersion": "1",
+        "CFBundleShortVersionString": "1.0",
+    }
+    if has_icon:
+        info["CFBundleIconFile"] = "icon"
+    with open(app / "Contents" / "Info.plist", "wb") as fh:
+        plistlib.dump(info, fh)
+    app.touch()  # makes the Finder read the icon again
+    return app
+
+
 def create_shortcut_unix():
-    """macOS: ES-QC.command on the desktop (double-click). Linux: ES-QC.desktop with the icon."""
+    """macOS: ES-QC.app on the desktop (double-click). Linux: ES-QC.desktop with the icon."""
     desk = Path.home() / "Desktop"
     if not desk.is_dir():
         fail(f"No Desktop folder found in {Path.home()}.")
     start = HERE / "start.sh"
     if sys.platform == "darwin":
-        f = desk / "ES-QC.command"
-        f.write_text("#!/bin/sh\n" "exec " + json.dumps(str(start)) + "\n")
-        f.chmod(0o755)
+        f = create_macos_app(desk)
     else:
         f = desk / "ES-QC.desktop"
         f.write_text(

@@ -393,5 +393,36 @@ class PageTests(unittest.TestCase):
             self.assertNotIn(pattern, src, "a list the schema already provides is written again in the page")
 
 
+class MacAppTests(unittest.TestCase):
+    """The ES-QC.app written by `launch.py --shortcut` on macOS (the structure only: the icon needs the macOS tools)."""
+
+    def test_bundle_structure(self):
+        import plistlib
+
+        import launch
+
+        with tempfile.TemporaryDirectory() as d:
+            app = launch.create_macos_app(Path(d))
+            info = plistlib.loads((app / "Contents" / "Info.plist").read_bytes())
+            self.assertEqual(info["CFBundleExecutable"], "ES-QC")
+            script = app / "Contents" / "MacOS" / "ES-QC"
+            self.assertTrue(script.read_text().startswith("#!/bin/sh"))
+            self.assertIn("launch.py", script.read_text())
+            launch.create_macos_app(Path(d))  # running the command again replaces it without error
+            self.assertTrue(script.is_file())
+
+    def test_foreign_folder_is_not_deleted(self):
+        from unittest import mock
+
+        import launch
+
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "ES-QC.app").mkdir()
+            with mock.patch.object(launch, "fail", side_effect=SystemExit):  # the real one opens a dialog
+                with self.assertRaises(SystemExit):
+                    launch.create_macos_app(Path(d))
+            self.assertTrue((Path(d) / "ES-QC.app").is_dir())
+
+
 if __name__ == "__main__":
     unittest.main()

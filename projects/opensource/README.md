@@ -25,6 +25,22 @@ The AMPL version remains the reference. Both give the same total costs, up to th
 Start with the tutorials in [`tutorials/`](../../tutorials): `03_snapshot_jump_opensource.ipynb` and `04_pathway_jump_opensource.ipynb`.
 Results of Julia pathway runs are written to `projects/opensource/out/<run name>/` (ignored by git).
 
+### Local web interface (ES-QC)
+
+To run the model without writing any file, use the local interface in [`webdemo/`](webdemo): forms for costs, limits, demand, emissions and transition settings,
+snapshot and pathway runs, sensitivity and tornado analyses, comparison with the reference scenario, Excel export.
+It runs on your machine only and uses the same data files and the same Julia model as above.
+
+```bash
+pip install -e ".[julia]"
+pip install plotly
+cd projects/opensource/webdemo
+python launch.py              # opens the interface in its own window
+python launch.py --shortcut   # optional: ES-QC shortcut on the desktop
+```
+
+See [`webdemo/README.md`](webdemo/README.md) for the architecture and how to add a parameter.
+
 ## Layout
 
 ```

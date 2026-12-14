@@ -1,0 +1,104 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Hurdle-rate sweep</title><script src="plotly.min.js"></script><style>
+:root{color-scheme:light;--bg:#fcfcfb;--panel:#f4f3ef;--ink:#0b0b0b;--ink2:#52514e;--grid:#e1e0d9;--s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--accent:#2a78d6}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1a1a19;--panel:#242422;--ink:#f0efec;--ink2:#c3c2b7;--grid:#2c2c2a;--s1:#3987e5;--s2:#d95926;--s3:#199e70;--accent:#3987e5}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1a1a19;--panel:#242422;--ink:#f0efec;--ink2:#c3c2b7;--grid:#2c2c2a;--s1:#3987e5;--s2:#d95926;--s3:#199e70;--accent:#3987e5}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px system-ui,sans-serif;padding:16px 16px 40px}
+h1{font-size:19px;margin:0 0 2px}h2{font-size:14px;margin:18px 0 6px}.sub{color:var(--ink2);margin:0 0 12px;max-width:80ch}
+.bar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;padding:10px 12px;background:var(--panel);border-radius:8px;margin-bottom:14px}
+.grp{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.grp>span{color:var(--ink2);font-size:12px;margin-right:2px}
+button,select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--grid);border-radius:6px;padding:5px 10px;cursor:pointer}
+button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+label.chip{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border:1px solid var(--grid);border-radius:12px;cursor:pointer;background:var(--bg)}
+label.chip i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.row{display:flex;flex-wrap:wrap;gap:14px}.row>.card{flex:1 1 360px;min-width:300px;height:360px}
+.row.small>.card{flex:1 1 300px;height:320px}.card{background:var(--bg);min-width:0;overflow:hidden}
+table{border-collapse:collapse;font-size:13px}th,td{border-bottom:1px solid var(--grid);padding:4px 10px;text-align:right}th:first-child,td:first-child{text-align:left}
+.note{color:var(--ink2);font-size:12px;margin-top:14px;max-width:90ch}
+</style></head><body>
+<h1>Hurdle-rate sweep: renewables</h1>
+<p class=sub>One technology gets the same hurdle rate on every phase; full MILP. Scenarios: A = no emission limit, B = cumulative budget only (883 Mt), C = yearly limits only.</p>
+<div class=bar id=bar></div><div id=main></div>
+<p class=note>Missing points are runs not finished yet or failed (time limit); they are left out rather than interpolated. Rates are drawn from high (left) to low (right).</p>
+<script>
+const D=__DATA__,PRED=__PRED__,Y=__YEARS__.map(Number),RATES=[0.06,0.05,0.04,0.03,0.02,0.015];
+const TECHS=Object.keys(D),SC={A:'A - no limit',B:'B - cumulative budget',C:'C - yearly limits'};
+const PLASMA={0.06:'#0d0887',0.05:'#6a00a8',0.04:'#b12a90',0.03:'#e16462',0.02:'#fca636',0.015:'#f0f921'};
+const TCOL=['#2a78d6','#eb6834','#1baf7a','#eda100','#e87ba4','#008300','#6250d6'];  // fixed order = TECHS order
+const GROUPS={elec:['PV_ROOF','PV_GROUND','NEW_WIND_ONSHORE','WIND_OFFSHORE','NEW_HYDRO_DAM','NEW_HYDRO_RIVER','TIDAL'],heat:['DEC_HP_ELEC','DHN_HP_ELEC','DHN_DEEP_GEO','DEC_SOLAR','IND_BOILER_WOOD','IND_BOILER_BIOGAS']};
+const GNAME={elec:'Renewable electricity',heat:'Heating'};
+const grpOf=t=>GROUPS.heat.includes(t)?'heat':'elec';
+const tcol=t=>TCOL[GROUPS[grpOf(t)].indexOf(t)%TCOL.length];  // colour = slot within its group (max 7 per chart)
+const st={view:'tech',tech:TECHS.includes('NEW_WIND_ONSHORE')?'NEW_WIND_ONSHORE':TECHS[0],scens:new Set('ABC'),scen:'B',group:'elec',techs:new Set(TECHS),rate:0.03,pred:true};
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const pc=r=>(r*100).toFixed(1).replace('.0','')+' %';
+const scol=s=>css('--s'+('ABC'.indexOf(s)+1));
+const cfg={displayModeBar:false,responsive:true};
+function lay(title,x,y){return{title:{text:title,font:{size:13,color:css('--ink')}},paper_bgcolor:css('--bg'),plot_bgcolor:css('--bg'),font:{color:css('--ink2')},
+ margin:{l:58,r:30,t:36,b:46},showlegend:true,legend:{orientation:'h',y:-0.22,font:{size:11}},
+ xaxis:{title:x,gridcolor:css('--grid'),zeroline:false},yaxis:{title:y,gridcolor:css('--grid'),zeroline:false,rangemode:'tozero'},hovermode:'closest'}}
+function yearAxis(l){l.xaxis.range=[2018,2052];l.xaxis.dtick=5;l.xaxis.tickformat='d';return l}
+function rateAxis(l){l.xaxis.autorange='reversed';l.xaxis.ticksuffix=' %';l.xaxis.tickvals=RATES.map(r=>r*100);return l}
+const last=c=>c[c.length-1];
+function mk(parent,h){const d=document.createElement('div');d.className='card';parent.appendChild(d);return d}
+function h2(parent,t){const e=document.createElement('h2');e.textContent=t;parent.appendChild(e)}
+function predLine(tech,s,color,ymax){if(!st.pred)return null;const p=(PRED[tech]||{})[s];if(!p||p.r==null)return null;
+ return{x:[p.r,p.r],y:[0,ymax],mode:'lines',name:'predicted '+(tech&&st.view==='cmp'?tech+' ':s+' ')+p.r.toFixed(1)+' %'+(p.kind==='selected'?' (min.)':''),line:{color:color,width:2,dash:'dash'},hovertemplate:'predicted break-even '+p.r.toFixed(2)+' %<extra></extra>'}}
+function predNote(m,pairs){if(!st.pred)return;const n=pairs.map(([t,s])=>{const p=(PRED[t]||{})[s];return p&&p.r==null?`${t} ${s}: no break-even rate (not chosen even at 0 %, gap ratio ${p.gap.toFixed(2)})`:null}).filter(Boolean);
+ if(n.length){const e=document.createElement('p');e.className='note';e.textContent='Prediction: '+n.join('; ')+'.';m.appendChild(e)}}
+function bar(){const b=document.getElementById('bar');b.innerHTML='';
+ const g=(label)=>{const e=document.createElement('div');e.className='grp';e.innerHTML=label?`<span>${label}</span>`:'';b.appendChild(e);return e};
+ const v=g('View');[['tech','Technology detail'],['cmp','Compare technologies'],['pred','Prediction by phase'],['tab','Table']].forEach(([k,t])=>{const x=document.createElement('button');x.textContent=t;x.setAttribute('aria-pressed',st.view===k);x.onclick=()=>{st.view=k;draw()};v.appendChild(x)});
+ const gp=g('Prediction');{const l=document.createElement('label');l.className='chip';l.textContent='Show predicted rate';const c=document.createElement('input');c.type='checkbox';c.checked=st.pred;c.onchange=()=>{st.pred=c.checked;draw()};l.prepend(c);gp.appendChild(l)}
+ if(st.view==='tech'||st.view==='tab'){const g2=g('Technology');const s=document.createElement('select');TECHS.forEach(t=>{const o=document.createElement('option');o.value=t;o.textContent=t;o.selected=t===st.tech;s.appendChild(o)});s.onchange=()=>{st.tech=s.value;draw()};g2.appendChild(s)}
+ if(st.view==='tech'){const g3=g('Scenarios');'ABC'.split('').forEach(k=>{const l=document.createElement('label');l.className='chip';l.innerHTML=`<i style="background:${scol(k)}"></i>${SC[k]}`;const c=document.createElement('input');c.type='checkbox';c.checked=st.scens.has(k);c.onchange=()=>{c.checked?st.scens.add(k):st.scens.delete(k);draw()};l.prepend(c);g3.appendChild(l)})}
+ if(st.view==='cmp'||st.view==='tab'||st.view==='pred'){const g4=g('Scenario');const s=document.createElement('select');Object.entries(SC).forEach(([k,t])=>{const o=document.createElement('option');o.value=k;o.textContent=t;o.selected=k===st.scen;s.appendChild(o)});s.onchange=()=>{st.scen=s.value;draw()};g4.appendChild(s)}
+ if(st.view==='cmp'){const g5=g('Rate (by-year panel)');const s=document.createElement('select');RATES.forEach(r=>{const o=document.createElement('option');o.value=r;o.textContent=pc(r);o.selected=r===st.rate;s.appendChild(o)});s.onchange=()=>{st.rate=+s.value;draw()};g5.appendChild(s);
+  const gg=g('Group');const sg=document.createElement('select');Object.entries(GNAME).forEach(([k,t])=>{const o=document.createElement('option');o.value=k;o.textContent=t;o.selected=k===st.group;sg.appendChild(o)});sg.onchange=()=>{st.group=sg.value;draw()};gg.appendChild(sg);
+  const g6=g('Technologies');TECHS.filter(t=>grpOf(t)===st.group).forEach(t=>{const l=document.createElement('label');l.className='chip';l.innerHTML=`<i style="background:${tcol(t)}"></i>${t}`;const c=document.createElement('input');c.type='checkbox';c.checked=st.techs.has(t);c.onchange=()=>{c.checked?st.techs.add(t):st.techs.delete(t);draw()};l.prepend(c);g6.appendChild(l)})}}
+function drawTech(m){const T=D[st.tech]||{},ss=Object.keys(SC).filter(s=>st.scens.has(s)&&T[s]);
+ if(!ss.length){m.textContent='No finished run for this selection.';return}
+ const r1=document.createElement('div');r1.className='row';m.appendChild(r1);
+ const a=mk(r1);
+ const ym=Math.max(1,...ss.flatMap(s=>T[s].map(d=>last(d.cap))))*1.08;
+ Plotly.newPlot(a,ss.map(s=>({x:T[s].map(d=>d.rate*100),y:T[s].map(d=>last(d.cap)),name:SC[s],mode:'lines+markers',line:{color:scol(s),width:2},marker:{size:8,line:{color:css('--bg'),width:2}},hovertemplate:SC[s]+' - %{x} %: %{y} GW<extra></extra>'})).concat(ss.map(s=>predLine(st.tech,s,scol(s),ym)).filter(Boolean)),rateAxis(lay('Capacity in 2050 vs hurdle rate','Hurdle rate','GW')),cfg);
+predNote(m,ss.map(s=>[st.tech,s]));
+ h2(m,'Capacity by year, one panel per scenario (colour = hurdle rate)');
+ const cm=Math.max(1,...ss.flatMap(s=>T[s].map(d=>Math.max(...d.cap))))*1.08;
+ const r2=document.createElement('div');r2.className='row small';m.appendChild(r2);
+ ss.forEach(s=>{const c=mk(r2);const l=yearAxis(lay(SC[s],'Year','GW'));l.yaxis.range=[0,cm];
+  Plotly.newPlot(c,T[s].map(d=>({x:Y,y:d.cap,name:pc(d.rate),mode:'lines+markers',line:{color:PLASMA[d.rate],width:2},marker:{size:6},hovertemplate:pc(d.rate)+' %{x}: %{y} GW<extra></extra>'})),l,cfg)})}
+function drawCmp(m){const ts=TECHS.filter(t=>grpOf(t)===st.group&&st.techs.has(t)&&D[t]&&D[t][st.scen]);
+ if(!ts.length){m.textContent='No finished run for this selection.';return}
+ const r1=document.createElement('div');r1.className='row';m.appendChild(r1);
+ const a=mk(r1),b=mk(r1);
+ const ym=Math.max(1,...ts.flatMap(t=>D[t][st.scen].map(d=>last(d.cap))))*1.08;
+ Plotly.newPlot(a,ts.map(t=>({x:D[t][st.scen].map(d=>d.rate*100),y:D[t][st.scen].map(d=>last(d.cap)),name:t,mode:'lines+markers',line:{color:tcol(t),width:2},marker:{size:8,line:{color:css('--bg'),width:2}},hovertemplate:t+' - %{x} %: %{y} GW<extra></extra>'})).concat(ts.map(t=>predLine(t,st.scen,tcol(t),ym)).filter(Boolean)),rateAxis(lay('Capacity in 2050 vs hurdle rate - '+SC[st.scen],'Hurdle rate','GW')),cfg);
+predNote(m,ts.map(t=>[t,st.scen]));
+ const at=ts.map(t=>D[t][st.scen].find(d=>d.rate===st.rate)).map((d,i)=>d?{t:ts[i],d}:null).filter(Boolean);
+ Plotly.newPlot(b,at.map(({t,d})=>({x:Y,y:d.cap,name:t,mode:'lines+markers',line:{color:tcol(t),width:2},marker:{size:6},hovertemplate:t+' %{x}: %{y} GW<extra></extra>'})),yearAxis(lay('Capacity by year at '+pc(st.rate)+' - '+SC[st.scen],'Year','GW')),cfg);}
+function drawTab(m){const rows=D[st.tech]&&D[st.tech][st.scen]||[];
+ let h=`<h2>${st.tech} - ${SC[st.scen]}</h2><table><tr><th>Rate</th>${Y.map(y=>`<th>${y}</th>`).join('')}<th>Emissions (Mt)</th></tr>`;
+ rows.forEach(d=>h+=`<tr><td>${pc(d.rate)}</td>${d.cap.map(v=>`<td>${v}</td>`).join('')}<td>${d.gwp}</td></tr>`);
+ h+='</table><p class=note>Capacity in GW.</p>'+(rows.length?'':'<p>No finished run.</p>');
+ const p=(PRED[st.tech]||{})[st.scen];
+ if(st.pred&&p){h+=`<h2>Forcing prediction - ${st.tech} - ${SC[st.scen]}</h2><table><tr><th>Phase</th><th>Status</th><th>Marginal cost (M$/GW)</th><th>r* (%)</th><th>Gap ratio</th><th>Note</th></tr>`;
+  p.phases.forEach(q=>h+=`<tr><td>${q.phase}</td><td>${q.status}</td><td>${q.mc==null?'':q.mc.toFixed(1)}</td><td>${q.r_star==null?'':q.r_star.toFixed(2)}</td><td>${q.gap==null?'':q.gap.toFixed(2)}</td><td style="text-align:left">${q.note||''}</td></tr>`);
+  h+=`</table><p class=note>Run ${p.date||'?'}, limit_elec_renovation ${p.lim==null?'?':p.lim}, mipgap ${p.mipgap||'?'}.</p>`}
+ m.innerHTML=h}
+function drawPred(m){const ts=Object.keys(PRED).filter(t=>PRED[t][st.scen]).sort();
+ if(!ts.length){m.textContent='No prediction stored for this scenario (run step 1).';return}
+ const ph=[...new Set(ts.flatMap(t=>PRED[t][st.scen].phases.map(q=>q.phase)))].sort();
+ const cell=(t,p)=>PRED[t][st.scen].phases.find(q=>q.phase===p);
+ const z=ts.map(t=>ph.map(p=>{const q=cell(t,p);return !q?null:q.status==='enters'?q.r_star:q.status==='selected'?PRED[t][st.scen].r:null}));
+ const lab=q=>!q?'':q.status==='enters'?q.r_star.toFixed(1):q.status==='selected'?'chosen':q.status==='never'?'never':q.status==='blocked'?'blocked':'n/a';
+ const hov=ts.map(t=>ph.map(p=>{const q=cell(t,p);return !q?'':`${t}<br>${p}<br>status: ${q.status}`+(q.note?`<br>${q.note}`:'')+(q.mc==null?'':`<br>marginal cost: ${q.mc.toFixed(1)} M$/GW`)+(q.r_star==null?'':`<br>r*: ${q.r_star.toFixed(2)} %`)+(q.gap==null?'':`<br>gap ratio: ${q.gap.toFixed(2)}`)}));
+ const ann=[];ts.forEach((t,i)=>ph.forEach((p,j)=>{const q=cell(t,p);ann.push({x:p,y:t,text:lab(q),showarrow:false,font:{size:11,color:(q&&q.status==='enters')||(q&&q.status==='selected')?'#fff':css('--ink2')}})}));
+ const c=document.createElement('div');c.className='card';c.style.height=(120+ts.length*30)+'px';c.style.flex='1 1 100%';m.appendChild(c);
+ const l=lay('Predicted break-even hurdle rate [%] by technology and phase - '+SC[st.scen],'Installation phase','');l.showlegend=false;l.margin.l=150;l.yaxis.rangemode='normal';l.yaxis.autorange='reversed';l.annotations=ann;
+ Plotly.newPlot(c,[{type:'heatmap',x:ph,y:ts,z:z,text:hov,hoverinfo:'text',colorscale:'Viridis',reversescale:true,zmin:0,zmax:Math.max(1,...z.flat().filter(v=>v!=null)),xgap:2,ygap:2,colorbar:{title:'r* [%]'}}],l,cfg);
+ const n=document.createElement('p');n.className='note';n.textContent='Number = rate (%) below which the technology enters in that phase (first order, forcing method). chosen = already in the solution at the base rate; never = not chosen even at 0 %; blocked = f_max = 0; n/a = not forced. Blank = not evaluated.';m.appendChild(n)}
+function draw(){bar();const m=document.getElementById('main');m.innerHTML='';({tech:drawTech,cmp:drawCmp,pred:drawPred,tab:drawTab})[st.view](m);requestAnimationFrame(()=>setTimeout(()=>document.querySelectorAll('.card').forEach(c=>Plotly.Plots.resize(c)),60))}
+addEventListener('resize',()=>document.querySelectorAll('.card').forEach(c=>Plotly.Plots.resize(c)));
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',draw);draw();
+</script></body></html>

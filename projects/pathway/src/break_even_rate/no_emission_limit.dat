@@ -1,0 +1,8 @@
+let gwp_limit ["YEAR_2015"] := Infinity;
+let gwp_limit ["YEAR_2020"] := Infinity;
+let gwp_limit ["YEAR_2025"] := Infinity;
+let gwp_limit ["YEAR_2030"] := Infinity;
+let gwp_limit ["YEAR_2035"] := Infinity;
+let gwp_limit ["YEAR_2040"] := Infinity;
+let gwp_limit ["YEAR_2045"] := Infinity;
+let gwp_limit ["YEAR_2050"] := Infinity;

@@ -348,8 +348,23 @@ def cancel(jid):
     save(jid)
 
 
-CAT = json.loads((HERE / "catalog.json").read_text(encoding="utf8"))
-POOL = {"tech": {x["id"]: x for x in CAT["technologies"]}, "res": {x["id"]: x for x in CAT["resources"]}}
+_CATALOG = {"mtime": None, "cat": None, "pool": None}
+
+
+def catalog():
+    """(catalog, pool by kind): catalog.json is read again when it changes, so a rebuilt catalog needs no restart of the server."""
+    f = HERE / "catalog.json"
+    m = f.stat().st_mtime_ns
+    if m != _CATALOG["mtime"]:
+        cat = json.loads(f.read_text(encoding="utf8"))
+        _CATALOG.update(
+            mtime=m,
+            cat=cat,
+            pool={"tech": {x["id"]: x for x in cat["technologies"]}, "res": {x["id"]: x for x in cat["resources"]}},
+        )
+    return _CATALOG["cat"], _CATALOG["pool"]
+
+
 #: what a user may change (schema.py): parameter -> (applies to, label, unit)
 PARAMS = {k: (p["applies"], p["label"], p["unit"]) for k, p in schema.PARAMS.items()}
 YEARS, FUTURE = schema.YEARS, schema.FUTURE  # a pathway scenario may only change FUTURE: 2020 and 2025 are historical
@@ -359,7 +374,7 @@ BUDGETS = {k: (b["kt"], b["note"]) for k, b in schema.BUDGETS.items()}
 
 def validate_change(c, pathway):
     kind, label, unit = PARAMS[c["param"]]
-    pool = POOL[kind]
+    pool = catalog()[1][kind]
     scope = c["scope"]
     if scope == "item":
         assert c["target"] in pool
@@ -987,7 +1002,7 @@ class H(BaseHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(body)
         elif path == "/catalog":
-            self.send(dumps(CAT))
+            self.send(dumps(catalog()[0]))
         elif path == "/refvalues":
             self.send(dumps(refvalues()))
         elif path == "/jobs":

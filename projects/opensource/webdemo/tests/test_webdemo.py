@@ -27,7 +27,7 @@ import schema
 import server
 import xlsx  # noqa: E402
 
-CAT = server.CAT
+CAT = server.catalog()[0]
 TECH, RES = CAT["technologies"][0]["id"], CAT["resources"][0]["id"]
 
 

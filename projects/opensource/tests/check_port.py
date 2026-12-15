@@ -36,6 +36,10 @@ def main():
             os.environ[var] = str(lst)
         step("Julia tests", [JULIA, f"--project={PKG}", str(PKG / "test" / "runtests.jl")])
     step("JuMP / AMPL parity (snapshot)", [sys.executable, "-u", str(HERE / "compare_snapshot_with_ampl.py")] + sys.argv[1:])
+    step(
+        "Web demo still matches the model",
+        [sys.executable, "-m", "unittest", "discover", "-s", str(HERE.parent / "webdemo" / "tests"), "-p", "test_model_contract.py"],
+    )
     print("\nJulia port: all checks passed.", flush=True)
 
 

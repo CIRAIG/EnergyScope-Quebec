@@ -78,7 +78,8 @@ The script prints where it wrote `ampl_signature.json` (the temporary folder). C
 | `python projects/opensource/tests/compare_dat_with_ampl.py` | Every parameter and set read by Julia equals what AMPL loads |
 | `python projects/opensource/tests/compare_snapshot_with_ampl.py` | Snapshot: number of variables, number of instances of each constraint, objective, for 2020 to 2050 |
 | `python projects/opensource/tests/compare_pathway_with_ampl.py [N_year_opti N_year_overlap window]` | Pathway: same structural comparison, perfect foresight or one myopic window |
-| `python projects/opensource/tests/check_port.py` | Julia tests, then the snapshot comparison |
+| `python projects/opensource/tests/check_port.py` | Julia tests, the snapshot comparison, then the web demo check below |
+| `python -m unittest discover -s projects/opensource/webdemo/tests -p test_model_contract.py` | The web demo still matches the model: parameters of the forms, pathway settings, names written in `my_changes.dat`, result tables read by the worker, tornado presets, `catalog.json` / `refvalues.json` up to date. A failure says what to update in `webdemo/` (`schema.py`, `TORNADO` in `server.py`, `build_catalog.py`, `build_refvalues.py`). Also run by `update_port_reference.py`, which refuses to record while it fails |
 | `python -m pytest projects/opensource/tests/test_julia_pathway.py` | Python side of the Julia backend (fast) |
 
 The comparison scripts need AMPL and amplpy. The AMPL result of the snapshot comparison is cached and recomputed

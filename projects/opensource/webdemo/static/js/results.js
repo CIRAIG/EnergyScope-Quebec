@@ -44,15 +44,16 @@ async function renderResults(id, cmpId) {
     path = j.mode === "pathway",
     U = path ? 1e6 : 1e3;
   let other = null; // a second run to compare with, instead of the reference
-  if (cmpId && cmpId !== id) {
+  const solo = cmpId === "none"; // no comparison at all: this run alone
+  if (cmpId && cmpId !== id && !solo) {
     const o = store.jobs[cmpId];
     if (o && o.status === "done" && o.mode === j.mode && (path || o.year === j.year)) {
       if (!o.result) o.result = (await (await fetch("/job/" + cmpId)).json()).result;
       other = o;
     }
   }
-  const base = other ? other.result.mine : refBase,
-    nBase = other ? cmpName(other) : "Reference",
+  const base = solo ? { cap: {}, res: {}, cost_y: {}, gwp_y: {}, prod: {} } : other ? other.result.mine : refBase,
+    nBase = solo ? null : other ? cmpName(other) : "Reference",
     nMine = other ? "This run" : "Your run";
   const tabs = (path ? [["dash", "Dashboard"]] : []).concat([
     ["charts", "Charts"],
@@ -64,10 +65,10 @@ async function renderResults(id, cmpId) {
     .sort((a, b) => b.created - a.created);
   const pick = `<div class="runpick"><label for="runsel">Run</label><select id="runsel">${done.map((x) => `<option value="${x.id}"${x.id === id ? " selected" : ""}>${esc(title(x))} · ${esc(label(x).slice(0, 56))} · ${fmtDate(x.created)}${dashName(x) ? MID + dashName(x) : ""}</option>`).join("")}</select></div>`;
   const comp = done.filter((x) => x.id !== id && x.mode === j.mode && (path || x.year === j.year));
-  const cmpPick = `<div class="runpick"><label for="cmpsel">Compared with</label><select id="cmpsel"><option value="">Reference scenario</option>${comp.map((x) => `<option value="${x.id}"${other && x.id === other.id ? " selected" : ""}>${esc(title(x))} · ${esc(label(x).slice(0, 50))} · ${fmtDate(x.created)}${dashName(x) ? MID + dashName(x) : ""}</option>`).join("")}</select></div>`;
+  const cmpPick = `<div class="runpick"><label for="cmpsel">Compared with</label><select id="cmpsel"><option value="">Reference scenario</option><option value="none"${solo ? " selected" : ""}>None (this run only)</option>${comp.map((x) => `<option value="${x.id}"${other && x.id === other.id ? " selected" : ""}>${esc(title(x))} · ${esc(label(x).slice(0, 50))} · ${fmtDate(x.created)}${dashName(x) ? MID + dashName(x) : ""}</option>`).join("")}</select></div>`;
   P.innerHTML = `<div class="rhead"><div class="rtitle"><h2><span class="kind">${path ? "Pathway" : "Snapshot"}</span>${esc(j.name || (path ? "2020 to 2050" : j.year))}<button class="link" id="rename" title="Rename this run" style="font-size:12.5px">Rename</button></h2><p>${j.name ? esc(baseTitle(j)) + " · " : ""}${esc(label(j))}</p>${path ? `<p class="note" style="margin-top:6px">Name in the dashboard: <code class="dn">${esc(dashName(j))}</code> <button class="link" data-copy="${esc(dashName(j))}" title="Copy the name">Copy</button></p>` : ""}</div><div class="picks">${pick}${cmpPick}</div>
-   <div class="kpis"><div class="kpi"><span>${path ? "Transition cost" : "Total cost"}</span><b>${(mine.cost / U).toFixed(path ? 3 : 2)} <small>${path ? "T$CAD" : "G$CAD"}</small></b>${delta(mine.cost, base.cost)}</div>
-   <div class="kpi"><span>${path ? "Cumulated emissions" : "Emissions"}</span><b>${(mine.gwp / (path ? 1e6 : 1e3)).toFixed(path ? 2 : 1)} <small>${path ? "Gt" : "Mt"}CO2e</small></b>${delta(mine.gwp, base.gwp)}</div>
+   <div class="kpis"><div class="kpi"><span>${path ? "Transition cost" : "Total cost"}</span><b>${(mine.cost / U).toFixed(path ? 3 : 2)} <small>${path ? "T$CAD" : "G$CAD"}</small></b>${solo ? "" : delta(mine.cost, base.cost)}</div>
+   <div class="kpi"><span>${path ? "Cumulated emissions" : "Emissions"}</span><b>${(mine.gwp / (path ? 1e6 : 1e3)).toFixed(path ? 2 : 1)} <small>${path ? "Gt" : "Mt"}CO2e</small></b>${solo ? "" : delta(mine.gwp, base.gwp)}</div>
    <div class="kpi" title="${esc(solverTip(mine))}"><span>Solver</span><b style="${mine.limit_hit ? "color:var(--warn-ink)" : ""}">${mine.limit_hit ? "Time limit" : "Optimal"}</b><small>${solverLine(mine)}</small></div></div>
    </div>
    ${other ? `<div class="note cmpnote" style="margin-top:8px;flex:none">Differences are measured against <b>${esc(nBase)}</b> (${esc(title(other))}, ${fmtDate(other.created)}) instead of the reference scenario.</div>` : ""}
@@ -105,7 +106,7 @@ async function renderResults(id, cmpId) {
     body.classList.add("fill");
     const u = (r) => `/runs/${r}/graphs/index.html`,
       cmpRun = other ? other.result.mine.run : "reference";
-    body.innerHTML = `<div class="dbar"><div class="seg" id="dsel"><button data-r="${mine.run}" class="on">Your run</button>${mine.run !== cmpRun ? `<button data-r="${cmpRun}">${other ? "Compared run" : "Reference"}</button>` : ""}</div>
+    body.innerHTML = `<div class="dbar"><div class="seg" id="dsel"><button data-r="${mine.run}" class="on">Your run</button>${!solo && mine.run !== cmpRun ? `<button data-r="${cmpRun}">${other ? "Compared run" : "Reference"}</button>` : ""}</div>
      <span class="note">The dashboard has its own run selector: use it to switch run or compare.</span><span class="sp"></span><button class="ghost sm" id="fs">Full screen</button><a class="ghost sm" id="dopen" target="_blank" href="${u(mine.run)}">Open in a new tab</a></div>
      <iframe class="dframe" id="dframe" title="Dashboard" src="${u(mine.run)}"></iframe>`;
     $$("#dsel button").forEach(
@@ -251,7 +252,14 @@ function drawMix(base, mine, nb, nmine) {
       marker: { color: "#9aa4b2" },
       hovertemplate: "Other: %{y:,.2f} " + (MIXR.share ? "%" : unit) + "<extra></extra>",
     });
-  const tt = [sum(B), sum(M)];
+  let tt = [sum(B), sum(M)];
+  if (nb === null) {
+    tr.forEach((t) => {
+      t.x = t.x.slice(1);
+      t.y = t.y.slice(1);
+    });
+    tt = tt.slice(1);
+  }
   if (MIXR.share)
     tr.forEach((t) => {
       t.y = t.y.map((v, i) => (tt[i] ? (100 * v) / tt[i] : 0));
@@ -286,7 +294,7 @@ function toggleTable(id, btn) {
     on = t.style.display === "none";
   if (on) {
     const d = CH[id];
-    t.innerHTML = `<table class="tbl"><tr><th></th><th>${esc(d.names[0])}</th><th>${esc(d.names[1])}</th></tr>${d.rows.map((r) => `<tr><td>${esc(r[0])}</td><td>${(+r[1]).toLocaleString("en-US", { maximumFractionDigits: 1 })}</td><td>${(+r[2]).toLocaleString("en-US", { maximumFractionDigits: 1 })}</td></tr>`).join("")}</table>`;
+    t.innerHTML = `<table class="tbl"><tr><th></th>${d.names[0] === null ? "" : `<th>${esc(d.names[0])}</th>`}<th>${esc(d.names[1])}</th></tr>${d.rows.map((r) => `<tr><td>${esc(r[0])}</td>${d.names[0] === null ? "" : `<td>${(+r[1]).toLocaleString("en-US", { maximumFractionDigits: 1 })}</td>`}<td>${(+r[2]).toLocaleString("en-US", { maximumFractionDigits: 1 })}</td></tr>`).join("")}</table>`;
   }
   t.style.display = on ? "" : "none";
   p.style.display = on ? "none" : "";
@@ -346,7 +354,7 @@ function bars(id, base, mine, unit, nb = "Reference", nmine = "Your run") {
         marker: mk(cssv("--mine")),
         hovertemplate: ht,
       },
-    ],
+    ].slice(nb === null ? 1 : 0),
     layout({
       barmode: "group",
       bargap: 0.34,
@@ -373,7 +381,7 @@ function bars(id, base, mine, unit, nb = "Reference", nmine = "Your run") {
   );
 }
 function lines(id, base, mine, unit, nb = "Reference", nmine = "Your run") {
-  const xs = Object.keys(base).map(Number).sort();
+  const xs = Object.keys(nb === null ? mine : base).map(Number).sort();
   CH[id] = { names: [nb, nmine], rows: xs.map((x) => [x, base[x], mine[x]]) };
   const ring = { color: cssv("--surface"), width: 2 },
     ht = `%{x}<br>%{fullData.name}: %{y:,.0f} ${unit}<extra></extra>`;
@@ -398,7 +406,7 @@ function lines(id, base, mine, unit, nb = "Reference", nmine = "Your run") {
         marker: { size: 8, color: cssv("--mine"), line: ring },
         hovertemplate: ht,
       },
-    ],
+    ].slice(nb === null ? 1 : 0),
     layout({
       height: 320,
       hovermode: "x unified",

@@ -26,12 +26,13 @@ MONTHLY = ",".join(
 )  # one value per month: the average is dumped
 PKG = ROOT / "projects" / "opensource" / "EnergyScopeQC"
 out = {}
+sets = {"TECHNOLOGIES": set()}  # sets of the model as Julia computes them: build_catalog.py offers these technologies
 with tempfile.TemporaryDirectory() as d:
     for year in (2020, 2025, 2030, 2035, 2040, 2045, 2050):
-        lst, tsv = Path(d) / f"{year}.txt", Path(d) / f"{year}.tsv"
+        lst, tsv, st = Path(d) / f"{year}.txt", Path(d) / f"{year}.tsv", Path(d) / f"{year}_sets.tsv"
         lst.write_text("\n".join(str(p) for p in snapshot_julia_files(year)), encoding="utf8")
         r = subprocess.run(
-            [JULIA, f"--project={PKG}", str(HERE / "dump_refvalues.jl"), str(year), str(lst), str(tsv), PLAIN, MONTHLY],
+            [JULIA, f"--project={PKG}", str(HERE / "dump_refvalues.jl"), str(year), str(lst), str(tsv), PLAIN, MONTHLY, str(st)],
             capture_output=True,
             text=True,
         )
@@ -42,10 +43,15 @@ with tempfile.TemporaryDirectory() as d:
             p, y, item, v = line.split("\t")
             v = float(v)
             vals.setdefault(p, {})[item] = None if v == float("inf") else v  # None = no limit
+        for line in st.read_text(encoding="utf8").splitlines():
+            name, item = line.split("	")
+            sets[name].add(item)
         out[str(year)] = vals
         print(year, {p: len(x) for p, x in vals.items()}, flush=True)
 (HERE / "refvalues.json").write_text(json.dumps(out), encoding="utf8")
 print("written", HERE / "refvalues.json")
+(HERE / "model_sets.json").write_text(json.dumps({k: sorted(v) for k, v in sets.items()}, indent=0), encoding="utf8")
+print("written", HERE / "model_sets.json", {k: len(v) for k, v in sets.items()})
 import fingerprint
 
 fingerprint.stamp_built(

@@ -1,20 +1,22 @@
 """Builds catalog.json: the technologies and resources a user may change in the web demo, grouped in 3 levels
-(group > subgroup > item). Names come from a finished pathway run (ground truth), the grouping from the sets of QC_data.dat.
-    python build_catalog.py [path/to/_Results.pkl]
+(group > subgroup > item). The technologies are those of the model (model_sets.json, written by build_refvalues.py), the grouping
+comes from the sets of QC_data.dat.
+    python build_refvalues.py   then   python build_catalog.py
 """
 
 import json
 import re
 import sys
 from pathlib import Path
-import pandas as pd
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import schema  # the parameters a user may change (which technologies are offered depends on them)
 
 ROOT = HERE.parents[2]
-PKL = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "projects/opensource/out/jl_pf_current/_Results.pkl"
+MODEL_SETS = HERE / "model_sets.json"  # written by build_refvalues.py: the sets of the model, computed by Julia from the data
+if not MODEL_SETS.exists():
+    sys.exit("model_sets.json is missing: run build_refvalues.py first (it reads the data with Julia), then this script.")
 
 txt = (ROOT / "shared/data/QC_data.dat").read_text(encoding="utf8", errors="ignore")
 txt = re.sub(r"#[^\n]*", "", txt)
@@ -23,7 +25,6 @@ for m in re.finditer(r"\bset\s+(\w+)\s*(?:\[\s*([^\]]*?)\s*\])?\s*:=\s*(.*?);", 
     SETS[(m.group(1), (m.group(2) or "").strip("'\" "))] = m.group(3).split()
 S = lambda name, key="": SETS.get((name, key), [])
 
-R = pd.read_pickle(PKL)
 # a technology / resource is offered only if the data gives it a cost or a limit (otherwise changing it would do nothing)
 used_t, used_r = set(), set()
 files = list((ROOT / "shared/data/Techs").glob("QC_techs_*.dat")) + [ROOT / "shared/data/QC_data.dat"]
@@ -40,7 +41,7 @@ for f in files:
         m = re.match(r"\s*let\s+(c_op|avail)\[\s*'YEAR_\d+'\s*,\s*'(\w+)'", line)
         if m:
             used_r.add(m.group(2))
-techs = sorted(t for t in set(R["Assets"].index.get_level_values(-1)) if t in used_t)
+techs = sorted(t for t in set(json.loads(MODEL_SETS.read_text(encoding="utf8"))["TECHNOLOGIES"]) if t in used_t)
 all_res = S("RESOURCES")
 ress = sorted(r for r in all_res if r in used_r)
 

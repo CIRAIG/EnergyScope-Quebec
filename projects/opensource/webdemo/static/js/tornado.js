@@ -96,6 +96,7 @@
    <div class="srow"><input id="tfilter" type="text" placeholder="Filter by name" value="${esc(G.filter)}" style="max-width:260px"><label style="display:flex;gap:6px;align-items:center;font-size:13px"><input type="checkbox" id="tinfra"${G.infra ? " checked" : ""} style="width:auto"> Show infrastructure</label><span class="note" id="tpcount"></span></div>
    <div class="tpanel" id="tpanel"></div>
    <div id="tsel" style="margin-top:10px"></div>
+   ${esqcBase.html(F.mode)}
    <div class="srow"><span class="sp" style="flex:1"></span><input id="tname" type="text" placeholder="Name (optional)" maxlength="60" style="max-width:240px"><button class="primary" id="trun">Run the analysis</button></div>
    <div class="note" id="terr" style="color:var(--bad);margin-top:8px"></div></section>`;
     estimate();
@@ -155,6 +156,7 @@
     drawSel();
     renderPanel();
     $("#tlim").oninput = estimate;
+    esqcBase.wire();
     $("#trun").onclick = launch;
   }
   function fillTarget() {
@@ -376,6 +378,7 @@
       pct,
       limit_min: +$("#tlim").value || 5,
       name: $("#tname").value,
+      scenario: esqcBase.get(F.mode),
     };
     $("#trun").disabled = true;
     try {
@@ -513,7 +516,7 @@
       R = rows(S, u),
       M = F.metric,
       fail = S.filter((s) => !okS(s)).length;
-    const head = `<section class="card" style="margin-top:16px"><div class="srow" style="margin-top:0"><div><h3 style="font-size:17px">${esc(j.name || p.what)}</h3><div class="note">${esc(p.what)} &middot; ${j.mode === "pathway" ? "Pathway 2020-2050" : "Snapshot " + j.year}</div></div><span class="sp" style="flex:1"></span><a href="#/tornado" class="ghost sm">New tornado analysis</a>${j.status === "done" ? `<a class="ghost sm" href="/export/${j.id}.xlsx" download>Export to Excel</a>` : ""}${run && j.status === "running" ? `<button class="ghost sm" id="tpause"${j.pause_requested ? " disabled" : ""}>${j.pause_requested ? "Pausing..." : "Pause"}</button>` : ""}${pz ? '<button class="primary sm" id="tresume">Resume</button>' : ""}${run || pz ? '<button class="ghost sm" id="tstop">Stop</button>' : ""}</div>${pz ? `<div class="sbar"><i style="width:${Math.round((100 * done) / n)}%"></i></div><div class="note">Paused with ${done} of ${n} runs finished. Resume continues where it stopped, even after the server has been restarted.</div>` : ""}
+    const head = `<section class="card" style="margin-top:16px"><div class="srow" style="margin-top:0"><div><h3 style="font-size:17px">${esc(j.name || p.what)}</h3><div class="note">${esc(p.what)} &middot; ${j.mode === "pathway" ? "Pathway 2020-2050" : "Snapshot " + j.year}</div></div><span class="sp" style="flex:1"></span><a href="#/tornado" class="ghost sm">New tornado analysis</a>${j.status === "done" ? `<a class="ghost sm" href="/export/${j.id}.xlsx" download>Export to Excel</a>` : ""}${run && j.status === "running" ? `<button class="ghost sm" id="tpause"${j.pause_requested ? " disabled" : ""}>${j.pause_requested ? "Pausing..." : "Pause"}</button>` : ""}${pz ? '<button class="primary sm" id="tresume">Resume</button>' : ""}${run || pz ? '<button class="ghost sm" id="tstop">Stop</button>' : ""}</div>${p.scenario ? `<div class="note" style="margin-top:8px"><b>Starting scenario:</b> ${p.scenario.descs.map(esc).join(" &middot; ")}. Percentages are relative to this scenario.</div>` : ""}${pz ? `<div class="sbar"><i style="width:${Math.round((100 * done) / n)}%"></i></div><div class="note">Paused with ${done} of ${n} runs finished. Resume continues where it stopped, even after the server has been restarted.</div>` : ""}
    ${run ? `<div class="sbar"><i style="width:${Math.round((100 * done) / n)}%"></i></div><div class="note">${done} of ${n} runs done. ${esc(j.message || "")}</div>` : ""}
    ${j.status === "error" ? `<div class="note" style="color:var(--bad)">${esc(j.error || "The analysis failed.")}</div>` : ""}${fail ? `<div class="note" style="color:var(--bad)">${fail} run(s) failed (infeasible or no solution in time): the parameter is missing or shown on one side only.</div>` : ""}</section>`;
     if (!R.length) {

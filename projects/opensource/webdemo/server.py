@@ -543,6 +543,18 @@ def scenario_of(raw):
     return json.loads(json.dumps({k: raw[k] for k in keep if k in raw}))
 
 
+def validate_base(d, mode, year):
+    """The scenario a sensitivity or tornado analysis starts from (None = the reference scenario): same checks as a normal run."""
+    sc = d.get("scenario")
+    if not sc:
+        return None
+    _, _, p = validate(dict(sc, mode=mode, year=year, limit_min=5))
+    cb = p["carbon"]
+    if not (p["changes"] or p["transition"] or p["demand"] or cb["caps"] or cb["budget"]):
+        return None
+    return {k: p[k] for k in ("changes", "carbon", "transition", "demand")} | {"descs": descs_of({"params": p})}
+
+
 def sweep_light(j):
     """A sweep without its result and finished steps: what the list of analyses needs."""
     d = {k: v for k, v in j.items() if k not in ("result", "steps_done")}
@@ -1083,6 +1095,7 @@ class H(BaseHTTPRequestHandler):
             try:
                 raw = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
                 mode, year, p = validate_sweep(raw)
+                p["scenario"] = validate_base(raw, mode, year)
             except Exception as e:
                 return self.send(dumps({"error": f"invalid input: {e}"}), code=400)
             jid = uuid.uuid4().hex[:8]
@@ -1104,6 +1117,7 @@ class H(BaseHTTPRequestHandler):
             try:
                 raw = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
                 mode, year, p = validate_tornado(raw)
+                p["scenario"] = validate_base(raw, mode, year)
             except Exception as e:
                 return self.send(dumps({"error": f"invalid input: {e}"}), code=400)
             jid = uuid.uuid4().hex[:8]

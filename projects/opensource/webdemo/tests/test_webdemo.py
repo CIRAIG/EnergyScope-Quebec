@@ -236,6 +236,25 @@ class ValidateTests(unittest.TestCase):
         self.refused(good(mode="snapshot", carbon={"budget_kt": 700000, "caps": []}))
 
 
+class BaseScenarioTests(unittest.TestCase):
+    def test_base_scenario_of_an_analysis(self):
+        sc = {"carbon": {"budget_kt": 500000, "caps": []}, "changes": [], "transition": [], "demand": []}
+        b = server.validate_base({"scenario": sc}, "pathway", 2030)
+        self.assertEqual(b["carbon"]["budget_kt"], 500000)
+        self.assertTrue(b["descs"])
+        self.assertIsNone(server.validate_base({}, "pathway", 2030))
+        self.assertIsNone(server.validate_base({"scenario": {"carbon": {}}}, "snapshot", 2030))
+        with self.assertRaises(AssertionError):  # a budget only exists in a pathway
+            server.validate_base({"scenario": sc}, "snapshot", 2030)
+
+    def test_constraint_names_do_not_collide(self):
+        c = {"changes": [{"param": "use_max", "items": ["NG"], "op": "set", "value": 1.0, "years": None}]}
+        if "use_max" in schema.PARAMS:
+            a = scenario_text.changes_text(c, mode="snapshot", year=2030, tag="base")
+            b = scenario_text.changes_text(c, mode="snapshot", year=2030)
+            self.assertNotEqual(a, b)
+
+
 class FingerprintTests(unittest.TestCase):
     def test_cache_states(self):
         d = Path(tempfile.mkdtemp(dir=TMP))

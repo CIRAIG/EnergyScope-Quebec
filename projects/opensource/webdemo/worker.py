@@ -323,11 +323,39 @@ def composition(ap, year):
     return {c: {t: float(v) for t, v in zip(g["Technologies"], g["Annual_Prod"])} for c, g in d.groupby("Category")}
 
 
+def scenario_txt(sc, base, mode, year):
+    """The base scenario of an analysis as my_changes.dat text (constraint names differ from those of the varied parameter)."""
+    return (
+        changes_text(sc, base.get("use"), mode, year, tag="base")
+        + carbon_text(sc, base, mode, year, tag="base")
+        + transition_text(sc)
+        + demand_text(sc, mode, year)
+    )
+
+
 def handle_sweep(job):
-    """One parameter over several values: every step is a normal run (no dashboard), results sent one by one."""
+    """One parameter over several values: every step is a normal run (no dashboard), results sent one by one.
+    With a base scenario, the reference of the analysis is that scenario (solved first) and every step adds its change on top of it."""
     mode, year, p = job["mode"], job["year"], job["params"]
     n = len(p["steps"])
-    base = get_base(job, mode, year, p["param"].startswith("use_") and p["op"] == "mult")
+    sc = p.get("scenario")
+    needs_use = (p["param"].startswith("use_") and p["op"] == "mult") or bool(
+        sc and any(c["param"].startswith("use_") and c["op"] == "mult" for c in sc["changes"])
+    )
+    ref = get_base(job, mode, year, needs_use)
+    base, pre, budget = ref, "", None
+    if sc:
+        pre = scenario_txt(sc, ref, mode, year)
+        budget = (sc.get("carbon") or {}).get("budget_kt")
+        say(job, "Computing the starting scenario of the analysis...")
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "my_changes.dat"
+            f.write_text(pre)
+            base = (
+                solve(year, f)
+                if mode == "snapshot"
+                else solve_pathway(f, p["limit"], "sweep_" + job["id"], None, budget, dashboard=False)
+            )
     resume = list(job.get("resume") or [])  # runs already finished before a pause
     steps = list(resume)
     paused = False
@@ -358,8 +386,9 @@ def handle_sweep(job):
             with tempfile.TemporaryDirectory() as d:
                 f = Path(d) / "my_changes.dat"
                 f.write_text(
-                    changes_text({"changes": [ch] if ch else []}, base.get("use"), mode, year)
-                    + carbon_text({"carbon": st.get("carbon") or {}}, base, mode, year)
+                    pre
+                    + changes_text({"changes": [ch] if ch else []}, ref.get("use"), mode, year)
+                    + carbon_text({"carbon": st.get("carbon") or {}}, ref, mode, year)
                     + transition_text(st)
                 )
                 if mode == "snapshot":
@@ -377,7 +406,7 @@ def handle_sweep(job):
                     )
                     row["prod"] = composition(r.tables["Annual_Prod"], year)
                 else:
-                    s = solve_pathway(f, p["limit"], "sweep_" + job["id"], None, None, dashboard=False)
+                    s = solve_pathway(f, p["limit"], "sweep_" + job["id"], None, budget, dashboard=False)
                     row.update(
                         status=s["status"],
                         limit_hit=s["limit_hit"],

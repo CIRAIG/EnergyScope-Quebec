@@ -11,7 +11,7 @@ FUTURE = list(schema.FUTURE)
 NL = chr(10)
 
 
-def changes_text(p, ref=None, mode="snapshot", year=None):
+def changes_text(p, ref=None, mode="snapshot", year=None, tag="web"):
     """Costs and limits. ref: use of each resource in the reference run (snapshot: {res: GWh}; pathway: {year: {res: GWh}}), for limits relative to it."""
     L, n = [], 0
     for c in p["changes"]:
@@ -24,9 +24,9 @@ def changes_text(p, ref=None, mode="snapshot", year=None):
                     for y in c["years"] or (FUTURE if mode == "pathway" else [None]):
                         n += 1
                         L.append(
-                            f"subject to web_use_{n} {{y in YEARS}}: Annual_Res[y,'{i}'] {sign} {c['value']!r};"
+                            f"subject to {tag}_use_{n} {{y in YEARS}}: Annual_Res[y,'{i}'] {sign} {c['value']!r};"
                             if y is None
-                            else f"subject to web_use_{n}: Annual_Res['YEAR_{y}','{i}'] {sign} {c['value']!r};"
+                            else f"subject to {tag}_use_{n}: Annual_Res['YEAR_{y}','{i}'] {sign} {c['value']!r};"
                         )
                 else:  # x the use of the reference run, year by year
                     yrs = c["years"] or ([year] if mode == "snapshot" else FUTURE)
@@ -34,7 +34,7 @@ def changes_text(p, ref=None, mode="snapshot", year=None):
                         r0 = (ref if mode == "snapshot" else ref[y]).get(i, 0.0)
                         n += 1
                         L.append(
-                            f"subject to web_use_{n}: Annual_Res['YEAR_{y}','{i}'] {sign} {round(c['value'] * r0, 6)!r};"
+                            f"subject to {tag}_use_{n}: Annual_Res['YEAR_{y}','{i}'] {sign} {round(c['value'] * r0, 6)!r};"
                         )
             continue
         monthly = spec.get("monthly")
@@ -86,7 +86,7 @@ def transition_text(p):
     return NL.join(L) + (NL if L else "")
 
 
-def carbon_text(p, base, mode, year):
+def carbon_text(p, base, mode, year, tag="web"):
     """Emission caps by year -> text. Pathway: the model's own gwp_limit parameter. Snapshot: a constraint on TotalGWP."""
     L = []
     for n, cap in enumerate(p.get("carbon", {}).get("caps", []), 1):
@@ -101,6 +101,6 @@ def carbon_text(p, base, mode, year):
             L.append(
                 f"let gwp_limit['YEAR_{y}'] := {v};"
                 if mode == "pathway"
-                else f"subject to web_gwp_{n}: TotalGWP['YEAR_{y}'] <= {v};"
+                else f"subject to {tag}_gwp_{n}: TotalGWP['YEAR_{y}'] <= {v};"
             )
     return NL.join(L) + (NL if L else "")

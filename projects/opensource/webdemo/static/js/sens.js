@@ -119,6 +119,51 @@ table.s td{padding:8px 10px;border-bottom:1px solid var(--line2);font-size:13.5p
       }, 120);
   };
 
+  /* starting scenario of an analysis: the reference, or the scenario built in the Run page (shared with the tornado page) */
+  window.esqcBase = {
+    on: false,
+    body(mode) {
+      try {
+        const b = runBody();
+        if (b.mode !== mode) return { n: 0, mismatch: true };
+        const L = [
+          ...(b.carbon.budget_kt ? ["Emission budget 2020-2050: " + num(b.carbon.budget_kt, 0) + " kt CO2-eq"] : []),
+          ...caps.map((c) => c.desc),
+          ...changes.map((c) => c.desc),
+          ...(mode === "pathway" ? Object.keys(trans).map((k) => k) : []).map((k) => "Pathway setting: " + k),
+          ...demands.map((c) => c.desc),
+        ];
+        return { n: L.length, list: L, b };
+      } catch (e) {
+        return { n: 0 };
+      }
+    },
+    html(mode) {
+      const o = this.body(mode),
+        id = "sbase";
+      if (!o.n && !o.mismatch)
+        return `<div class="srow"><span class="note">Starting point: the reference scenario. To start from a scenario instead (for example with an emission budget), build it in the Run page first.</span></div>`;
+      if (o.mismatch)
+        return `<div class="srow"><span class="note">Starting point: the reference scenario. The scenario of the Run page is in the other calculation mode and cannot be used here.</span></div>`;
+      return `<div class="srow"><label style="display:flex;gap:8px;align-items:center;font-size:13.5px;cursor:pointer"><input type="checkbox" id="${id}" style="width:auto"${this.on ? " checked" : ""}> Start from the scenario of the Run page (${o.n} setting${o.n > 1 ? "s" : ""}) instead of the reference</label></div>
+      <div class="note" id="sbasel" style="${this.on ? "" : "display:none;"}margin-top:4px">${o.list.map(esc).join("<br>")}</div>`;
+    },
+    wire() {
+      const c = document.getElementById("sbase");
+      if (c)
+        c.onchange = () => {
+          this.on = c.checked;
+          document.getElementById("sbasel").style.display = c.checked ? "" : "none";
+        };
+    },
+    get(mode) {
+      const o = this.body(mode);
+      if (!this.on || !o.n) return null;
+      const { carbon, changes: ch, transition, demand } = o.b;
+      return { carbon, changes: ch, transition, demand };
+    },
+  };
+
   const CATL = {
     ELECTRICITY: ["Electricity", "TWh/y"],
     HEAT_LOW_T: ["Low-temperature heat", "TWh/y"],
@@ -233,6 +278,7 @@ table.s td{padding:8px 10px;border-bottom:1px solid var(--line2);font-size:13.5p
    </div>
    <div class="sgrid"><div style="grid-column:1/-1"><label for="svals">Values (between 2 and 9, separated by commas): ${esc(unit)}</label>
      <input id="svals" type="text" value="${esc(F.values)}" placeholder="${pm.op === "mult" ? "0.5, 0.75, 1, 1.25, 1.5" : pm.op === "pct" ? "e.g. 5, 10, 20, 40" : "e.g. 0, 5, 10, 20"}"></div></div>
+   ${esqcBase.html(F.mode)}
    <div class="srow">${(PRESETS[pm.op] || []).map((p, i) => `<button class="ghost sm" data-p="${i}">${p[0]}</button>`).join("")}<span class="sp" style="flex:1"></span>
      <input id="sname" type="text" placeholder="Name (optional)" maxlength="60" style="max-width:240px"><button class="primary" id="srun">Run the analysis</button></div>
    <div class="note" id="serr" style="color:var(--bad);margin-top:8px"></div></section>`;
@@ -291,6 +337,7 @@ table.s td{padding:8px 10px;border-bottom:1px solid var(--line2);font-size:13.5p
           updateRef();
         })
     );
+    esqcBase.wire();
     $("#srun").onclick = launch;
   }
   function fillTarget() {
@@ -433,6 +480,7 @@ table.s td{padding:8px 10px;border-bottom:1px solid var(--line2);font-size:13.5p
       values: pm.op === "pct" ? vals.map((v) => v / 100) : vals,
       limit_min: +$("#slim").value || 5,
       name: $("#sname").value,
+      scenario: esqcBase.get(F.mode),
     };
     $("#srun").disabled = true;
     try {
@@ -599,6 +647,8 @@ table.s td{padding:8px 10px;border-bottom:1px solid var(--line2);font-size:13.5p
       <div><span>Emissions, same range</span><b>${a.gwp ? `${d(a.gwp, b.gwp) >= 0 ? "+" : ""}${d(a.gwp, b.gwp).toFixed(2)} %` : "n/a"}</b></div>
       <div><span>Values calculated</span><b>${good.length} of ${n}</b></div></div>`;
     }
+    if (p.scenario)
+      head += `<div class="note" style="margin-top:8px"><b>Starting scenario:</b> ${p.scenario.descs.map(esc).join(" &middot; ")}. The dashed reference lines show this scenario.</div>`;
     head += "</section>";
     if (!S.length) {
       body.innerHTML = head;

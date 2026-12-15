@@ -2169,9 +2169,9 @@ _FNEW_CAT_RULES = [
                        'REFORMING', 'H2_COMP', 'H2_EXP', 'NG_COMP', 'NG_EXP',
                        'SNG_COMP', 'SNG_EXP', 'FT', 'METATHESIS', 'CUMENE',
                        'METHANOL', 'ETHANOL_TO', 'CROPS_TO', 'ETHANE_', 'AN_DIG']),
+    ('MOB_PRIVATE',   ['CAR_', 'SUV_']),  
     ('ELECTRICITY',   ['PV_', 'WIND_', 'HYDRO', 'NUCLEAR', 'CCGT', 'COAL_', 'OCGT_',
                        'TIDAL', 'GEOTHERMAL', 'AFC', 'PAFC', 'PEMFC', 'SOFC']),
-    ('MOB_PRIVATE',   ['CAR_', 'SUV_']),
     ('MOB_PUBLIC',    ['BUS_', 'TRAMWAY', 'SCHOOLBUS_', 'COMMUTER_RAIL', 'COACH_',
                        'PLANE_SH', 'PLANE_LH', 'TRAIN_DIESEL', 'TRAIN_BIODIESEL',
                        'TRAIN_ELEC', 'TRAIN_H2', 'TRAIN_NG', 'TRAIN_SNG']),
@@ -2427,6 +2427,7 @@ _ELEC_FUEL_RULES = [
                    'PHEV_GASOLINE', 'PHEV_DIESEL',                   # fossil PHEVs → not electric
                    ]),
     # --- electric & storage ---
+    ('Nuclear',   ['CAR_NUCLEAR']),  # before 'Electric', whose 'NUCLEAR' keyword is meant for the power plants
     ('Electric',  ['_EV', 'BEV_', 'PHEV_', '_EHP', 'EHP_', '_HP_ELEC', 'HP_ELEC',
                    'HEAT_PUMP', 'TRAMWAY', 'METRO', 'TRAIN_ELEC', 'ELECTROLYSIS',
                    'PV_', 'WIND_', 'HYDRO', 'NUCLEAR', 'TIDAL', 'GEOTHERMAL',
@@ -2464,6 +2465,7 @@ _ELEC_FUEL_RULES = [
 
 _FUEL_COLORS = {
     'Electric':      '#1f77b4',
+    'Nuclear':       '#66ff33',
     'H2 / Synfuel':  '#9467bd',
     'Biofuel':       '#2ca02c',
     'Gas / Oil':     '#d62728',
@@ -4992,7 +4994,7 @@ def plot_summary_dashboard(results, outdir, case_study):
         ), row=1, col=2)
 
     # ── ROW 2: mobility — Scatter+stackgroup, visibility tracked in insertion order
-    mob_fuel_order = ['Electric', 'H2 / Synfuel', 'Biofuel', 'Gas / Oil', 'Other']
+    mob_fuel_order = ['Electric', 'Nuclear', 'H2 / Synfuel', 'Biofuel', 'Gas / Oil', 'Other']
     # Single ordered list — one entry per trace, in exact insertion order:
     #   ('ov', fuel) | ('det', fuel) | ('elec', None)
     mob_trace_meta = []

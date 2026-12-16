@@ -701,7 +701,7 @@ let trl['COMMUTER_RAIL_ELEC'] := 9.0 ;                                  # Averag
 
 let layers_in_out['CROPS_TO_ETHANOL','CO2_A'] := 0.154 ;                # Average over 1 value(s) of (0.154 kt/GWh from hanWellWakeAnalysic2017 set:  , converted into 0.154 kt/GWh)
 let layers_in_out['CROPS_TO_ETHANOL','BIO_ETHANOL'] := 1.0 ;            # Average over 1 value(s) of (1.0 - from hanWellWakeAnalysic2017 set:  , converted into 1.0 -)
-let layers_in_out['CROPS_TO_ETHANOL','WET_BIOMASS'] := -1.786 ;         # Average over 1 value(s) of (-1.786 - from hanWellWakeAnalysic2017 set:  , converted into -1.786 -)
+let layers_in_out['CROPS_TO_ETHANOL','WOOD'] := -1.786 ;                # Average over 1 value(s) of (-1.786 - from hanWellWakeAnalysic2017 set:  , converted into -1.786 -)
 let c_inv['CROPS_TO_ETHANOL'] := 4329.762 ;                             # Average over 1 value(s) of (2236.0 MCHF/GW from taoTechnoeconomicAnalysisUpgrading2017 set:  , converted into 4329.762 MCAD/(GW))
 let c_maint['CROPS_TO_ETHANOL'] := 303.471 ;                            # Average over 1 value(s) of (156.72 MCHF/GW/yr from taoTechnoeconomicAnalysisUpgrading2017 set:  , converted into 303.471 MCAD/(GW)/y)
 let c_p['CROPS_TO_ETHANOL'] := 1.0 ;                                    # Average over 1 value(s) of (1.0 - from hanWellWakeAnalysic2017 set:  , converted into 1.0 -)
@@ -712,7 +712,7 @@ let trl['CROPS_TO_ETHANOL'] := 8.0 ;                                    # Averag
 
 let layers_in_out['CROPS_TO_JETFUELS','CO2_A'] := 1.023 ;               # Average over 1 value(s) of (1.023 kt/GWh from hanWellWakeAnalysic2017 set:  , converted into 1.023 kt/GWh)
 let layers_in_out['CROPS_TO_JETFUELS','BIO_JETFUEL'] := 1.0 ;           # Average over 1 value(s) of (1.0 - from hanWellWakeAnalysic2017 set:  , converted into 1.0 -)
-let layers_in_out['CROPS_TO_JETFUELS','WET_BIOMASS'] := -3.413 ;        # Average over 1 value(s) of (-3.413 - from hanWellWakeAnalysic2017 set:  , converted into -3.413 -)
+let layers_in_out['CROPS_TO_JETFUELS','WOOD'] := -3.413 ;               # Average over 1 value(s) of (-3.413 - from hanWellWakeAnalysic2017 set:  , converted into -3.413 -)
 let c_inv['CROPS_TO_JETFUELS'] := 5696.852 ;                            # Average over 1 value(s) of (2942.0 MCHF/GW from taoTechnoeconomicAnalysisUpgrading2017 set:  , converted into 5696.852 MCAD/(GW))
 let c_maint['CROPS_TO_JETFUELS'] := 286.585 ;                           # Average over 1 value(s) of (148.0 MCHF/GW/yr from taoTechnoeconomicAnalysisUpgrading2017 set:  , converted into 286.585 MCAD/(GW)/y)
 let c_p['CROPS_TO_JETFUELS'] := 0.86 ;                                  # Average over 2 value(s) of (0.86 - from hanWellWakeAnalysic2017 set:  , converted into 0.86 -) and (0.86 - from taoTechnoeconomicAnalysisUpgrading2017 set:  , converted into 0.86 -)

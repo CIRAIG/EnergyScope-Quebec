@@ -184,7 +184,19 @@ let layers_in_out['YEAR_2050','DEC_THHP_BIOGAS','SNG_LP'] := -1/1.5 ;
 for {m in IAM, sr in SSP_RCP} {
     let territorial_op[m,sr,'YEAR_2050','m_CCS_all','SNG_REFORMING'] := 0.198 * 1.365 / norm_factor[m,sr,'m_CCS_all'] ;
 }
+for {m in IAM, sr in SSP_RCP} {
+    let lcia_op[m,sr,'YEAR_2050','m_CCS_all','SNG_REFORMING'] := (0.198 * 1.365 + 0.0003) / norm_factor[m,sr,'m_CCS_all'] ;
+}
 let layers_in_out['YEAR_2050','SNG_REFORMING','CO2_A'] := 0.198 * 1.365 ;
+
+# Ensuring carbon balance to avoid carbon destruction in the following pathway: [WOOD] → GASIFICATION_SNG → [SNG]
+for {m in IAM, sr in SSP_RCP} {
+    let territorial_op[m,sr,'YEAR_2050','m_CCS_all','GASIFICATION_SNG'] := 0.27981909 / norm_factor[m,sr,'m_CCS_all'] ;
+}
+for {m in IAM, sr in SSP_RCP} {
+    let lcia_op[m,sr,'YEAR_2050','m_CCS_all','GASIFICATION_SNG'] := (0.27981909 + 0.001) / norm_factor[m,sr,'m_CCS_all'] ;
+}
+let layers_in_out['YEAR_2050','GASIFICATION_SNG','CO2_A'] := 0.27981909 ;
 
 # Limit on total cost: the total cost is typically 80000-10000 MCAD. Configurations that are high above this range are unrealistic.
 param total_cost_limit_max default 500000 ;

@@ -386,42 +386,66 @@
         <div class="wrap guide">
           <div class="pagehead">
             <h1>Guide</h1>
-            <p>What the reference scenario is, what each setting means, and how to read the results.</p>
+            <p>New here? Read section 1, then jump to what you need. Nothing to install or learn first.</p>
           </div>
-          <nav class="toc card">
-            <a href="#/about/g-calc">Snapshot or pathway</a><a href="#/about/g-ref">Reference scenario</a
-            ><a href="#/about/g-params">Settings</a><a href="#/about/g-res">Reading results</a
-            ><a href="#/about/g-time">Run times</a><a href="#/about/g-files">Your files</a
-            ><a href="#/about/g-trouble">When something goes wrong</a>
+          <nav class="toc card" aria-label="Guide sections">
+            <a href="#/about/g-start">Quick start</a><a href="#/about/g-calc">Snapshot or pathway</a
+            ><a href="#/about/g-ref">Reference scenario</a><a href="#/about/g-params">Settings</a
+            ><a href="#/about/g-res">Reading results</a><a href="#/about/g-sens">Sensitivity and tornado</a
+            ><a href="#/about/g-hist">History</a><a href="#/about/g-time">Run times</a
+            ><a href="#/about/g-files">Your files</a><a href="#/about/g-trouble">When something goes wrong</a>
           </nav>
+
+          <section class="card" id="g-start">
+            <h2>Quick start</h2>
+            <p>
+              ES-QC computes the cheapest energy system for Qu&eacute;bec (what to build, what to burn, what it costs,
+              what it emits). To run your first calculation:
+            </p>
+            <ol class="steps">
+              <li>Open <b>New run</b> (top bar).</li>
+              <li>
+                <b>Step 1, Calculation:</b> choose <b>Snapshot</b> (one year, fast) for a first try, and pick a year.
+              </li>
+              <li>
+                <b>Step 2, Scenario:</b> change nothing to see the reference, or pick a <b>Quick start</b> chip, or
+                change costs, limits, demand or emissions in the tabs.
+              </li>
+              <li>Click <b>Run the model</b>. A progress panel appears at the bottom right; wait for it to finish.</li>
+              <li>Open <b>Results</b>: your run is shown next to the reference, with the differences in %.</li>
+            </ol>
+            <p class="note">
+              The other pages go further: <b>Sensitivity</b> and <b>Tornado</b> vary a parameter many times,
+              <b>History</b> keeps everything you computed.
+            </p>
+          </section>
 
           <section class="card" id="g-calc">
             <h2>Snapshot or pathway</h2>
             <p>
               <b>Snapshot</b>: the energy system of <i>one year</i> (2020 to 2050), optimised for the lowest total cost
-              of that year. Takes under 1 minute. Good for exploring a question quickly.
+              of that year. Typically takes under 1 minute. Good for exploring a question quickly.
             </p>
             <p>
               <b>Pathway</b>: the whole trajectory 2020 to 2050 in 5-year phases. The model chooses when to invest so
-              that the <i>transition</i> costs the least, with the pace of change limited by the transition settings.
-              Takes about 5 to 8 minutes and produces the full dashboard.
+              that the <i>transition</i> costs the least, with the pace of change limited by the transition settings and the dynamics of the stocks (the installed capacity carried from one phase to the next) taken into account.
+              Typically takes 5 to 8 minutes and produces the full dashboard.
             </p>
           </section>
 
           <section class="card" id="g-ref">
             <h2>The reference scenario</h2>
             <p>
-              The <b>reference scenario</b> is the model run with the project's standard data and no change at all.
-              Every result on this site is compared with it: &ldquo;+3 %&rdquo; always means &ldquo;3 % more than the
-              reference&rdquo;.
+              The <b>reference scenario</b> is the model run with the project's standard data and no change at all. It
+              exists in two versions, one for the snapshot and one for the pathway. Your own scenario starts from it.
             </p>
-            <h3>What both calculations share</h3>
+            <h3>What the snapshot and the pathway references have in common</h3>
             <ul>
               <li>
-                <b>Where it comes from:</b> the data files of the repository (<code>shared/data</code> for the
+                <b>Where the data comes from:</b> the project's data files (<code>shared/data</code> for the
                 technologies, resources and demands; <code>projects/pathway/model</code> for the pathway). The reference
-                is computed once, then kept. It is <b>recomputed automatically</b> when the data or the model code are
-                edited.
+                results are calculated the first time they are needed, then stored, so they are not recomputed at every
+                run. If the data files or the model code are edited, the reference is recalculated automatically.
               </li>
               <li>
                 <b>Years:</b> 2020 and 2025 are historical, so they cannot be changed. You can change 2030, 2035, 2040,
@@ -480,7 +504,8 @@
               <li>
                 <b>Capacity over time (stocks):</b> the installed capacity of each technology at the end of a phase is
                 the capacity at its start, plus what is built during the phase, minus what reaches the end of its
-                lifetime. The plants of 2020 are known by age, so each one retires when its life ends. A technology can
+                lifetime. The age of the installed stock of 2020 is not known plant by plant: it is spread evenly over the lifetime
+                of the technology, so this stock reaches the end of its life gradually. A technology can
                 be retired earlier only where the data allows it.
               </li>
               <li>
@@ -491,9 +516,9 @@
               </li>
               <li>
                 <b>Emissions:</b> a <b>yearly cap</b> applies from 2035: 37,816 kt CO2-eq in 2035, 2040 and 2045, then 0
-                (net zero) in 2050. These caps follow the targets of the Qu&eacute;bec government (a 37.5 % cut below
-                1990 in 2035 and carbon neutrality in 2050), applied to the share of emissions that comes from energy.
-                There is no cap in 2030.
+                (net zero) in 2050. There is no cap in 2030. The caps follow the targets of the Qu&eacute;bec
+                government (37.5 % below 1990 in 2035, carbon neutrality in 2050), applied to the share of emissions
+                that comes from energy.
               </li>
               <li>
                 <b>Cumulative budget:</b> the reference has <b>no cumulative budget</b>. You can add one in the
@@ -510,7 +535,12 @@
             <ul id="g-costs"></ul>
             <p class="note">
               &ldquo;Multiply by&rdquo; works on the reference value of each year: 1.5 means 50 % more than the
-              reference, every year.
+              reference, every year. All costs are in M$CAD (million Canadian dollars).
+            </p>
+            <p class="note">
+              The units depend on the technology: GW and GWh for energy technologies, but passenger mobility is in
+              passenger-km (Mpkm) and freight in tonne-km (Mtkm), so the capacity, cost per unit and limits of a mobility
+              technology use those instead.
             </p>
             <h3>Limits</h3>
             <ul id="g-limits"></ul>
@@ -567,6 +597,50 @@
             </ul>
           </section>
 
+          <section class="card" id="g-sens">
+            <h2>Sensitivity and tornado</h2>
+            <p>
+              Both pages run several calculations in a row, each one changing the reference scenario in a single way.
+              They are queued like any other run and shown in the History.
+            </p>
+            <h3>Sensitivity analysis</h3>
+            <ul>
+              <li>
+                You pick <b>one parameter</b> and a list of values. The model is run once per value, in snapshot or
+                pathway mode, with everything else at the reference.
+              </li>
+              <li>
+                The charts show how the cost, the emissions and the technology mix change from one value to the next.
+                The dashed lines mark the starting scenario. Results appear as each value finishes.
+              </li>
+              <li>The table lists, for each technology, its share at the first and last value and where it appears or disappears.</li>
+            </ul>
+            <h3>Tornado diagram</h3>
+            <ul>
+              <li>
+                You pick several <b>parameter families</b>. Each is moved alone, down and up by the same percentage, so
+                a family needs two runs.
+              </li>
+              <li>
+                Each bar is the change of the total cost or of the emissions, in % of the reference. The longest bars
+                are the parameters that matter most. Only the largest are drawn; the table lists all of them.
+              </li>
+              <li>
+                A parameter shown on one side only, or missing, had a run that was infeasible or did not finish in time.
+              </li>
+            </ul>
+            <p class="note">A time estimate is shown at the top of each page before you start.</p>
+          </section>
+
+          <section class="card" id="g-hist">
+            <h2>History</h2>
+            <ul>
+              <li>Every run, sensitivity analysis and tornado diagram is kept here until you delete it.</li>
+              <li>Filter by kind with the buttons at the top, and open a run to see its results again.</li>
+              
+            </ul>
+          </section>
+
           <section class="card" id="g-time">
             <h2>Run times</h2>
             <ul>
@@ -584,7 +658,10 @@
                 and the dashboard come on top. If the limit is too short, no solution may be found yet: increase it (5
                 minutes is typical).
               </li>
-              <li>Only one calculation runs at a time; the others wait in the queue, shown in the panel at the top.</li>
+              <li>
+                Only one calculation runs at a time; the others wait in the queue, shown in the panel at the bottom
+                right.
+              </li>
             </ul>
           </section>
 

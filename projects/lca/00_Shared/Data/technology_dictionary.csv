@@ -24,10 +24,10 @@ BIOGAS_SMR,Biogas Steam Methane Reforming,Biogas Steam Methane Reforming,Reforma
 BIOGAS_SMR_CCS,Biogas Steam Methane Reforming CC,Biogas Steam Methane Reforming with Carbon Capture,Reformage vapeur du biogaz avec captage de CO2,Hydrogen Production,Hydrogen,,kW,#1C5561
 BIOMASS_GAS_EF_H2,Biomass Gasification EF H2,Hydrogen from Biomass Gasification Entrained Flow ,Hydrogène par gazéification de biomasse en lit entraîné,Hydrogen Production,Hydrogen,,kW,#1F9370
 BIOMASS_GAS_EF_H2_CCS,Biomass Gasification EF H2,Hydrogen from Biomass Gasification Entrained Flow with Carbon Capture,Hydrogène par gazéification de biomasse en lit entraîné avec captage de CO2,Hydrogen Production,Hydrogen,,kW,#72C4D6
-BIOMASS_GAS_FB_H2,Biomass Gasification FB H2,Hydrogen from Biomass Gasification Fuidized Bed ,Hydrogène par gazéification de biomasse en lit fluidisé,Hydrogen Production,Hydrogen,,kW,#6CE0BD
-BIOMASS_GAS_FB_H2_CCS,Biomass Gasification FB H2,Hydrogen from Biomass Gasification Fuidized Bed with Carbon Capture,Hydrogène par gazéification de biomasse en lit fluidisé avec captage de CO2,Hydrogen Production,Hydrogen,,kW,#7BC8D9
+BIOMASS_GAS_FB_H2,Biomass Gasification FB H2,Hydrogen from Biomass Gasification Fluidized Bed ,Hydrogène par gazéification de biomasse en lit fluidisé,Hydrogen Production,Hydrogen,,kW,#6CE0BD
+BIOMASS_GAS_FB_H2_CCS,Biomass Gasification FB H2,Hydrogen from Biomass Gasification Fluidized Bed with Carbon Capture,Hydrogène par gazéification de biomasse en lit fluidisé avec captage de CO2,Hydrogen Production,Hydrogen,,kW,#7BC8D9
 BIOMETHANE_TO_BIOMETHANOL,BioMethane to Methanol,Conversion of BioMethane to Methanol,Conversion du biométhane en méthanol,Specific sectors,Chemical,,kt/h,#854D0E
-BIOMETHANOL_CARBONYLATION,BioMethanol Cabonylation,BioMethanol Cabonylation Process,Procédé de carbonylation du biométhanol,Specific sectors,Chemical,,kt/h,#A02254
+BIOMETHANOL_CARBONYLATION,BioMethanol Carbonylation,BioMethanol Carbonylation Process,Procédé de carbonylation du biométhanol,Specific sectors,Chemical,,kt/h,#A02254
 BIOMETHANOL_FT,BioMethanol Fischer-Tropsch,BioMethanol Synthesis via Fischer-Tropsch Process,Synthèse de biométhanol par le procédé Fischer-Tropsch,Specific sectors,Chemical,,kt/h,#AD255B
 BIOMETHANOL_TO_AROMATICS,BioMethanol to Aromatics,Conversion of BioMethanol to Aromatic Compounds,Conversion du biométhanol en composés aromatiques,Bioprocesses,Chemical,,kW,#D53978
 BIOMETHANOL_TO_OLEFINS,BioMethanol to Olefins,Conversion of BioMethanol to Olefinic Compounds,Conversion du biométhanol en composés oléfiniques,Bioprocesses,Chemical,,kW,#D84680
@@ -160,20 +160,20 @@ DEC_THHP_BIOGAS,DEC THHP BioGas,Decentralized Thermal BioGas Heat Pump,Pompe à 
 DEC_THHP_GAS,DEC THHP Gas,Decentralized Thermal Gas Heat Pump,Pompe à chaleur thermique au gaz décentralisée,Decentralized heating,Heat Pump,,kW,#F79D5E
 DEEP_SALINE,Deep Saline,Deep Saline Carbon Sequestration,Séquestration de carbone en aquifère salin profond,CCUS,Sequestration,,ktCO2_eq/h,#349DB4
 DHN,DHN,District Heating Network,Réseau de chaleur urbain,Infrastructure Grid,Heat,,kW,#D79E75
-DHN_BOILER_BIOGAS,DHN Boiler BioGas,District Heating Network Boiler with BioGas Combustion,Chaudière du réseau de chaleur urbain à combustion de biogaz,Centalized heating,Boiler,,kW,#98CE7E
-DHN_BOILER_BIOOIL,DHN Boiler BioOil,District Heating Network Boiler with BioOil Combustion,Chaudière du réseau de chaleur urbain à combustion de biohuile,Centalized heating,Boiler,,kW,#9CB552
-DHN_BOILER_GAS,DHN Boiler Gas,District Heating Network Boiler with Gas Combustion,Chaudière du réseau de chaleur urbain à combustion de gaz,Centalized heating,Boiler,,kW,#6B8EA6
-DHN_BOILER_OIL,DHN Boiler Oil,District Heating Network Boiler with Oil Combustion,Chaudière du réseau de chaleur urbain à combustion de mazout,Centalized heating,Boiler,,kW,#4A2B16
-DHN_BOILER_WOOD,DHN Boiler Wood,District Heating Network Boiler with Wood Combustion,Chaudière du réseau de chaleur urbain à combustion de bois,Centalized heating,Boiler,,kW,#4ADE80
-DHN_COGEN_BIOGAS,DHN Cogen BioGas,District Heating Network Cogeneration with BioGas Combustion,Cogénération du réseau de chaleur urbain à combustion de biogaz,Centalized heating,Cogeneration,,kW,#9ED185
-DHN_COGEN_GAS,DHN Cogen Gas,District Heating Network Cogeneration with Gas Combustion,Cogénération du réseau de chaleur urbain à combustion de gaz,Centalized heating,Cogeneration,,kW,#7394AB
-DHN_COGEN_WASTE,DHN Cogen Waste,District Heating Network Cogeneration with Waste Combustion,Cogénération du réseau de chaleur urbain à combustion de déchets,Centalized heating,Cogeneration,,kW,#985D1B
-DHN_COGEN_WASTE_CC,DHN Cogen Waste CC,District Heating Network Cogeneration with Waste Combustion with Carbon Capture,Cogénération du réseau de chaleur urbain à combustion de déchets avec captage de CO2,Centalized heating,Cogeneration,,kW,#56B8CE
-DHN_COGEN_WOOD,DHN Cogen Wood,District Heating Network Cogeneration with Wood Combustion,Cogénération du réseau de chaleur urbain à combustion de bois,Centalized heating,Cogeneration,,kW,#88DDA7
-DHN_DEEP_GEO,DHN Deep Geoth.,District Heating Network with Deep Geothermal Heat,Réseau de chaleur urbain avec géothermie profonde,Centalized heating,Geothermal,,kW,#7A341F
-DHN_HP_ELEC,DHN HP Elec,District Heating Network with Heat Pump Electricity,Réseau de chaleur urbain avec pompe à chaleur électrique,Centalized heating,Electricity,,kW,#FB923C
-DHN_RENOVATION,DHN Renovation,District Heating Network Renovation,Rénovation du réseau de chaleur urbain,Centalized heating,Renovation,,kW,#AFA69D
-DHN_TH_STORAGE,DHN Thermal Storage,District Heating Network Thermal Storage,Stockage thermique du réseau de chaleur urbain,Centalized heating,Storage,,kW,#3E6390
+DHN_BOILER_BIOGAS,DHN Boiler BioGas,District Heating Network Boiler with BioGas Combustion,Chaudière du réseau de chaleur urbain à combustion de biogaz,Centralized heating,Boiler,,kW,#98CE7E
+DHN_BOILER_BIOOIL,DHN Boiler BioOil,District Heating Network Boiler with BioOil Combustion,Chaudière du réseau de chaleur urbain à combustion de biohuile,Centralized heating,Boiler,,kW,#9CB552
+DHN_BOILER_GAS,DHN Boiler Gas,District Heating Network Boiler with Gas Combustion,Chaudière du réseau de chaleur urbain à combustion de gaz,Centralized heating,Boiler,,kW,#6B8EA6
+DHN_BOILER_OIL,DHN Boiler Oil,District Heating Network Boiler with Oil Combustion,Chaudière du réseau de chaleur urbain à combustion de mazout,Centralized heating,Boiler,,kW,#4A2B16
+DHN_BOILER_WOOD,DHN Boiler Wood,District Heating Network Boiler with Wood Combustion,Chaudière du réseau de chaleur urbain à combustion de bois,Centralized heating,Boiler,,kW,#4ADE80
+DHN_COGEN_BIOGAS,DHN Cogen BioGas,District Heating Network Cogeneration with BioGas Combustion,Cogénération du réseau de chaleur urbain à combustion de biogaz,Centralized heating,Cogeneration,,kW,#9ED185
+DHN_COGEN_GAS,DHN Cogen Gas,District Heating Network Cogeneration with Gas Combustion,Cogénération du réseau de chaleur urbain à combustion de gaz,Centralized heating,Cogeneration,,kW,#7394AB
+DHN_COGEN_WASTE,DHN Cogen Waste,District Heating Network Cogeneration with Waste Combustion,Cogénération du réseau de chaleur urbain à combustion de déchets,Centralized heating,Cogeneration,,kW,#985D1B
+DHN_COGEN_WASTE_CC,DHN Cogen Waste CC,District Heating Network Cogeneration with Waste Combustion with Carbon Capture,Cogénération du réseau de chaleur urbain à combustion de déchets avec captage de CO2,Centralized heating,Cogeneration,,kW,#56B8CE
+DHN_COGEN_WOOD,DHN Cogen Wood,District Heating Network Cogeneration with Wood Combustion,Cogénération du réseau de chaleur urbain à combustion de bois,Centralized heating,Cogeneration,,kW,#88DDA7
+DHN_DEEP_GEO,DHN Deep Geoth.,District Heating Network with Deep Geothermal Heat,Réseau de chaleur urbain avec géothermie profonde,Centralized heating,Geothermal,,kW,#7A341F
+DHN_HP_ELEC,DHN HP Elec,District Heating Network with Heat Pump Electricity,Réseau de chaleur urbain avec pompe à chaleur électrique,Centralized heating,Electricity,,kW,#FB923C
+DHN_RENOVATION,DHN Renovation,District Heating Network Renovation,Rénovation du réseau de chaleur urbain,Centralized heating,Renovation,,kW,#AFA69D
+DHN_TH_STORAGE,DHN Thermal Storage,District Heating Network Thermal Storage,Stockage thermique du réseau de chaleur urbain,Centralized heating,Storage,,kW,#3E6390
 DIE_STO,Diesel to Storage,Diesel to Storage,Diesel vers stockage,Chemical Storage,Fuel,,kW,#3B5F8A
 DIESEL,Diesel,Diesel,Diesel,Resource,Resource,,kWh,#41240B
 DIESEL_GEN,Diesel Generator,Diesel Powered Generator,Groupe électrogène au diesel,Electricity Production,Thermal,,kW,#48290D
@@ -209,9 +209,9 @@ GASOLINE,Gasoline,Gasoline,Essence,Resource,Resource,,kWh,#692E16
 GEOTHERMAL,Geothermal,Geothermal Energy Utilization,Valorisation de l'énergie géothermique,Electricity Production,Geothermal,,kW,#D16847
 GRID,Grid,Electricity Grid,Réseau électrique,Infrastructure Grid,Electricity,,,#93BBEC
 H2_CCGT,Combine Cycle Gas Turbine H2,Combine Cycle Gas Turbine Hydrogen,Turbine à gaz à cycle combiné à l'hydrogène,Electricity Production,Hydrogen,,kW,#9CE2DC
-H2_COMP_100,H2 Comp. AP-100,Hydrogen Compression from Athmospheric Pressure to 100 bar,Compression d'hydrogène de la pression atmosphérique à 100 bar,Infrastructure,Hydrogen,,kW,#7BC9D9
+H2_COMP_100,H2 Comp. AP-100,Hydrogen Compression from Atmospheric Pressure to 100 bar,Compression d'hydrogène de la pression atmosphérique à 100 bar,Infrastructure,Hydrogen,,kW,#7BC9D9
 H2_COMP_100_350,H2 Comp. 100-350,Hydrogen Compression from 100 bar to 350 bar,Compression d'hydrogène de 100 bar à 350 bar,Infrastructure,Hydrogen,,kW,#61BED1
-H2_COMP_200,H2 Comp. AP-200,Hydrogen Compression from Athmospheric Pressure to 200 bar,Compression d'hydrogène de la pression atmosphérique à 200 bar,Infrastructure,Hydrogen,,kW,#82CCDB
+H2_COMP_200,H2 Comp. AP-200,Hydrogen Compression from Atmospheric Pressure to 200 bar,Compression d'hydrogène de la pression atmosphérique à 200 bar,Infrastructure,Hydrogen,,kW,#82CCDB
 H2_COMP_200_350,H2 Comp. 200-350,Hydrogen Compression from 200 bar to 350 bar,Compression d'hydrogène de 200 bar à 350 bar,Infrastructure,Hydrogen,,kW,#6EC4D5
 H2_COMP_HE,H2 Comp. HE,Hydrogen Compression from High Pressure to Extra High Pressure,Compression d'hydrogène de haute pression à très haute pression,Infrastructure,Hydrogen,,kW,#88CFDD
 H2_COMP_LM,H2 Comp. LM,Hydrogen Compression from Low Pressure to Medium Pressure,Compression d'hydrogène de basse pression à pression moyenne,Infrastructure,Hydrogen,,kW,#8FD1DE
@@ -226,9 +226,9 @@ H2_EXP_HM,H2 Exp. HM,Hydrogen Expansion from High Pressure to Medium Pressure,D�
 H2_EXP_HM_COGEN,H2 Exp. Cogen. HM,Hydrogen Expansion with Cogeneration from High Pressure to Medium Pressure,Détente d'hydrogène avec cogénération de haute pression à pression moyenne,Infrastructure,Hydrogen,,kW,#B7E1EA
 H2_EXP_ML,H2 Exp. ML,Hydrogen Expansion from Medium Pressure to Low Pressure,Détente d'hydrogène de pression moyenne à basse pression,Infrastructure,Hydrogen,,kW,#A9DCE6
 H2_EXP_ML_COGEN,H2 Exp. Cogen. ML,Hydrogen Expansion with Cogeneration from Medium Pressure to Low Pressure,Détente d'hydrogène avec cogénération de pression moyenne à basse pression,Infrastructure,Hydrogen,,kW,#BDE4EC
-H2_EXPANSION_100,H2 Exp. 100,Hydrogen Compression from 100 bar to Athmospheric Pressure,Détente d'hydrogène de 100 bar à la pression atmosphérique,Infrastructure,Hydrogen,,kW,#67C1D3
-H2_EXPANSION_200,H2 Exp. 200,Hydrogen Compression from 200 bar to Athmospheric Pressure,Détente d'hydrogène de 200 bar à la pression atmosphérique,Infrastructure,Hydrogen,,kW,#75C6D7
-H2_Haber_Bosch,Haber Bosch Process,Haber Bosch Process,Procédé Haber-Bosch,Infrastructure,Amonia,,kW,#26998F
+H2_EXPANSION_100,H2 Exp. 100,Hydrogen Compression from 100 bar to Atmospheric Pressure,Détente d'hydrogène de 100 bar à la pression atmosphérique,Infrastructure,Hydrogen,,kW,#67C1D3
+H2_EXPANSION_200,H2 Exp. 200,Hydrogen Compression from 200 bar to Atmospheric Pressure,Détente d'hydrogène de 200 bar à la pression atmosphérique,Infrastructure,Hydrogen,,kW,#75C6D7
+H2_Haber_Bosch,Haber Bosch Process,Haber Bosch Process,Procédé Haber-Bosch,Infrastructure,Ammonia,,kW,#26998F
 H2_NG_CCGT,Combined Cycle Gas Turbine H2 & NG,Combined Cycle Gas Turbine Hydrogen and Natural Gas Mix,Turbine à gaz à cycle combiné mélange hydrogène et gaz naturel,Electricity Production,Hydrogen,,kW,#A9E6E1
 H2_NG_CCGT_CCS,Combined Cycle Gas Turbine H2 & NG CC,Combined Cycle Gas Turbine Hydrogen and Natural Gas Mix with Carbon Capture,Turbine à gaz à cycle combiné mélange hydrogène et gaz naturel avec captage de CO2,Electricity Production,Hydrogen,,kW,#2A7D90
 H2_SNG_CCGT,Combined Cycle Gas Turbine H2 & SNG,Combined Cycle Gas Turbine Hydrogen and Synthetic Natural Gas Mix,Turbine à gaz à cycle combiné mélange hydrogène et gaz naturel synthétique,Electricity Production,Hydrogen,,kW,#B6EAE5
@@ -288,7 +288,7 @@ METATHESIS_PROPYLENE,Metathesis Propylene,Propylene Production via Metathesis,Pr
 METHANATION,Methanation,Methanation Process,Procédé de méthanation,Bioprocesses,Synfuel,,kW,#A5F3FC
 METHANE_TO_METHANOL,Methane to Methanol,Conversion of Methane to Methanol,Conversion du méthane en méthanol,Specific sectors,Chemical,,kt/h,#B8CDD9
 METHANOL,Methanol,Methanol,Méthanol,Resource,Resource,,kWh,#9D174D
-METHANOL_CARBONYLATION,Methanol Cabonylation,Methanol Cabonylation Process,Procédé de carbonylation du méthanol,Specific sectors,Chemical,,kt/h,#E278A3
+METHANOL_CARBONYLATION,Methanol Carbonylation,Methanol Carbonylation Process,Procédé de carbonylation du méthanol,Specific sectors,Chemical,,kt/h,#E278A3
 METHANOL_FT,Methanol Fischer-Tropsch,Methanol Synthesis via Fischer-Tropsch Process,Synthèse de méthanol par le procédé Fischer-Tropsch,Specific sectors,Chemical,,kt/h,#E585AB
 METHANOL_TO_AROMATICS,Methanol to Aromatics,Conversion of Methanol to Aromatic Compounds,Conversion du méthanol en composés aromatiques,Bioprocesses,Chemical,,kW,#DD5F92
 METHANOL_TO_OLEFINS,Methanol to Olefins,Conversion of Methanol to Olefinic Compounds,Conversion du méthanol en composés oléfiniques,Bioprocesses,Chemical,,kW,#E06C9A

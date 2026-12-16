@@ -1201,16 +1201,14 @@ let ref_size['YEAR_2035','CO2_TO_DIESEL'] := 0.01 ;
 let trl['YEAR_2035','CO2_TO_DIESEL'] := 7.0 ; 
 
 let layers_in_out['YEAR_2035','CO2_TO_JETFUELS','BIO_JETFUEL'] := 1.0 ; 
-let layers_in_out['YEAR_2035','CO2_TO_JETFUELS','CO2_A'] := 1.023 ; 
 let layers_in_out['YEAR_2035','CO2_TO_JETFUELS','CO2_C'] := -0.26 ; 
 let layers_in_out['YEAR_2035','CO2_TO_JETFUELS','H2_MP'] := -1.19 ; 
-let layers_in_out['YEAR_2035','CO2_TO_JETFUELS','WET_BIOMASS'] := -3.413 ; 
 let c_inv['YEAR_2035','CO2_TO_JETFUELS'] := 1918.072 ; 
 let c_maint['YEAR_2035','CO2_TO_JETFUELS'] := 95.939 ; 
 let c_p['YEAR_2035','CO2_TO_JETFUELS'] := 1.0 ; 
 let lifetime['YEAR_2035','CO2_TO_JETFUELS'] := 20.0 ; 
 let ref_size['YEAR_2035','CO2_TO_JETFUELS'] := 0.144 ; 
-let trl['YEAR_2035','CO2_TO_JETFUELS'] := 5.0 ; 
+let trl['YEAR_2035','CO2_TO_JETFUELS'] := 4.0 ; 
 
 let c_inv['YEAR_2035','COACH_BIODIESEL_B100'] := 437.01121744471743 ; 
 let c_maint['YEAR_2035','COACH_BIODIESEL_B100'] := 51.717 ; 
@@ -1599,7 +1597,7 @@ let layers_in_out['YEAR_2035','CONTAINER_MEOH_ELD','MOB_FREIGHT_ELD'] := 1.0 ;
 
 let layers_in_out['YEAR_2035','CROPS_TO_ETHANOL','BIO_ETHANOL'] := 1.0 ; 
 let layers_in_out['YEAR_2035','CROPS_TO_ETHANOL','CO2_A'] := 0.154 ; 
-let layers_in_out['YEAR_2035','CROPS_TO_ETHANOL','WET_BIOMASS'] := -1.786 ; 
+let layers_in_out['YEAR_2035','CROPS_TO_ETHANOL','WOOD'] := -1.786 ; 
 let c_inv['YEAR_2035','CROPS_TO_ETHANOL'] := 4329.762 ; 
 let c_maint['YEAR_2035','CROPS_TO_ETHANOL'] := 303.471 ; 
 let c_p['YEAR_2035','CROPS_TO_ETHANOL'] := 1.0 ; 
@@ -1609,7 +1607,7 @@ let trl['YEAR_2035','CROPS_TO_ETHANOL'] := 8.0 ;
 
 let layers_in_out['YEAR_2035','CROPS_TO_JETFUELS','BIO_JETFUEL'] := 1.0 ; 
 let layers_in_out['YEAR_2035','CROPS_TO_JETFUELS','CO2_A'] := 1.023 ; 
-let layers_in_out['YEAR_2035','CROPS_TO_JETFUELS','WET_BIOMASS'] := -3.413 ; 
+let layers_in_out['YEAR_2035','CROPS_TO_JETFUELS','WOOD'] := -3.413 ; 
 let c_inv['YEAR_2035','CROPS_TO_JETFUELS'] := 5696.852 ; 
 let c_maint['YEAR_2035','CROPS_TO_JETFUELS'] := 286.585 ; 
 let c_p['YEAR_2035','CROPS_TO_JETFUELS'] := 0.86 ; 

@@ -34,9 +34,9 @@ BIOMETHANOL_TO_OLEFINS,BioMethanol to Olefins,Conversion of BioMethanol to Olefi
 BUS_BIODIESEL_B100,Bus BioDiesel,100% BioDiesel-Powered Bus,Autobus au biodiesel 100%,Public Mobility,Road,CA,pkm/h,#704C10
 BUS_BIODIESEL_B20,Bus BioDiesel 20%,20% BioDiesel-Powered Bus,Autobus au biodiesel 20%,Public Mobility,Road,,pkm/h,#A97418
 BUS_CNG,Bus CNG,Compressed Natural Gas-Powered Bus,Autobus au gaz naturel comprimé,Public Mobility,Road,,pkm/h,#344957
-BUS_CNG_STOICH,Bus comp. NG,Compressed Natural Gas-Powered Bus ,Autobus au gaz naturel comprimé,Public Mobility,Road,,pkm/h,#344957
-BUS_COACH_CNG_STOICH,Bus comp. NG,Compressed Natural Gas-Powered Bus ,Autobus au gaz naturel comprimé,Public Mobility,Road,,pkm/h,#344957
-BUS_COACH_DIESEL,Bus Diesel,Diesel-Powered Bus,Autobus au diesel,Public Mobility,Road,,pkm/h,#4F2D0E
+BUS_CNG_STOICH,Bus comp. NG,Compressed Natural Gas-Powered Bus,Autobus au gaz naturel comprimé,Public Mobility,Road,,pkm/h,#344957
+BUS_COACH_CNG_STOICH,Bus/Coach comp. NG,Compressed Natural Gas-Powered Bus/Coach,Autobus/Autocar au gaz naturel comprimé,Public Mobility,Road,,pkm/h,#344957
+BUS_COACH_DIESEL,Bus/Coach Diesel,Diesel-Powered Bus/Coach,Autobus/Autocar au diesel,Public Mobility,Road,,pkm/h,#4F2D0E
 BUS_COACH_ELEC,Bus Elec.,Battery Electric Bus,Autobus électrique à batteries,Public Mobility,Road,,pkm/h,#806C00
 BUS_COACH_FC_HYBRIDH2,Bus H2 FC,Hydrogen Fuel Cell Bus,Autobus à pile à combustible hydrogène,Public Mobility,Road,CA,pkm/h,#3DAACF
 BUS_COACH_HYDIESEL,Bus Hybrid Diesel,Diesel Hybrid Bus,Autobus hybride diesel,Public Mobility,Road,CA,pkm/h,#81B82E
@@ -93,7 +93,6 @@ CAR_NG,Car NG,Natural Gas-Powered Car,Voiture au gaz naturel,Private Mobility,Ca
 CAR_NG_LOCAL,Car Natural Gas  Local,Natural Gas-Powered Car for Local Use,Voiture au gaz naturel pour usage local,Private Mobility,Car,,pkm/h,#99B1C2
 CAR_NG_LONGD,Car Natural Gas LD,Natural Gas-Powered Car for Long Distances,Voiture au gaz naturel pour longues distances,Private Mobility,Car,,pkm/h,#A1B7C6
 CAR_PHEV,Car PHEV Gasoline,Plug-in Hybrid Gasoline-Powered Car,Voiture hybride rechargeable à essence,Private Mobility,Car,,pkm/h,#BDE188
-CAR_PHEV_GASOLINE,Car PHEV Gasoline,Plug-in Hybrid Gasoline-Powered Car,Voiture hybride rechargeable à essence,Private Mobility,Car,,pkm/h,#BDE188
 CAR_PHEV_LOCAL,Car PHEV Local,Plug-in Hybrid Electric Car for Local Use,Voiture hybride rechargeable électrique pour usage local,Private Mobility,Car,CA,pkm/h,#B4DD76
 CAR_PHEV_LONGD,Car PHEV LD,Plug-in Hybrid Electric Car for Long Distances,Voiture hybride rechargeable électrique pour longues distances,Private Mobility,Car,CA,pkm/h,#B8DF7F
 CAR_PROPANE,Car Propane,Propane-Powered Car,Voiture au propane,Private Mobility,Car,CA,pkm/h,#9E5B2E
@@ -115,7 +114,6 @@ COACH_BIODIESEL_B100,Coach BioDiesel,100% BioDiesel-Powered Coach,Autocar au bio
 COACH_BIODIESEL_B20,Coach BioDiesel 20%,20% BioDiesel-Powered Coach,Autocar au biodiesel 20%,Public Mobility,Road,,pkm/h,#B67D1A
 COACH_BIOETOH_E10,Coach BioEthanol 10%,10% BioEthanol-Powered Coach,Autocar au bioéthanol 10%,Public Mobility,Road,,pkm/h,#663D19
 COACH_CNG,Coach CNG,Compressed Natural Gas-Powered Coach,Autocar au gaz naturel comprimé,Public Mobility,Road,,pkm/h,#3E5567
-COACH_CNG_STOICH,Coach CNG,Compressed Natural Gas-Powered Coach,Autocar au gaz naturel comprimé,Public Mobility,Road,CA,pkm/h,#3E5567
 COACH_CSNG,Compressed Synthetic Natural Gas-Powered Coach,Compressed Synthetic Natural Gas-Powered Coach,Autocar au gaz naturel synthétique comprimé,Public Mobility,Road,,pkm/h,#8A99A3
 COACH_DIESEL,Coach Diesel,Diesel-Powered Coach,Autocar au diesel,Public Mobility,Road,,pkm/h,#6C3D13
 COACH_ETOH_E10,Coach Ethanol 10%,10% Ethanol-Powered Coach,Autocar à l'éthanol 10%,Public Mobility,Road,,pkm/h,#74461D
@@ -219,9 +217,9 @@ H2_COMP_HE,H2 Comp. HE,Hydrogen Compression from High Pressure to Extra High Pre
 H2_COMP_LM,H2 Comp. LM,Hydrogen Compression from Low Pressure to Medium Pressure,Compression d'hydrogène de basse pression à pression moyenne,Infrastructure,Hydrogen,,kW,#8FD1DE
 H2_COMP_MH,H2 Comp. MH,Hydrogen Compression from Medium Pressure to High Pressure,Compression d'hydrogène de pression moyenne à haute pression,Infrastructure,Hydrogen,,kW,#96D4E0
 H2_EHP,Hydrogen import,Hydrogen,Hydrogène,Resource,Resource,,kWh,#D0F1EE
-H2_HP,Hydrogen import,Hydrogen,Hydrogène,Resource,Resource,,kWh,#D0F1EE
-H2_MP,Hydrogen import,Hydrogen,Hydrogène,Resource,Resource,,kWh,#D0F1EE
-H2_LP,Hydrogen import,Hydrogen,Hydrogène,Resource,Resource,,kWh,#D0F1EE
+H2_HP,HP Hydrogen import,High Pressure Hydrogen,Hydrogène Haute Pression,Resource,Resource,,kWh,#D0F1EE
+H2_MP,MP Hydrogen import,Medium Pressure Hydrogen,Hydrogène Moyenne Pression,Resource,Resource,,kWh,#D0F1EE
+H2_LP,LP Hydrogen import,Low Pressure Hydrogen,Hydrogène Basse Pression,Resource,Resource,,kWh,#D0F1EE
 H2_EXP_EH,H2 Exp. EH,Hydrogen Expansion from Extra High Pressure to High Pressure,Détente d'hydrogène de très haute pression à haute pression,Infrastructure,Hydrogen,,kW,#9CD7E2
 H2_EXP_EH_COGEN,H2 Exp. Cogen. EH,Hydrogen Expansion with Cogeneration from Extra High Pressure to High Pressure,Détente d'hydrogène avec cogénération de très haute pression à haute pression,Infrastructure,Hydrogen,,kW,#B0DFE8
 H2_EXP_HM,H2 Exp. HM,Hydrogen Expansion from High Pressure to Medium Pressure,Détente d'hydrogène de haute pression à pression moyenne,Infrastructure,Hydrogen,,kW,#A3D9E4
@@ -314,9 +312,9 @@ NG_COMP_HE,NG Comp. HE,Natural Gas Compression from High Pressure to Extra High 
 NG_COMP_LM,NG Comp. LM,Natural Gas Compression from Low Pressure to Medium Pressure,Compression de gaz naturel de basse pression à pression moyenne,Infrastructure,Natural Gas,,kW,#7198B3
 NG_COMP_MH,NG Comp. MH,Natural Gas Compression from Medium Pressure to High Pressure,Compression de gaz naturel de pression moyenne à haute pression,Infrastructure,Natural Gas,,kW,#799DB7
 NG_EHP,Natural gas,Natural gas,Gaz naturel,Resource,Resource,,kWh,#374B5C
-NG_HP,Natural gas,Natural gas,Gaz naturel,Resource,Resource,,kWh,#374B5C
-NG_MP,Natural gas,Natural gas,Gaz naturel,Resource,Resource,,kWh,#374B5C
-NG_LP,Natural gas,Natural gas,Gaz naturel,Resource,Resource,,kWh,#374B5C
+NG_HP,HP Natural gas,High Pressure Natural gas,Gaz naturel haute pression,Resource,Resource,,kWh,#374B5C
+NG_MP,MP Natural gas,Medium Pressure Natural gas,Gaz naturel moyenne pression,Resource,Resource,,kWh,#374B5C
+NG_LP,LP Natural gas,Low Pressure Natural gas,Gaz naturel basse pression,Resource,Resource,,kWh,#374B5C
 NG_EXP_EH,NG Exp. EH,Natural Gas Expansion from Extra High Pressure to High Pressure,Détente de gaz naturel de très haute pression à haute pression,Infrastructure,Natural Gas,,kW,#81A3BB
 NG_EXP_EH_COGEN,NG Exp. Cogen. EH,Natural Gas Expansion with Cogeneration from Extra High Pressure to High Pressure,Détente de gaz naturel avec cogénération de très haute pression à haute pression,Infrastructure,Natural Gas,,kW,#98B4C7
 NG_EXP_HM,NG Exp. HM,Natural Gas Expansion from High Pressure to Medium Pressure,Détente de gaz naturel de haute pression à pression moyenne,Infrastructure,Natural Gas,,kW,#88A8BF
@@ -404,9 +402,9 @@ SNG_COMP_HE,SNG Comp. HE,Synthetic Natural Gas Compression from High Pressure to
 SNG_COMP_LM,SNG Comp. LM,Synthetic Natural Gas Compression from Low Pressure to Medium Pressure,Compression de gaz naturel synthétique de basse pression à pression moyenne,Infrastructure,Natural Gas,,kW,#A0AEB9
 SNG_COMP_MH,SNG Comp. MH,Synthetic Natural Gas Compression from Medium Pressure to High Pressure,Compression de gaz naturel synthétique de pression moyenne à haute pression,Infrastructure,Natural Gas,,kW,#A7B5BE
 SNG_EHP,Synthetic natural gas,Synthetic natural gas,Gaz naturel synthétique,Resource,Resource,,kWh,#C9D0D4
-SNG_HP,Synthetic natural gas,Synthetic natural gas,Gaz naturel synthétique,Resource,Resource,,kWh,#C9D0D4
-SNG_MP,Synthetic natural gas,Synthetic natural gas,Gaz naturel synthétique,Resource,Resource,,kWh,#C9D0D4
-SNG_LP,Synthetic natural gas,Synthetic natural gas,Gaz naturel synthétique,Resource,Resource,,kWh,#C9D0D4
+SNG_HP,HP Synthetic natural gas,High Pressure Synthetic natural gas,Gaz naturel synthétique haute pression,Resource,Resource,,kWh,#C9D0D4
+SNG_MP,MP Synthetic natural gas,Medium Pressure Synthetic natural gas,Gaz naturel synthétique moyenne pression,Resource,Resource,,kWh,#C9D0D4
+SNG_LP,LP Synthetic natural gas,Low Pressure Synthetic natural gas,Gaz naturel synthétique basse pression,Resource,Resource,,kWh,#C9D0D4
 SNG_EXP_EH,SNG Exp. EH,Synthetic Natural Gas Expansion from Extra High Pressure to High Pressure,Détente de gaz naturel synthétique de très haute pression à haute pression,Infrastructure,Natural Gas,,kW,#AFBBC4
 SNG_EXP_EH_COGEN,SNG Exp. Cogen. EH,Synthetic Natural Gas Expansion with Cogeneration from Extra High Pressure to High Pressure,Détente de gaz naturel synthétique avec cogénération de très haute pression à haute pression,Infrastructure,Natural Gas,,kW,#C5CED4
 SNG_EXP_HM,SNG Exp. HM,Synthetic Natural Gas Expansion from High Pressure to Medium Pressure,Détente de gaz naturel synthétique de haute pression à pression moyenne,Infrastructure,Natural Gas,,kW,#B6C1C9
@@ -463,7 +461,6 @@ TRAFO_ML,Transformer ML,Medium to Low Voltage Transformer,Transformateur moyenne
 TRAIN_BIODIESEL,Train BioDiesel,BioDiesel-Powered Train,Train au biodiesel,Public Mobility,Rail,,pkm/h,#E1A030
 TRAIN_DIESEL,Train Diesel,Diesel-Powered Train,Train au diesel,Public Mobility,Rail,,pkm/h,#B56520
 TRAIN_ELEC,Train Electric,Electric-Powered Train,Train électrique,Public Mobility,Rail,,pkm/h,#A89200
-TRAIN_FREIGHT,Train Freight Elec,Electric-Powered Freight Train,Train de fret électrique,Freight transport,Rail,,tkm/h,#E0BF00
 TRAIN_FREIGHT_BIODIESEL,Train Freight Biodiesel,Biodiesel-Powered Freight Train,Train de fret au biodiesel,Freight transport,Rail,,tkm/h,#EAB308
 TRAIN_FREIGHT_DIESEL,Train Freight Diesel,Diesel-Powered Freight Train,Train de fret au diesel,Freight transport,Rail,,tkm/h,#7B4516
 TRAIN_FREIGHT_ELEC,Train Freight Elec,Electric-Powered Freight Train,Train de fret électrique,Freight transport,Rail,,tkm/h,#E0BF00
@@ -605,7 +602,7 @@ MOBILITY_FREIGHT_ELD,Freight mobility (very long distance),Freight mobility (ver
 MOBILITY_FREIGHT_LD,Freight mobility (long distance),Freight mobility (long distance),Mobilité de biens (longue distance),EUD type,,,tkm/h,
 MOBILITY_FREIGHT_MD,Freight mobility (medium distance),Freight mobility (medium distance),Mobilité de biens (moyenne distance),EUD type,,,tkm/h,
 MOBILITY_FREIGHT_SD,Freight mobility (short distance),Freight mobility (short distance),Mobilité de biens (courte distance),EUD type,,,tkm/h,
-ELECTRICITY_EHV_EXPORT,Electricity exports,Electricity exports,Exports d'électricité,EUD type,,,kW,
+ELECTRICITY_EHV_EXPORT,EHV Electricity exports,EHV Electricity exports,Exports d'électricité,EUD type,,,kW,
 BIO_LFO,Bio-oil,Bio-oil,Bio-oil,Resource,Resource,,kWh,#5C6B2E
 BIO_JETFUEL,Bio-jetfuel,Bio-jetfuel,Biocarburant d'aviation,Resource,Resource,,kWh,#F7E8BA
 BIO_HFO,Biofuel for ships,Biofuel for ships,Biocarburant pour bateaux,Resource,Resource,,kWh,#E2A336
@@ -618,4 +615,4 @@ ELEC_S,Electricity (stored),Electricity (stored),Electricité (stock),,,,kWh,
 NG_S,Natural gas (stored),Natural gas (stored),Gaz natural (stock),,,,kWh,
 H2_S,Hydrogen (stored),Hydrogen (stored),Hydrogène (stock),,,,kWh,
 SNG_S,Synthetic natural gas (stored),Synthetic natural gas (stored),Gaz naturel synthétique (stock),,,,kWh,
-H2,Hydrogen,Hydrogen,Hydrogène,Flow,,,kWh,
+H2,Hydrogen,Hydrogen import,Hydrogène (imports),Flow,,,kWh,

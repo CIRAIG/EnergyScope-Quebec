@@ -1204,16 +1204,14 @@ let ref_size['YEAR_2020','CO2_TO_DIESEL'] := 0.01 ;
 let trl['YEAR_2020','CO2_TO_DIESEL'] := 7.0 ; 
 
 let layers_in_out['YEAR_2020','CO2_TO_JETFUELS','BIO_JETFUEL'] := 1.0 ; 
-let layers_in_out['YEAR_2020','CO2_TO_JETFUELS','CO2_A'] := 1.023 ; 
 let layers_in_out['YEAR_2020','CO2_TO_JETFUELS','CO2_C'] := -0.26 ; 
 let layers_in_out['YEAR_2020','CO2_TO_JETFUELS','H2_MP'] := -1.19 ; 
-let layers_in_out['YEAR_2020','CO2_TO_JETFUELS','WET_BIOMASS'] := -3.413 ; 
 let c_inv['YEAR_2020','CO2_TO_JETFUELS'] := 1918.072 ; 
 let c_maint['YEAR_2020','CO2_TO_JETFUELS'] := 95.939 ; 
 let c_p['YEAR_2020','CO2_TO_JETFUELS'] := 1.0 ; 
 let lifetime['YEAR_2020','CO2_TO_JETFUELS'] := 20.0 ; 
 let ref_size['YEAR_2020','CO2_TO_JETFUELS'] := 0.144 ; 
-let trl['YEAR_2020','CO2_TO_JETFUELS'] := 5.0 ; 
+let trl['YEAR_2020','CO2_TO_JETFUELS'] := 4.0 ; 
 
 let c_inv['YEAR_2020','COACH_BIODIESEL_B100'] := 413.291 ; 
 let c_maint['YEAR_2020','COACH_BIODIESEL_B100'] := 51.717 ; 
@@ -7572,16 +7570,14 @@ let ref_size['YEAR_2025','CO2_TO_DIESEL'] := 0.01 ;
 let trl['YEAR_2025','CO2_TO_DIESEL'] := 7.0 ; 
 
 let layers_in_out['YEAR_2025','CO2_TO_JETFUELS','BIO_JETFUEL'] := 1.0 ; 
-let layers_in_out['YEAR_2025','CO2_TO_JETFUELS','CO2_A'] := 1.023 ; 
 let layers_in_out['YEAR_2025','CO2_TO_JETFUELS','CO2_C'] := -0.26 ; 
 let layers_in_out['YEAR_2025','CO2_TO_JETFUELS','H2_MP'] := -1.19 ; 
-let layers_in_out['YEAR_2025','CO2_TO_JETFUELS','WET_BIOMASS'] := -3.413 ; 
 let c_inv['YEAR_2025','CO2_TO_JETFUELS'] := 1918.072 ; 
 let c_maint['YEAR_2025','CO2_TO_JETFUELS'] := 95.939 ; 
 let c_p['YEAR_2025','CO2_TO_JETFUELS'] := 1.0 ; 
 let lifetime['YEAR_2025','CO2_TO_JETFUELS'] := 20.0 ; 
 let ref_size['YEAR_2025','CO2_TO_JETFUELS'] := 0.144 ; 
-let trl['YEAR_2025','CO2_TO_JETFUELS'] := 5.0 ; 
+let trl['YEAR_2025','CO2_TO_JETFUELS'] := 4.0 ; 
 
 let c_inv['YEAR_2025','COACH_BIODIESEL_B100'] := 413.291 ; 
 let c_maint['YEAR_2025','COACH_BIODIESEL_B100'] := 51.717 ; 
@@ -13938,16 +13934,14 @@ let ref_size['YEAR_2030','CO2_TO_DIESEL'] := 0.01 ;
 let trl['YEAR_2030','CO2_TO_DIESEL'] := 7.0 ; 
 
 let layers_in_out['YEAR_2030','CO2_TO_JETFUELS','BIO_JETFUEL'] := 1.0 ; 
-let layers_in_out['YEAR_2030','CO2_TO_JETFUELS','CO2_A'] := 1.023 ; 
 let layers_in_out['YEAR_2030','CO2_TO_JETFUELS','CO2_C'] := -0.26 ; 
 let layers_in_out['YEAR_2030','CO2_TO_JETFUELS','H2_MP'] := -1.19 ; 
-let layers_in_out['YEAR_2030','CO2_TO_JETFUELS','WET_BIOMASS'] := -3.413 ; 
 let c_inv['YEAR_2030','CO2_TO_JETFUELS'] := 1918.072 ; 
 let c_maint['YEAR_2030','CO2_TO_JETFUELS'] := 95.939 ; 
 let c_p['YEAR_2030','CO2_TO_JETFUELS'] := 1.0 ; 
 let lifetime['YEAR_2030','CO2_TO_JETFUELS'] := 20.0 ; 
 let ref_size['YEAR_2030','CO2_TO_JETFUELS'] := 0.144 ; 
-let trl['YEAR_2030','CO2_TO_JETFUELS'] := 5.0 ; 
+let trl['YEAR_2030','CO2_TO_JETFUELS'] := 4.0 ; 
 
 let c_inv['YEAR_2030','COACH_BIODIESEL_B100'] := 433.34270024570026 ; 
 let c_maint['YEAR_2030','COACH_BIODIESEL_B100'] := 51.717 ; 
@@ -19654,16 +19648,14 @@ let ref_size['YEAR_2035','CO2_TO_DIESEL'] := 0.01 ;
 let trl['YEAR_2035','CO2_TO_DIESEL'] := 7.0 ; 
 
 let layers_in_out['YEAR_2035','CO2_TO_JETFUELS','BIO_JETFUEL'] := 1.0 ; 
-let layers_in_out['YEAR_2035','CO2_TO_JETFUELS','CO2_A'] := 1.023 ; 
 let layers_in_out['YEAR_2035','CO2_TO_JETFUELS','CO2_C'] := -0.26 ; 
 let layers_in_out['YEAR_2035','CO2_TO_JETFUELS','H2_MP'] := -1.19 ; 
-let layers_in_out['YEAR_2035','CO2_TO_JETFUELS','WET_BIOMASS'] := -3.413 ; 
 let c_inv['YEAR_2035','CO2_TO_JETFUELS'] := 1918.072 ; 
 let c_maint['YEAR_2035','CO2_TO_JETFUELS'] := 95.939 ; 
 let c_p['YEAR_2035','CO2_TO_JETFUELS'] := 1.0 ; 
 let lifetime['YEAR_2035','CO2_TO_JETFUELS'] := 20.0 ; 
 let ref_size['YEAR_2035','CO2_TO_JETFUELS'] := 0.144 ; 
-let trl['YEAR_2035','CO2_TO_JETFUELS'] := 5.0 ; 
+let trl['YEAR_2035','CO2_TO_JETFUELS'] := 4.0 ; 
 
 let c_inv['YEAR_2035','COACH_BIODIESEL_B100'] := 437.01121744471743 ; 
 let c_maint['YEAR_2035','COACH_BIODIESEL_B100'] := 51.717 ; 
@@ -25370,16 +25362,14 @@ let ref_size['YEAR_2040','CO2_TO_DIESEL'] := 0.01 ;
 let trl['YEAR_2040','CO2_TO_DIESEL'] := 7.0 ; 
 
 let layers_in_out['YEAR_2040','CO2_TO_JETFUELS','BIO_JETFUEL'] := 1.0 ; 
-let layers_in_out['YEAR_2040','CO2_TO_JETFUELS','CO2_A'] := 1.023 ; 
 let layers_in_out['YEAR_2040','CO2_TO_JETFUELS','CO2_C'] := -0.26 ; 
 let layers_in_out['YEAR_2040','CO2_TO_JETFUELS','H2_MP'] := -1.19 ; 
-let layers_in_out['YEAR_2040','CO2_TO_JETFUELS','WET_BIOMASS'] := -3.413 ; 
 let c_inv['YEAR_2040','CO2_TO_JETFUELS'] := 1918.072 ; 
 let c_maint['YEAR_2040','CO2_TO_JETFUELS'] := 95.939 ; 
 let c_p['YEAR_2040','CO2_TO_JETFUELS'] := 1.0 ; 
 let lifetime['YEAR_2040','CO2_TO_JETFUELS'] := 20.0 ; 
 let ref_size['YEAR_2040','CO2_TO_JETFUELS'] := 0.144 ; 
-let trl['YEAR_2040','CO2_TO_JETFUELS'] := 5.0 ; 
+let trl['YEAR_2040','CO2_TO_JETFUELS'] := 4.0 ; 
 
 let c_inv['YEAR_2040','COACH_BIODIESEL_B100'] := 441.3376363636363 ; 
 let c_maint['YEAR_2040','COACH_BIODIESEL_B100'] := 51.717 ; 
@@ -31086,16 +31076,14 @@ let ref_size['YEAR_2045','CO2_TO_DIESEL'] := 0.01 ;
 let trl['YEAR_2045','CO2_TO_DIESEL'] := 7.0 ; 
 
 let layers_in_out['YEAR_2045','CO2_TO_JETFUELS','BIO_JETFUEL'] := 1.0 ; 
-let layers_in_out['YEAR_2045','CO2_TO_JETFUELS','CO2_A'] := 1.023 ; 
 let layers_in_out['YEAR_2045','CO2_TO_JETFUELS','CO2_C'] := -0.26 ; 
 let layers_in_out['YEAR_2045','CO2_TO_JETFUELS','H2_MP'] := -1.19 ; 
-let layers_in_out['YEAR_2045','CO2_TO_JETFUELS','WET_BIOMASS'] := -3.413 ; 
 let c_inv['YEAR_2045','CO2_TO_JETFUELS'] := 1918.072 ; 
 let c_maint['YEAR_2045','CO2_TO_JETFUELS'] := 95.939 ; 
 let c_p['YEAR_2045','CO2_TO_JETFUELS'] := 1.0 ; 
 let lifetime['YEAR_2045','CO2_TO_JETFUELS'] := 20.0 ; 
 let ref_size['YEAR_2045','CO2_TO_JETFUELS'] := 0.144 ; 
-let trl['YEAR_2045','CO2_TO_JETFUELS'] := 5.0 ; 
+let trl['YEAR_2045','CO2_TO_JETFUELS'] := 4.0 ; 
 
 let c_inv['YEAR_2045','COACH_BIODIESEL_B100'] := 446.31480589680586 ; 
 let c_maint['YEAR_2045','COACH_BIODIESEL_B100'] := 51.717 ; 
@@ -36802,16 +36790,14 @@ let ref_size['YEAR_2050','CO2_TO_DIESEL'] := 0.01 ;
 let trl['YEAR_2050','CO2_TO_DIESEL'] := 7.0 ; 
 
 let layers_in_out['YEAR_2050','CO2_TO_JETFUELS','BIO_JETFUEL'] := 1.0 ; 
-let layers_in_out['YEAR_2050','CO2_TO_JETFUELS','CO2_A'] := 1.023 ; 
 let layers_in_out['YEAR_2050','CO2_TO_JETFUELS','CO2_C'] := -0.26 ; 
 let layers_in_out['YEAR_2050','CO2_TO_JETFUELS','H2_MP'] := -1.19 ; 
-let layers_in_out['YEAR_2050','CO2_TO_JETFUELS','WET_BIOMASS'] := -3.413 ; 
 let c_inv['YEAR_2050','CO2_TO_JETFUELS'] := 1918.072 ; 
 let c_maint['YEAR_2050','CO2_TO_JETFUELS'] := 95.939 ; 
 let c_p['YEAR_2050','CO2_TO_JETFUELS'] := 1.0 ; 
 let lifetime['YEAR_2050','CO2_TO_JETFUELS'] := 20.0 ; 
 let ref_size['YEAR_2050','CO2_TO_JETFUELS'] := 0.144 ; 
-let trl['YEAR_2050','CO2_TO_JETFUELS'] := 5.0 ; 
+let trl['YEAR_2050','CO2_TO_JETFUELS'] := 4.0 ; 
 
 let c_inv['YEAR_2050','COACH_BIODIESEL_B100'] := 451.92842383292384 ; 
 let c_maint['YEAR_2050','COACH_BIODIESEL_B100'] := 51.71707521720479 ; 

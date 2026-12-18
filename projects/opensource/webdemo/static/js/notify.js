@@ -33,7 +33,7 @@ function chime(ok) {
   try {
     const A = window.AudioContext || window.webkitAudioContext,
       c = new A();
-    c.resume && c.resume();
+    c.resume && c.resume().catch(() => {});
     const t = c.currentTime,
       lp = c.createBiquadFilter();
     lp.type = "lowpass";
@@ -63,7 +63,7 @@ function chime(ok) {
       o.start(at);
       o.stop(at + len + 0.1);
     });
-    setTimeout(() => c.close(), 2500);
+    setTimeout(() => c.close().catch(() => {}), 2500);
   } catch (e) {}
 }
 function notifyEnd(id, name, ok, link) {

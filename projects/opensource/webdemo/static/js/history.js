@@ -138,7 +138,7 @@ function renderHistory() {
   if (bd)
     bd.onclick = async () => {
       const n = hsel.size;
-      if (!confirm(`Delete ${n} run${n > 1 ? "s" : ""} and their dashboards? This cannot be undone.`)) return;
+      if (!(await askConfirm(`Delete ${n} run${n > 1 ? "s" : ""} and their dashboards? This cannot be undone.`, "Delete", true))) return;
       bd.disabled = true;
       bd.textContent = "Deleting...";
       let ok = 0;
@@ -161,7 +161,7 @@ function renderHistory() {
   $$("#histbox .del").forEach(
     (b) =>
       (b.onclick = async () => {
-        if (!confirm("Delete this run and its dashboard?")) return;
+        if (!(await askConfirm("Delete this run and its dashboard? This cannot be undone.", "Delete", true))) return;
         await fetch("/delete/" + b.dataset.id, { method: "POST" });
         delete store.jobs[b.dataset.id];
         if (store.sweeps) delete store.sweeps[b.dataset.id];

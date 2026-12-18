@@ -147,7 +147,7 @@ $("#runpanel").addEventListener("click", async (e) => {
   if (!j) return;
   if (
     j.status === "running" &&
-    !confirm("Stop this run? The calculation is abandoned and the next run will need about 1 minute to reload Julia.")
+    !(await askConfirm("Stop this run? The calculation is abandoned and the next run will need about 1 minute to reload Julia.", "Stop it", true))
   )
     return;
   b.disabled = true;

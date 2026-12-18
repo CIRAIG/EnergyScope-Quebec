@@ -12,13 +12,18 @@ const fmtDate = (t) =>
     : "";
 const pad = (s) => Math.floor(s / 60) + " min " + String(Math.round(s % 60)).padStart(2, "0") + " s";
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-function label(j) {
-  const p = j.params || {};
-  const d = ((p.carbon && p.carbon.descs) || []).concat(
+/* the sentences that describe what a run changed (the order of the scenario box): emissions, transition, demand, then costs / limits / ... */
+function jobDescs(p) {
+  p = p || {};
+  return ((p.carbon && p.carbon.descs) || []).concat(
     (p.transition || []).map((t) => t.desc),
     (p.demand || []).map((t) => t.desc),
     (p.changes || []).map((c) => c.desc)
   );
+}
+function label(j) {
+  const p = j.params || {};
+  const d = jobDescs(p);
   if (d.length) return d.length > 2 ? d.slice(0, 2).join("; ") + ` (+${d.length - 2} more)` : d.join("; ");
   if (p.gas !== undefined) {
     const t = [];
@@ -153,7 +158,34 @@ function route() {
     const t = document.getElementById(arg);
     if (t) t.scrollIntoView();
   }
+  if (page === "params" && window.paramsRoute) paramsRoute();
   if (page === "sens" && window.sensRoute) sensRoute(arg);
   if (page === "tornado" && window.tornadoRoute) tornadoRoute(arg);
 }
 addEventListener("hashchange", route);
+
+/* A number field that cannot go outside its range: a value above the maximum is brought back to it as it is typed (a value below the
+   minimum when the field is left, so that "0.05" can still be typed on the way to a minimum of 0.0001). note(msg) shows why. */
+function clampField(el, lo, hi, say) {
+  el.min = lo;
+  el.max = hi;
+  const note = say && ((m) => setTimeout(() => say(m), 0)); // after the other input handlers, which clear the message line
+  const fix = (final) => {
+    const v = parseFloat(el.value);
+    if (isNaN(v)) return;
+    if (v > hi) {
+      el.value = String(hi);
+      note && note(`The maximum is ${hi}.`);
+    } else if (v < lo && (final || v < 0)) {
+      el.value = String(lo);
+      note && note(`The minimum is ${lo}.`);
+    } else note && note("");
+  };
+  el.oninput = () => fix(false);
+  el.onchange = () => fix(true);
+}
+
+/* the reference values to show: in a pathway the model loads its own data file, which overrides some values (hurdle rate, discount rate...) */
+function refTable(R, m) {
+  return m === "pathway" && R.values_pathway && Object.keys(R.values_pathway).length ? R.values_pathway : R.values;
+}

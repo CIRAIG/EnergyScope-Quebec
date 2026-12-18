@@ -30,10 +30,7 @@ async function diskCheck() {
         " " +
         (L.length > 1 ? "were" : "was") +
         " built, so the lists of technologies and reference values may be out of date. Developers: run " +
-        L.map(
-          (f) => "<code>python " + (f === "catalog.json" ? "build_catalog.py" : "build_refvalues.py") + "</code>"
-        ).join(" and ") +
-        " in the webdemo folder.";
+        "<code>python tools/build_all.py</code> in the webdemo folder.";
     b.style.display = s.warn ? "" : "none";
     if (s.warn)
       b.textContent =
@@ -61,11 +58,11 @@ setInterval(heartbeat, 15000);
 diskCheck();
 setInterval(diskCheck, 600000);
 document.getElementById("quit").onclick = async () => {
-  if (!confirm("Quit EnergyScope Quebec? Your history is saved.")) return;
+  if (!(await askConfirm("Quit EnergyScope Quebec? Your history is saved.", "Quit"))) return;
   let r = await fetch("/shutdown", { method: "POST" });
   if (r.status === 409) {
     const n = (await r.json()).jobs;
-    if (!confirm(n + " run(s) still in progress will be lost. Quit anyway?")) return;
+    if (!(await askConfirm(n + " run(s) still in progress will be lost. Quit anyway?", "Quit anyway", true))) return;
     r = await fetch("/shutdown", { method: "POST", headers: { "X-Force": "1" } });
   }
   document.body.innerHTML =

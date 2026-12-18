@@ -147,11 +147,7 @@ function demandUI() {
       dShow = $("#d-show").value;
       demandUI();
     };
-    $("#d-years").innerHTML = YEARS.map((y) =>
-      y < 2030
-        ? `<button class="chip" data-y="${y}" disabled title="Historical year: it cannot be changed">${y}</button>`
-        : `<button class="chip sel" data-y="${y}">${y}</button>`
-    ).join("");
+    $("#d-years").innerHTML = yearChipsHtml(YEARS, () => true, YEARS.filter((y) => y < 2030));
     $$("#d-years button").forEach(
       (b) =>
         (b.onclick = () => {

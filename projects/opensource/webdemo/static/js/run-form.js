@@ -11,6 +11,8 @@ function setMode(m) {
   $("#subyear").style.display = p ? "none" : "";
   $("#sublimit").style.display = p ? "" : "none";
   $("#yearsbox").style.display = p ? "" : "none";
+  if (typeof systemUI === "function" && SYSTABS.includes(block)) systemUI();
+  if (typeof flowsUI === "function" && block === "flows") flowsUI();
   $("#budgetbox").style.display = p ? "" : "none";
   $("#capyearsbox").style.display = p ? "" : "none";
   $("#capnone").style.display = p ? "" : "none";
@@ -41,6 +43,7 @@ function setMode(m) {
   if (typeof demandUI === "function" && block === "demand") demandUI();
   if (typeof renderChanges === "function") renderChanges();
   if (typeof updateRef === "function") updateRef(true);
+  if (typeof layerNote === "function") layerNote(); // the reference of the layer may be computed for one calculation and not the other
 }
 $$("#modecards .mc").forEach((b) => (b.onclick = () => setMode(b.dataset.v)));
 $("#year").onchange = () => {
@@ -57,8 +60,9 @@ $("#limit").oninput = () => {
 const PARAMS = {},
   HINTS = {}; // from the schema (schema.py): one entry per parameter offered in the forms
 SCHEMA.params.forEach((p) => {
+  if (p.applies === "system") return; // the settings of the whole model (system.js)
   const b = (PARAMS[p.tab] = PARAMS[p.tab] || { tech: [], res: [] });
-  b[p.applies].push([p.name, p.title, p.unit, p.op]);
+  b[p.applies].push([p.name, p.title, p.unit, p.op, p.ops || ["mult", "set"], p.vmin ?? 0, p.vmax ?? 1e7]);
   HINTS[p.name] = p.hint;
 });
 const PRESETS = [
@@ -87,6 +91,18 @@ let budget = "",
   DEM = null,
   dYears = new Set(FUTURE);
 /* ---- transition parameters of the pathway: pace of renovation and spending per 5-year phase ---- */
+/* The scenario being built is held in five variables, declared above: `changes` (costs, limits, technical, flows, system: one entry each),
+   `caps` and `budget` (emissions), `trans` (transition), `demands`. Everything that has to treat them together goes through these functions:
+   scenarioReset() here, renderChanges() (the box), runBody() and applyScenario() (the request and the scenario file), jobDescs() (a past run). */
+function scenarioReset() {
+  demands = [];
+  changes = [];
+  caps = [];
+  budget = "";
+  trans = {};
+  syncTrans();
+  setBudgetSeg("");
+}
 const TR = SCHEMA.transition.map((t) => {
   const pct = t.unit === "pct";
   return [
@@ -194,11 +210,32 @@ const pool = () => (kind === "tech" ? CAT.technologies : CAT.resources);
 const opt = (v, t) => `<option value="${esc(v)}">${esc(t)}</option>`;
 const curParam = () => ((PARAMS[block] || {})[kind] || []).find((p) => p[0] === $("#b-param").value);
 function fillParam() {
-  $("#b-param").innerHTML = PARAMS[block][kind].map((p) => opt(p[0], p[1])).join("");
+  $("#b-param").innerHTML = ((PARAMS[block] || {})[kind] || []).map((p) => opt(p[0], `${p[1]} (${p[0]})`)) /* a native list cannot be italic: the name in the model follows in brackets */.join("");
   onParam();
+}
+let selMonths = new Set(MONTH_NAMES.map((_, i) => i + 1));
+/* a parameter with one value per month (a resource price) can be changed in some months only; "c_op" when the server is older than the page */
+const isMonthly = (name) => ((SCHEMA.params || []).find((x) => x.name === name) || {}).monthly || name === "c_op";
+function monthsUI() {
+  const on = isMonthly($("#b-param").value);
+  $("#monthsbox").style.display = on ? "" : "none";
+  selMonths = new Set(MONTH_NAMES.map((_, i) => i + 1));
+  $("#b-months").innerHTML = MONTH_NAMES.map((m, i) => `<button class="chip sel" data-m="${i + 1}">${m}</button>`).join("");
+  $$("#b-months button").forEach(
+    (b) =>
+      (b.onclick = () => {
+        const m = +b.dataset.m;
+        selMonths.has(m) ? selMonths.delete(m) : selMonths.add(m);
+        b.classList.toggle("sel", selMonths.has(m));
+        updateRef(true);
+      })
+  );
 }
 function onParam() {
   const p = curParam();
+  if (!p) return; // nothing to change for this kind in this tab
+  monthsUI();
+  $$("#opseg button").forEach((b) => (b.disabled = !p[4].includes(b.dataset.v))); // some parameters only make sense as a value to set
   setOp(p[3]);
   $("#b-hint").textContent = HINTS[p[0]] || "";
 }
@@ -206,13 +243,18 @@ function setOp(o) {
   op = o;
   $$("#opseg button").forEach((b) => b.classList.toggle("on", b.dataset.v === o));
   $("#b-val").value = o === "mult" ? 1 : 0;
+  $("#b-val").placeholder = "";
   $("#b-val").step = o === "mult" ? 0.05 : "any";
+  const cp = curParam(),
+    hi = o === "mult" ? 10 : cp[6],
+    lo = o === "mult" ? 0 : cp[5];
+  clampField($("#b-val"), lo, hi, (m) => ($("#b-err").textContent = m));
   $("#b-unit").textContent =
     o === "mult"
       ? curParam()[0].startsWith("use_")
         ? "x the quantity used in the reference run"
         : "x the current value"
-      : curParam()[2];
+      : unitFor(curParam()[2], singleItem());
   preview();
   updateRef(true);
 }
@@ -220,6 +262,7 @@ function preview() {
   const p = curParam();
   if (!p) return;
   if ($("#b-err")) $("#b-err").textContent = "";
+  if (op === "set") $("#b-unit").textContent = unitFor(p[2], singleItem()); // the unit follows the technology chosen
   const v = parseFloat($("#b-val").value);
   let t = "";
   if (v >= 0) {
@@ -231,22 +274,23 @@ function preview() {
           : v < 1
             ? `${Math.round((1 - v) * 100)} % lower than ${rel}.`
             : `${Math.round((v - 1) * 100)} % higher than ${rel}.`;
-    } else t = v === 0 ? "Set to 0: removes it or forbids it." : `Set to ${v.toLocaleString("en-US")} ${p[2]}.`;
+    } else t = v === 0 ? "Set to 0: removes it or forbids it." : `Set to ${v.toLocaleString("en-US")} ${unitFor(p[2], singleItem())}.`;
   }
   const r = refSingle();
   if (v >= 0 && op === "mult" && r != null && r !== undefined && isFinite(r) && r > 0)
-    t += ` (${fmt(r)} → ${fmt(r * v)} ${p[2]})`;
+    t += ` (${fmt(r)} → ${fmt(r * v)} ${unitFor(p[2], singleItem())})`;
   $("#b-prev").textContent = t;
+  addState(v);
 }
-const GROUP_FIRST = [
-  "Electricity",
-  "Heat",
-  "Hydrogen, gas and fuels",
-  "Mobility, private passenger",
-  "Mobility, freight",
-  "Fossil fuels and uranium",
-  "Biofuels and biomass",
-];
+/* "Add to scenario" is offered once an item is chosen and the new value changes something */
+function addState(v) {
+  const b = $("#b-add");
+  if (!b) return;
+  const none = !$("#b-item").value,
+    same = op === "mult" && Math.abs(v - 1) < 1e-9;
+  b.disabled = none || same;
+  b.title = none ? "Choose a technology or resource first" : same ? "A multiplier of 1 changes nothing: change the value first" : "";
+}
 /* ---- reference values (standard data, and use in the reference run) ---- */
 let REF = null;
 const fmt = (v) =>
@@ -262,11 +306,33 @@ function refFor(param, item, y) {
     const u = mode === "snapshot" ? REF.use[y] : (REF.use.pathway || {})[y];
     return u ? u[item] || 0 : undefined;
   }
-  const d = REF.values[y];
+  const lv = layerRef(param, item, y);
+  if (lv !== undefined) return lv; // the value of the reference layer
+  const d = refTable(REF, mode)[y];
   if (!d) return undefined;
   const t = d[param];
   if (t && item in t) return t[item];
   return REF.defaults[param];
+}
+/* the value of the active reference layer for this parameter, item and year (undefined when the layer does not change it) */
+function layerRef(param, item, y) {
+  if (!LAYER.cells.size) return undefined;
+  if (isMonthly(param)) {
+    if (![1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].some((m) => layerGet(param, [`YEAR_${y}`, item, m]) !== undefined)) return undefined;
+    const a = monthlyRef(param, item, y);
+    return a ? a.reduce((s, v) => s + v, 0) / 12 : undefined;
+  }
+  return layerGet(param, [`YEAR_${y}`, item]);
+}
+/* the 12 monthly reference values of a resource price for one year (absent when the reference list was built before they were kept) */
+function monthlyRef(param, item, y) {
+  const d = REF && refTable(REF, mode)[y],
+    t = d && d.monthly && d.monthly[param];
+  if (!(t && t[item] && !t[item].includes(null))) return null;
+  return t[item].map((v, i) => {
+    const lv = layerGet(param, [`YEAR_${y}`, item, i + 1]); // a month of the reference layer
+    return lv === undefined ? v : lv;
+  });
 }
 const singleItem = () => {
   const it = $("#b-item").value;
@@ -297,14 +363,35 @@ function updateRef(prefill) {
     el.textContent = "Reference value not available yet: it is recorded once a reference run has been computed.";
     return preview();
   }
+  const f = (v) => (v === null ? "no limit" : fmt(v) + " " + unitFor(p[2], singleItem()));
+  const ms = isMonthly(p[0]) && selMonths.size && selMonths.size < 12 ? [...selMonths].sort((a, b) => a - b) : null;
+  if (ms && monthlyRef(p[0], singleItem(), L[0][0])) {
+    // some months only: the reference of each of those months (their range when there are many), year by year
+    const line = (y) => {
+      const a = monthlyRef(p[0], singleItem(), y);
+      if (!a) return null;
+      const v = ms.map((m) => a[m - 1]);
+      return ms.length <= 3 ? ms.map((m, i) => `${MONTH_NAMES[m - 1]} <b>${f(v[i])}</b>`).join(", ") : `<b>${f(Math.min(...v))}</b> to <b>${f(Math.max(...v))}</b>`;
+    };
+    const rows = L.map((x) => [x[0], line(x[0])]);
+    el.innerHTML = rows.every((r) => r[1] === rows[0][1]) ? `Reference value: ${rows[0][1]}` : `Reference value by year: ${rows.map((r) => `${r[0]}: ${r[1]}`).join(" &middot; ")}`;
+    if (prefill && op === "set") {
+      const a = monthlyRef(p[0], singleItem(), L[L.length - 1][0]);
+      if (a) $("#b-val").value = String(Number((ms.reduce((s, m) => s + a[m - 1], 0) / ms.length).toPrecision(6)));
+    }
+    return preview();
+  }
   const vals = L.map((x) => x[1]),
-    same = vals.every((v) => v === vals[0]),
-    f = (v) => (v === null ? "no limit" : fmt(v) + " " + p[2]);
+    same = vals.every((v) => v === vals[0]);
   el.innerHTML = same
     ? `Reference value: <b>${f(vals[0])}</b>`
     : `Reference value by year: ${L.map((x) => `${x[0]}: <b>${f(x[1])}</b>`).join(" &middot; ")}`;
   const last = vals[vals.length - 1];
-  if (prefill && op === "set" && last !== null) $("#b-val").value = String(Number(last.toPrecision(6)));
+  if (prefill && op === "set") {
+    // no limit in the reference: leave the field empty (a 0 here would forbid the technology), the user types the limit
+    $("#b-val").value = last === null ? "" : String(Number(last.toPrecision(6)));
+    $("#b-val").placeholder = last === null ? "no limit" : "";
+  }
   preview();
 }
 fetch("/refvalues")
@@ -316,49 +403,13 @@ fetch("/refvalues")
     budgetUI();
   })
   .catch(() => {});
-function fillGroup() {
-  const gs = [...new Set(pool().map((x) => x.group))].sort((a, b) => {
-    const i = GROUP_FIRST.indexOf(a),
-      j = GROUP_FIRST.indexOf(b);
-    return (i < 0 ? 99 : i) - (j < 0 ? 99 : j) || a.localeCompare(b);
-  });
-  $("#b-group").innerHTML = gs.map((g) => opt(g, g)).join("");
-  fillSub();
-}
-function fillSub() {
-  const ss = [
-    ...new Set(
-      pool()
-        .filter((x) => x.group === $("#b-group").value)
-        .map((x) => x.sub)
-    ),
-  ];
-  $("#b-sub").innerHTML = opt("*", "All of this category") + ss.map((s) => opt(s, s)).join("");
-  fillItem();
-}
-function fillItem() {
-  const q = $("#b-search").value.trim().toLowerCase(),
-    searching = q.length > 0;
-  $("#b-group").disabled = $("#b-sub").disabled = searching;
-  let items;
-  if (searching) {
-    items = pool().filter((x) => (x.id + " " + x.name).toLowerCase().includes(q));
-    $("#b-item").innerHTML = items.length
-      ? items.map((x) => opt(x.id, x.name + " (" + x.id + ")  ·  " + x.group)).join("")
-      : '<option value="" disabled>No match</option>';
-  } else {
-    const sub = $("#b-sub").value;
-    items = pool().filter((x) => x.group === $("#b-group").value && (sub === "*" || x.sub === sub));
-    $("#b-item").innerHTML =
-      (sub === "*" ? "" : opt("*", "All " + items.length + " items of this sub-category")) +
-      items.map((x) => opt(x.id, x.name + " (" + x.id + ")")).join("");
-  }
-  if ($("#b-item").selectedIndex < 0) $("#b-item").selectedIndex = 0;
-  $("#b-count").textContent = searching
-    ? `${items.length} match${items.length === 1 ? "" : "es"}.`
-    : `${items.length} in this selection.`;
-  updateRef(true);
-}
+const BPICK = catalogPicker({
+  ids: { q: "b-search", group: "b-group", sub: "b-sub", count: "b-count", item: "b-item" },
+  pool: () => pool(),
+  allOption: true,
+  after: () => updateRef(true),
+});
+const fillGroup = BPICK.groups; // called when the kind of item or the parameter changes
 function target() {
   const it = $("#b-item").value;
   if (!it) return null;
@@ -369,22 +420,69 @@ function target() {
   return { scope: "sub", group: g, sub: s, where: `all ${s} (${n})` };
 }
 function describe(c) {
+  if (c.scope === "system") return sysDesc(c);
   const p = Object.values(PARAMS)
     .flatMap((b) => Object.values(b))
     .flat()
     .find((x) => x[0] === c.param);
   return (
-    `${p[1]} of ${c.where}: ${c.op === "mult" ? "x" + c.value + (c.param.startsWith("use_") ? " of the reference use" : "") : "set to " + c.value + " " + p[2]}` +
-    (c.years ? ` (${c.years.join(", ")})` : "")
+    `${p[1]}${c.flow ? " in " + c.flow : ""} of ${c.where}: ${c.op === "mult" ? "x" + c.value + (c.param.startsWith("use_") ? " of the reference use" : "") : "set to " + c.value + " " + unitFor(p[2], c.scope === "item" ? c.target : null)}` +
+    (c.years ? ` (${c.years.join(", ")})` : "") +
+    (c.months ? ` in ${c.months.map((m) => MONTH_NAMES[m - 1]).join(", ")}` : "")
   );
 }
 /* ---- guard rails: catch the obvious mistakes before a 10 minute run ---- */
 function showErr(list) {
   $("#b-err").innerHTML = list.map(esc).join("<br>");
 }
+/* the technologies / resources a change applies to */
+function itemsOf(c) {
+  if (c.scope === "item") return [c.target];
+  return CAT.technologies // the parameters in conflict are all about technologies
+    .filter((x) => x.group === c.group && (c.scope === "group" || x.sub === c.sub))
+    .map((x) => x.id);
+}
+/* two parameters that limit the same thing (max production and max share): only one of them per technology and year */
+function conflictOf(c) {
+  const pair = (SCHEMA.conflicts || []).find((p) => p.includes(c.param)); // absent when the server is older than the page: no check
+  if (!pair) return null;
+  const other = pair.find((x) => x !== c.param),
+    yrs = (x) => x.years || FUTURE,
+    mine = new Set(itemsOf(c));
+  for (const x of changes) {
+    if (x.param !== other) continue;
+    const it = itemsOf(x).find((i) => mine.has(i));
+    if (it && yrs(x).some((y) => yrs(c).includes(y)))
+      return `${labelOf(it)} already has a change of "${paramTitle(other).toLowerCase()}". It and "${paramTitle(c.param).toLowerCase()}" both limit the production of the technology: use only one of them (remove the other from your scenario first).`;
+  }
+  return null;
+}
+/* a minimum share / production on a technology whose maximum capacity is 0 cannot be met by it: the model then shuts down the whole sector to satisfy it */
+function forcedZero(c) {
+  if (!["fmin_perc", "out_min"].includes(c.param) || c.op !== "set" || !(c.value > 0) || !REF) return null;
+  const yrs = c.years || (mode === "pathway" ? FUTURE : [+$("#year").value]);
+  for (const it of itemsOf(c))
+    for (const y of yrs) {
+      const raisedByUser = changes.some(
+        (x) => x.param === "f_max" && x.op === "set" && x.value > 0 && itemsOf(x).includes(it) && (x.years || FUTURE).includes(y)
+      );
+      if (!raisedByUser && refFor("f_max", it, y) === 0)
+        return `${labelOf(it)} cannot produce in ${y}: its maximum capacity is 0 in the reference. A minimum on it cannot be met, so the model would shut down every technology of its sector instead. Raise its maximum capacity first (Limits tab), or choose another technology.`;
+    }
+  return null;
+}
+const paramTitle = (n) => (SCHEMA.params.find((p) => p.name === n) || { title: n }).title;
 function check(c) {
   const errs = [],
     warns = [];
+  const vm = c.scope === "item" && /^(.+)_(SD|MD|LD|ELD)$/.exec(c.target || "");
+  if (vm && NAMES[vm[1]] && ["c_inv", "c_maint", "c_p", "ref_size"].includes(c.param))
+    errs.push(`This cost is defined once for the whole vehicle: choose ${labelOf(vm[1])} instead of its distance variant.`);
+  const cf = conflictOf(c);
+  if (cf) errs.push(cf);
+  const fz = forcedZero(c);
+  if (fz) errs.push(fz);
+  if (errs.length) return { errs, warns };
   if (!REF || c.scope !== "item" || c.op !== "set") return { errs, warns };
   const yrs = c.years || (mode === "pathway" ? FUTURE : [+$("#year").value]),
     name = labelOf(c.target);
@@ -461,16 +559,21 @@ function check(c) {
   }
   return { errs, warns };
 }
-function tryAdd(c) {
+function tryAdd(c, errBox) {
   const r = check(c);
   if (r.errs.length) {
-    showErr(r.errs);
-    toast(esc(r.errs[0]));
+    if (errBox) formError(errBox, r.errs.join(" "));
+    else toast(esc(r.errs[0]), 9000); // the Parameters page has no place for a message next to the value
     return false;
   }
   c.warn = r.warns;
   addChange(c);
   return true;
+}
+function removeChange(i) {
+  const c = changes[i];
+  changes.splice(i, 1);
+  if (c && c.scope === "system" && typeof PUBSD !== "undefined" && PUBSD.test(c.param)) changes = changes.filter((x) => !(x.auto && x.link === c.param));
 }
 function addChange(c) {
   c.desc = c.desc || describe(c);
@@ -482,6 +585,8 @@ function addChange(c) {
         x.target === c.target &&
         x.group === c.group &&
         x.sub === c.sub &&
+        x.flow === c.flow &&
+        JSON.stringify(x.months) === JSON.stringify(c.months) &&
         JSON.stringify(x.years) === JSON.stringify(c.years)
       )
   );
@@ -548,7 +653,7 @@ function capUnit() {
   $("#cap-val").value = capOp === "mult" ? 0.5 : 0;
 }
 function duration() {
-  return mode === "snapshot" ? "under 1 min" : "about 5 to 8 min";
+  return mode === "snapshot" ? "around 1 min" : "a few minutes";
 }
 function renderChanges() {
   const rows = [];
@@ -573,7 +678,7 @@ function renderChanges() {
     ])
   );
   demands.forEach((c, i) => rows.push([c.desc, () => demands.splice(i, 1), false]));
-  changes.forEach((c, i) => rows.push([c.desc, () => changes.splice(i, 1), false, c.warn]));
+  changes.forEach((c, i) => rows.push([c.desc, () => removeChange(i), false, c.warn]));
   $("#chn").textContent = rows.length;
   $("#sumline").textContent =
     mode === "snapshot"
@@ -601,15 +706,32 @@ function renderChanges() {
     : "The reference is instant when already computed.";
   flash = -1;
 }
-const OTHER_TABS = ["carbon", "transition", "demand"];
+/* the section of the Guide that explains each tab */
+const TABHELP = { costs: "g-h-costs", limits: "g-h-limits", flows: "g-h-flows", shares: "g-h-shares", demand: "g-h-demand", carbon: "g-h-emissions", transition: "g-h-transition" };
+const OTHER_TABS = ["carbon", "transition", "demand", "shares", "flows"];
+const SYSTABS = ["costs", "carbon", "demand", "shares"]; // the tabs that also show a setting of the whole model (system.js), chosen by the tab of the parameter in the schema
 function showTab(v) {
   block = v;
-  $$("#stab button").forEach((b) => b.classList.toggle("on", b.dataset.v === v));
+  $$("#stab button").forEach((b) => {
+    b.classList.toggle("on", b.dataset.v === v);
+    b.setAttribute("aria-selected", b.dataset.v === v);
+  });
+  const hl = $("#tabhelp");
+  if (hl) hl.href = "#/about/" + (TABHELP[v] || "g-params");
   $("#pane-demand").style.display = v === "demand" ? "" : "none";
   if (v === "demand") demandUI();
   $("#pane-model").style.display = OTHER_TABS.includes(v) ? "none" : "";
   $("#pane-carbon").style.display = v === "carbon" ? "" : "none";
+  $("#pane-system").style.display = SYSTABS.includes(v) ? "" : "none";
+  $("#pane-flows").style.display = v === "flows" ? "" : "none";
+  if (v === "flows" && typeof flowsUI === "function") flowsUI();
+  if (SYSTABS.includes(v) && typeof systemUI === "function") systemUI();
   $("#pane-transition").style.display = v === "transition" ? "" : "none";
+  if (!OTHER_TABS.includes(v) && PARAMS[v] && !PARAMS[v][kind].length) {
+    kind = kind === "tech" ? "res" : "tech"; // this tab offers parameters for one kind only
+    $$("#kindseg button").forEach((b) => b.classList.toggle("on", b.dataset.v === kind));
+  }
+  if (!OTHER_TABS.includes(v) && PARAMS[v]) $$("#kindseg button").forEach((b) => (b.disabled = !PARAMS[v][b.dataset.v].length)); // a kind with nothing to change here cannot be chosen
   if (!OTHER_TABS.includes(v) && CAT) {
     fillParam();
     fillGroup();
@@ -624,18 +746,11 @@ seg("kindseg", (v) => {
 seg("opseg", (v) => setOp(v));
 $("#b-param").onchange = onParam;
 $("#b-item").onchange = () => updateRef(true);
-$("#b-group").onchange = fillSub;
-$("#b-sub").onchange = fillItem;
-$("#b-search").oninput = fillItem;
-$("#b-val").oninput = preview;
+$("#b-val").addEventListener("input", preview);
 $("#b-val").addEventListener("keydown", (e) => {
   if (e.key === "Enter") $("#b-add").click();
 });
-$("#b-years").innerHTML = YEARS.map((y) =>
-  y < 2030
-    ? `<button class="chip" data-y="${y}" disabled title="Historical year: it cannot be changed">${y}</button>`
-    : `<button class="chip sel" data-y="${y}">${y}</button>`
-).join("");
+$("#b-years").innerHTML = yearChipsHtml(YEARS, () => true, YEARS.filter((y) => y < 2030));
 $$("#b-years button").forEach(
   (b) =>
     (b.onclick = () => {
@@ -647,25 +762,19 @@ $$("#b-years button").forEach(
 );
 $("#b-add").onclick = () => {
   const t = target();
-  if (!t) {
-    toast("Choose an item first");
-    return;
-  }
+  if (!t) return formError("b-err", "Choose a technology or resource in the list first.");
   const v = parseFloat($("#b-val").value);
-  if (!(v >= 0)) {
-    toast("Enter a value of 0 or more");
-    return;
-  }
+  const cp = curParam();
+  if (!(v >= 0)) return formError("b-err", "Enter a value of 0 or more.");
+  if (op === "set" && (v < cp[5] || v > cp[6])) return formError("b-err", `Enter a value between ${cp[5]} and ${cp[6]} (${unitFor(cp[2], singleItem())}).`);
   const path = mode === "pathway",
     ys = path && selYears.size < FUTURE.length ? [...selYears].sort() : null;
-  if (path && selYears.size === 0) {
-    toast("Select at least one year");
-    return;
-  }
-  if (!tryAdd({ param: $("#b-param").value, op, value: v, years: ys, ...t })) return;
-  const b = $("#b-add");
-  b.textContent = "Added";
-  setTimeout(() => (b.textContent = "Add to scenario"), 1100);
+  if (path && selYears.size === 0) return formError("b-err", "Select at least one year.");
+  const months = isMonthly($("#b-param").value) && selMonths.size < 12 ? [...selMonths].sort((a, b) => a - b) : null;
+  if (isMonthly($("#b-param").value) && !selMonths.size) return formError("b-err", "Select at least one month.");
+  $("#b-err").textContent = "";
+  if (!tryAdd({ param: $("#b-param").value, op, value: v, years: ys, months, ...t }, "b-err")) return;
+  flashButton($("#b-add"));
 };
 PRESETS.forEach(([n, c]) => {
   const b = document.createElement("button");
@@ -679,6 +788,11 @@ seg("capopseg", (v) => {
   capUnit();
 });
 capUnit();
+Object.entries(SCHEMA.budgets).forEach(([k, b]) => {
+  // the IPCC budgets come from the schema, so the page and the model never disagree
+  const note = b.note.charAt(0).toUpperCase() + b.note.slice(1).replace(" C ", " °C ");
+  $("#budgetseg").insertAdjacentHTML("beforeend", `<button class="opt" data-v="${esc(k)}"><b>${esc(b.short)}</b><span>${b.kt.toLocaleString("en-US")} kt CO2-eq. ${esc(note)}</span></button>`);
+});
 $$("#budgetseg .opt").forEach(
   (b) =>
     (b.onclick = () => {
@@ -695,11 +809,7 @@ const setBudget = (v) => {
 };
 $("#bsr").oninput = () => setBudget(+$("#bsr").value);
 $("#bsn").onchange = () => setBudget($("#bsn").value === "" ? "" : +$("#bsn").value);
-$("#cap-years").innerHTML = YEARS.map((y) =>
-  y < 2030
-    ? `<button class="chip" data-y="${y}" disabled title="Historical year: it cannot be changed">${y}</button>`
-    : `<button class="chip${y === 2050 ? " sel" : ""}" data-y="${y}">${y}</button>`
-).join("");
+$("#cap-years").innerHTML = yearChipsHtml(YEARS, (y) => y === 2050, YEARS.filter((y) => y < 2030));
 $$("#cap-years button").forEach(
   (b) =>
     (b.onclick = () => {
@@ -710,23 +820,16 @@ $$("#cap-years button").forEach(
 );
 $("#cap-add").onclick = () => {
   const v = capOp === "none" ? 0 : parseFloat($("#cap-val").value);
-  if (!(v >= 0)) {
-    toast("Enter a value of 0 or more");
-    return;
-  }
+  $("#cap-err").textContent = "";
+  if (!(v >= 0)) return formError("cap-err", "Enter a value of 0 or more.");
   const path = mode === "pathway";
-  if (path && !capYears.size) {
-    toast("Select at least one year");
-    return;
-  }
+  if (path && !capYears.size) return formError("cap-err", "Select at least one year.");
   const c = { op: capOp, value: v, years: path ? [...capYears].sort() : null };
   c.desc = capDesc(c);
   caps.push(c);
   flash = (budget ? 1 : 0) + caps.length - 1;
   renderChanges();
-  const b = $("#cap-add");
-  b.textContent = "Added";
-  setTimeout(() => (b.textContent = "Add cap to scenario"), 1100);
+  flashButton($("#cap-add"));
 };
 document.addEventListener("click", (e) => {
   const b = e.target.closest("[data-copy]");

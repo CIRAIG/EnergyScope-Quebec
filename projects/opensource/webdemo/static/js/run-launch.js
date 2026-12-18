@@ -1,11 +1,5 @@
 $("#chclear").onclick = () => {
-  demands = [];
-  changes = [];
-  caps = [];
-  budget = "";
-  trans = {};
-  syncTrans();
-  setBudgetSeg("");
+  scenarioReset();
   renderChanges();
 };
 $("#limit").oninput();
@@ -16,8 +10,11 @@ fetch("/catalog")
   .then((r) => r.json())
   .then((c) => {
     CAT = c;
+    TLAYER = c.layers || {};
+    TINFRA = new Set(c.infra || []);
     NAMES = {};
     c.technologies.concat(c.resources).forEach((x) => (NAMES[x.id] = x));
+    if (window.paramsNamesReady) paramsNamesReady();
     if (!OTHER_TABS.includes(block)) {
       fillParam();
       fillGroup();
@@ -31,6 +28,7 @@ function runBody() {
     year: $("#year").value,
     limit_min: $("#limit").value,
     save_results: $("#saveres").checked,
+    layer: LAYER.name || null, // the reference values of the layer (Parameters page)
     carbon: {
       budget: null,
       budget_kt: mode === "pathway" && budget ? budget : null,
@@ -45,6 +43,8 @@ function runBody() {
       op: c.op,
       value: c.value,
       years: mode === "pathway" ? c.years : null,
+      months: c.months || null,
+      flow: c.flow || null,
     })),
     transition: mode === "pathway" ? Object.keys(trans).map((k) => ({ param: k, value: trans[k] })) : [],
     demand: demands.map((c) => ({
@@ -74,6 +74,7 @@ $("#go").onclick = async () => {
       folder: j.folder,
       year: +body.year,
       params: {
+        layer: LAYER.name ? { name: LAYER.name, n: LAYER.cells.size } : null,
         changes: changes.map((c) => ({ desc: c.desc })),
         carbon: { descs: (budget ? [budgetDesc(budget)] : []).concat(caps.map((c) => c.desc)) },
         transition: mode === "pathway" ? Object.keys(trans).map((k) => ({ desc: trDesc(k, trans[k]) })) : [],

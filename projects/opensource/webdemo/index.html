@@ -17,7 +17,7 @@
       >
       <nav>
         <a href="#/run" id="n-run">New run</a><a href="#/results" id="n-results">Results</a
-        ><a href="#/sens" id="n-sens">Sensitivity</a><a href="#/tornado" id="n-tornado">Tornado</a
+        ><a href="#/params" id="n-params">Parameters</a><a href="#/sens" id="n-sens">Sensitivity</a><a href="#/tornado" id="n-tornado">Tornado</a
         ><a href="#/history" id="n-history">History</a><a href="#/about" id="n-about">Guide</a>
       </nav>
       <div class="right">
@@ -27,7 +27,7 @@
           aria-label="Sound and notification when a run ends"
           title="Sound and notification when a run ends"
         ></button
-        ><button id="quit" class="iconbtn" aria-label="Quit the application" title="Quit the application">
+        ><button id="quit" class="iconbtn txt" aria-label="Quit the application" title="Quit ES-QC. Your history is kept; a run in progress is lost unless you cancel.">
           <svg
             viewBox="0 0 24 24"
             width="18"
@@ -39,7 +39,7 @@
             stroke-linejoin="round"
           >
             <path d="M12 3v8M6.4 6.6a8 8 0 1 0 11.2 0" />
-          </svg></button
+          </svg><span>Quit</span></button
         ><button
           id="theme"
           class="iconbtn"
@@ -105,7 +105,7 @@
                     >
                       <rect x="3" y="5" width="18" height="16" rx="2.5" />
                       <path d="M3 10h18M8 3v4M16 3v4" /></svg
-                    ><b>Snapshot</b><span>One year of the energy system</span><em>under 1 min</em>
+                    ><b>Snapshot</b><span>One year of the energy system</span><em>around 1 min</em>
                   </button>
                   <button class="mc" data-v="pathway" role="radio" aria-checked="false">
                     <svg
@@ -122,7 +122,7 @@
                       <circle cx="3" cy="18" r="1.3" />
                       <circle cx="21" cy="18" r="1.3" /></svg
                     ><b>Pathway</b><span>The whole transition, 2020 to 2050</span
-                    ><em>about 5 to 8 min, with dashboard</em>
+                    ><em>a few minutes, with dashboard</em>
                   </button>
                 </div>
                 <div class="sub" id="subyear">
@@ -137,6 +137,16 @@
                     <option>2050</option>
                   </select>
                 </div>
+                <details class="sub browse" id="sublayer">
+                  <summary id="layer-sum">Advanced: use your own reference values</summary>
+                  <label class="f" for="layer-sel-run" style="margin-top: 10px">Reference values</label>
+                  <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center">
+                    <select id="layer-sel-run" class="layer-sel" style="max-width: 320px"></select>
+                    <button class="ghost sm layer-new" type="button">New layer</button>
+                    <a class="ghost sm" href="#/params">Edit on the Parameters page</a>
+                  </div>
+                  <p class="note layer-note" style="margin-top: 6px"></p>
+                </details>
                 <div class="sub" id="sublimit" style="display: none">
                   <label class="f" for="limit"
                     >Solver time limit <span id="o_limit" style="float: right; color: var(--brand-ink)"></span></label
@@ -161,10 +171,12 @@
                 </div>
                 <label class="f">Quick start</label>
                 <div class="chips" id="presets"></div>
-                <div class="tabs2" id="stab" role="tablist">
-                  <button data-v="costs" class="on">Costs</button><button data-v="limits">Limits</button
-                  ><button data-v="demand">Demand</button><button data-v="carbon">Emissions</button
-                  ><button data-v="transition" id="tabtrans" style="display: none">Transition</button>
+                <div class="tabs2" id="stab" role="tablist" aria-label="Kind of setting">
+                  <button role="tab" data-v="costs" class="on" title="Costs, lifetimes and discount rates">Costs &amp; finance</button><button role="tab" data-v="limits" title="Capacity, production, use and capacity factor">Limits</button
+                  ><button role="tab" data-v="flows" title="What a technology takes in and gives out">Flows</button
+                  ><button role="tab" data-v="shares" title="Shares of the transport and heat systems">Shares</button
+                  ><button role="tab" data-v="demand">Demand</button><button role="tab" data-v="carbon">Emissions</button
+                  ><button role="tab" data-v="transition" id="tabtrans" style="display: none">Transition</button>
                 </div>
 
                 <div class="tabpanel" id="tabpanel">
@@ -177,11 +189,11 @@
                         </div>
                       </div>
                       <div>
-                        <label class="f" for="b-param">What to change</label
+                        <label class="f" for="b-param">Parameter</label
                         ><select id="b-param"></select>
                       </div>
                     </div>
-                    <label class="f" for="b-search">What do you want to change?</label>
+                    <label class="f" for="b-search">Technology or resource</label>
                     <div class="search">
                       <svg
                         width="16"
@@ -201,21 +213,18 @@
                         autocomplete="off"
                       />
                     </div>
+                    <div class="grid2" style="margin-top: 10px; margin-bottom: 4px">
+                      <div>
+                        <label class="f" for="b-group">Category</label
+                        ><select id="b-group"></select>
+                      </div>
+                      <div>
+                        <label class="f" for="b-sub">Sub-category</label
+                        ><select id="b-sub"></select>
+                      </div>
+                    </div>
                     <p class="note" style="margin: 6px 0 8px"><span id="b-count"></span></p>
                     <select id="b-item" size="6" aria-label="Matching items" class="itemlist"></select>
-                    <details class="browse">
-                      <summary>Browse by category instead</summary>
-                      <div class="grid2" style="margin-top: 10px">
-                        <div>
-                          <label class="f" for="b-group">Category</label
-                          ><select id="b-group"></select>
-                        </div>
-                        <div>
-                          <label class="f" for="b-sub">Sub-category</label
-                          ><select id="b-sub"></select>
-                        </div>
-                      </div>
-                    </details>
                     <div class="sub" style="margin-top: 16px">
                       <label class="f">New value</label>
                       <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap">
@@ -232,11 +241,48 @@
                         <label class="f">Apply to these years</label>
                         <div class="chips" id="b-years"></div>
                       </div>
+                      <div id="monthsbox" style="display: none; margin-top: 12px">
+                        <label class="f">Apply to these months</label>
+                        <div class="chips" id="b-months"></div>
+                      </div>
                       <div style="margin-top: 10px"><span class="preview" id="b-prev"></span></div>
                       <div class="errline" id="b-err" role="alert"></div>
                       <p class="note" id="b-hint" style="margin-top: 8px"></p>
                     </div>
                     <div class="rowfoot"><span></span><button class="primary" id="b-add">Add to scenario</button></div>
+                  </div>
+
+                  <div id="pane-flows" style="display: none">
+                    <label class="f" for="fl-q">Which technology?</label>
+                    <div class="search">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <circle cx="11" cy="11" r="7" />
+                        <path d="m20 20-3.5-3.5" /></svg
+                      ><input type="search" id="fl-q" placeholder="Search by name, e.g. heat pump, boiler, electric car..." autocomplete="off" />
+                    </div>
+                    <div class="grid2" style="margin-top: 10px; margin-bottom: 4px">
+                      <div>
+                        <label class="f" for="fl-group">Category</label
+                        ><select id="fl-group"></select>
+                      </div>
+                      <div>
+                        <label class="f" for="fl-sub">Sub-category</label
+                        ><select id="fl-sub"></select>
+                      </div>
+                    </div>
+                    <p class="note" style="margin: 6px 0 8px"><span id="fl-count"></span></p>
+                    <select id="fl-item" size="6" aria-label="Matching technologies" class="itemlist"></select>
+                    <p class="note" style="margin: 8px 0">
+                      What the technology takes in (left) and gives out (right), for one unit of what it produces. Leave a box empty to
+                      keep the reference value; the reference is shown under each box.
+                    </p>
+                    <div id="fl-yearsbox" style="display: none; margin-top: 8px">
+                      <label class="f">Apply to these years</label>
+                      <div class="chips" id="fl-years"></div>
+                    </div>
+                    <div id="fl-body"></div>
+                    <div class="errline" id="fl-err" role="alert"></div>
+                    <div class="rowfoot"><span></span><button class="primary" id="fl-add">Add to scenario</button></div>
                   </div>
 
                   <div id="pane-transition" style="display: none"></div>
@@ -269,16 +315,7 @@
                         <button class="opt on" data-v="">
                           <b>No budget</b><span>Only the yearly caps apply</span>
                         </button>
-                        <button class="opt" data-v="67">
-                          <b>2 &deg;C, 67 %</b
-                          ><span
-                            >883,428 kt CO2-eq. IPCC scenario: limits warming to 2 &deg;C with a 67 % probability</span
-                          >
-                        </button>
-                        <button class="opt" data-v="83">
-                          <b>2 &deg;C, 83 %</b
-                          ><span>691,000 kt CO2-eq. Stricter: 2 &deg;C with an 83 % probability</span>
-                        </button>
+                        <!-- the two IPCC budgets are written here from the schema (run-form.js) -->
                       </div>
                       <div class="bslider" id="bslider">
                         <div class="bsrow">
@@ -309,11 +346,41 @@
                       <div class="chips" id="cap-years"></div>
                     </div>
                     <p class="note" id="capnote" style="margin-top: 10px"></p>
+                    <div class="errline" id="cap-err" role="alert"></div>
                     <div class="rowfoot">
                       <span></span><button class="primary" id="cap-add">Add cap to scenario</button>
                     </div>
                   </div>
+
+                  <div id="pane-system" style="display: none">
+                    <h4 class="subhead" id="sy-head"></h4>
+                    <label class="f" for="sy-param" id="sy-label">What to change</label>
+                    <select id="sy-param"></select>
+                    <p class="note" id="sy-hint" style="margin: 8px 0"></p>
+                    <div id="sy-year">
+                      <div class="valrow" style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap">
+                        <input type="number" id="sy-val" step="any" aria-label="New value" />
+                        <span id="sy-unit"></span>
+                      </div>
+                      <div class="refline" id="sy-ref"></div>
+                      <div id="sy-yearsbox" style="display: none; margin-top: 12px">
+                        <label class="f">Apply to these years</label>
+                        <div class="chips" id="sy-years"></div>
+                      </div>
+                    </div>
+                    <div id="sy-month" style="display: none">
+                      <div class="monthgrid" id="sy-months"></div>
+                      <div class="refline" id="sy-sum"></div>
+                      <button class="ghost sm" id="sy-norm" style="margin-top: 6px">Scale so they add up to 1</button>
+                      <button class="ghost sm" id="sy-reset" style="margin-top: 6px">Back to the reference values</button>
+                    </div>
+                    <div class="errline" id="sy-err" role="alert"></div>
+                    <div class="rowfoot"><span></span><button class="primary" id="sy-add">Add to scenario</button></div>
+                  </div>
                 </div>
+                <p class="note" style="margin-top: 10px">
+                  <a id="tabhelp" href="#/about/g-h-costs">What do these settings mean? See the Guide</a>
+                </p>
               </section>
             </div>
 
@@ -378,6 +445,68 @@
         </div>
       </section>
 
+      <section class="page" id="page-params">
+        <div class="wrap">
+          <div class="pagehead">
+            <h1>All parameters</h1>
+            <p>
+              Every value the model reads, as the pathway model loads it (all years). Search by name, for example
+              <code>c_inv(2030,CAR_EV)</code>, or <code>c_inv(*,CAR_EV)</code> for every year. A value marked <b>Edit</b> can be changed: it is added to the scenario of
+              the New run page. The others are shown for reference only.
+            </p>
+          </div>
+          <div class="card" style="margin-bottom: 14px">
+            <div class="pp-bar" style="margin-bottom: 4px">
+              <b>Reference layer</b>
+              <select class="layer-sel" id="pp-layer" style="max-width: 300px"></select>
+              <button class="ghost sm layer-new" type="button">New layer</button>
+              <button class="ghost sm layer-del" type="button" style="display: none">Delete this layer</button>
+              <div class="seg" id="pp-target" style="display: none">
+                <button data-v="layer" class="on">Edits go to the layer</button><button data-v="scenario">Edits go to the scenario</button>
+              </div>
+            </div>
+            <p class="note layer-note" style="margin: 0"></p>
+            <p class="note" style="margin: 6px 0 0">
+              A layer holds <b>your own values</b> (costs, limits, lifetimes...). It is saved on this computer, applies to
+              every run until you choose another one, and the comparison with the reference then uses the layer. A multiplier in the
+              scenario is relative to the layer's value.
+            </p>
+          </div>
+          <div class="card">
+            <div class="pp-bar">
+              <input id="pp-q" type="search" placeholder="Search: c_inv 2030 car_ev, wind, share..." autocomplete="off" />
+              <select id="pp-param" aria-label="Parameter"></select>
+              <div class="seg" id="pp-kind">
+                <button data-v="all" class="on">All</button><button data-v="edit">Editable</button
+                ><button data-v="ro">Read-only</button><button data-v="layer">In the layer</button>
+              </div>
+              <label class="pp-chk" title="Values the model computes or keeps for itself (remaining lifetimes of the existing stock, phase lengths, grid data...) or that are not relevant to modify (no impact on the model, like the technology readiness levels)"><input type="checkbox" id="pp-internal" /> Internal parameters</label>
+              <span class="note" id="pp-count"></span>
+              <span class="note" id="pp-hidden"></span>
+            </div>
+            <div class="pp-bulk" id="pp-bulk" style="display: none">
+              <span id="pp-bulk-txt"></span>
+              <div class="seg" id="pp-bop"><button data-v="mult" class="on">multiply by</button><button data-v="set">set to</button></div>
+              <input id="pp-bval" type="number" step="any" value="1" aria-label="Value" />
+              <button class="primary sm" id="pp-bapply" type="button">Apply</button>
+            </div>
+            <div class="pp-bulk" id="pp-breset" style="display: none">
+              <span id="pp-breset-txt"></span>
+              <button class="ghost sm" id="pp-breset-btn" type="button">Reset to the model's values</button>
+            </div>
+            <div class="pp-head"><span>Name</span><span>Description</span><span class="r">Value</span><span>Status</span></div>
+            <div id="pp-list" class="pp-list" tabindex="0"><div id="pp-space"></div></div>
+            <p class="note" id="pp-internal-help" style="display: none">
+              <b>Internal parameters</b> are values the model computes or keeps for its own bookkeeping, for example the remaining
+              lifetime of the existing stock, the length of a phase, technology readiness levels or grid data. They are listed so that
+              nothing is hidden, but they cannot be changed here: they follow from the other values, or they are simply not relevant to modify (changing them
+              has no impact on the model, as for the technology readiness levels).
+            </p>
+            <p class="note" id="pp-note"></p>
+            <p class="note" id="pp-why" style="min-height: 1.4em"></p>
+          </div>
+        </div>
+      </section>
       <section class="page" id="page-results"></section>
 
       <section class="page" id="page-sens"></section>
@@ -391,6 +520,7 @@
           <nav class="toc card" aria-label="Guide sections">
             <a href="#/about/g-start">Quick start</a><a href="#/about/g-calc">Snapshot or pathway</a
             ><a href="#/about/g-ref">Reference scenario</a><a href="#/about/g-params">Settings</a
+            ><a href="#/about/g-layers">Parameters and reference layers</a
             ><a href="#/about/g-res">Reading results</a><a href="#/about/g-sens">Sensitivity and tornado</a
             ><a href="#/about/g-hist">History</a><a href="#/about/g-time">Run times</a
             ><a href="#/about/g-files">Your files</a><a href="#/about/g-trouble">When something goes wrong</a>
@@ -531,7 +661,11 @@
 
           <section class="card" id="g-params">
             <h2>Settings</h2>
-            <h3>Costs</h3>
+            <p class="note">
+              Next to each setting, in <code>this style</code>, is its name in the model. It is the name shown in the
+              <b>Parameters</b> page, where you can search for it (for example <code>c_inv</code> for the investment cost).
+            </p>
+            <h3 id="g-h-costs">Costs</h3>
             <ul id="g-costs"></ul>
             <p class="note">
               &ldquo;Multiply by&rdquo; works on the reference value of each year: 1.5 means 50 % more than the
@@ -542,9 +676,63 @@
               passenger-km (Mpkm) and freight in tonne-km (Mtkm), so the capacity, cost per unit and limits of a mobility
               technology use those instead.
             </p>
-            <h3>Limits</h3>
+            <h3 id="g-h-limits">Limits</h3>
             <ul id="g-limits"></ul>
-            <h3>Demand</h3>
+            <h3 id="g-h-technical">Settings of the whole model</h3>
+            <ul id="g-technical"></ul>
+            <p class="note">
+              A monthly price (<b>operating cost of a resource</b>) can be changed for some months only: tick the months
+              under the value in the Costs tab (for example a gas price that rises in winter only).
+            </p>
+            <h3 id="g-h-flows">Flows: what a technology takes in and gives out</h3>
+            <p>
+              The <b>Flows</b> tab shows one technology as a box. The arrows on the left are what it <b>takes in</b>
+              (electricity, gas, heat...), the arrows on the right are what it <b>gives out</b>, with the unit of each
+              flow. All amounts are per unit of the main output of the technology. Type a new amount in a box to change
+              it; an empty box keeps the reference value, which is written under the box. In a pathway you choose the
+              years, as in the other tabs. <b>Add a flow</b> (below the box) gives the technology a flow it does not have.
+            </p>
+            <ul>
+              <li>
+                <b>Efficiency</b> (centre of the box): all the energy given out divided by all the energy taken in
+                (CO2 and waste heat are not counted). Heat pumps are above 100 % because they also use heat from the
+                environment. A warning appears only when your change would push an efficiency above 100 % while the
+                reference is not.
+              </li>
+              <li>
+                <b>Vehicles</b> show an <b>energy use</b> instead: kWh per passenger-km (kWh/pkm), or per tonne-km
+                (kWh/tkm) for freight.
+              </li>
+              <li>
+                <b>Vehicles with distance variants</b> (for example an electric car for short, medium and long
+                distance): lifetime, hurdle rate and flows are changed once for all distances. Costs are defined once
+                for the whole vehicle too: choose the vehicle itself (sub-category &ldquo;All distances&rdquo;), not one of its variants.
+              </li>
+              <li>
+                Only <b>energy technologies and fuel production</b> are offered. Processes whose product is a final good
+                or a chemical (food, plastics, acetic acid...) are left out.
+              </li>
+            </ul>
+            <h3 id="g-h-shares">Mobility and heat shares</h3>
+            <p>
+              The <b>Shares</b> tab holds the <b>shares</b> of the transport and heat systems (public transport in
+              passenger mobility, rail in public transport, SUVs among private vehicles, district heating in low-temperature
+              heat...). Each has a <b>minimum</b> and a <b>maximum</b>, a value between 0 and 1 for each year. Set both to the same
+              value to fix the share. A minimum above its maximum is refused. In the model and in the Parameters page they are
+              named <code>share_&hellip;</code> (for example <code>share_mobility_public_min_sd</code>: minimum public transport
+              share, short distance), and the heat ones <code>share_heat_dhn_min</code> and <code>share_heat_dhn_max</code>.
+              <b>Exception:</b> the public transport share for short distance must be <b>fixed</b>, so its minimum and its
+              maximum must be equal in every year (the model computes the schoolbus transport from it). Set both, or the run is
+              refused.
+            </p>
+            <p class="note">
+              <b>Schoolbuses follow the public share.</b> The model computes schoolbus transport as the schoolbus share
+              times the public share. When you change the <i>public</i> short-distance share, the schoolbus share is
+              therefore rescaled automatically so that the amount of schoolbus transport stays the same. This extra change is
+              listed in your scenario (marked as adjusted) and disappears when you remove the one that caused it. If you set the
+              schoolbus share yourself, it is left alone.
+            </p>
+            <h3 id="g-h-demand">Demand</h3>
             <p>
               The demand panel shows the reference demand of each end use and sector, a business-as-usual (BAU)
               projection. A multiplier of 1 is the reference, 0.8 is 20 % less. In a pathway you can set a different
@@ -552,7 +740,7 @@
               to 320 km), <b>LD</b> long (320 to 1,000 km), <b>ELD</b> extra-long (above 1,000 km). Mobility is in
               passenger-km (Mpkm) or tonne-km (Mtkm), the other demands in GWh per year.
             </p>
-            <h3>Emissions</h3>
+            <h3 id="g-h-emissions">Emissions</h3>
             <ul>
               <li>
                 <b>Cumulative budget</b> (pathway): total emissions allowed from 2020 to 2050. Choose one of the two
@@ -564,12 +752,78 @@
                 default one of that year. Too tight a cap makes the model infeasible.
               </li>
             </ul>
-            <h3>Transition (pathway only)</h3>
+            <h3 id="g-h-transition">Transition (pathway only)</h3>
             <p>
               These settings control how fast the system can change in one 5-year phase. The reference value is shown
               next to each field.
             </p>
             <ul id="g-trans"></ul>
+          </section>
+
+          <section class="card" id="g-layers">
+            <h2>Parameters and reference layers</h2>
+            <p>
+              The <b>Parameters</b> page lists <b>every value of the model</b>, year by year (costs, limits, lifetimes,
+              flows, shares...). Use it to look a value up, or to build your own <b>reference</b>. The <b>New run</b> page
+              is for the scenario you want to test on top of that reference.
+            </p>
+            <h3>Finding a value</h3>
+            <ul>
+              <li>
+                Type words in the search box (<code>c_inv 2030 car_ev</code>), or filter by parameter. To target one value,
+                type its exact name: <code>c_inv(2030,CAR_EV)</code>. A <code>*</code> stands for anything:
+                <code>c_inv(*,CAR_EV)</code> is that cost in every year.
+              </li>
+              <li>
+                <b>Editable</b> values have an <i>Edit</i> button. Greyed rows cannot be changed in the current
+                calculation (for example the historical years 2020 and 2025 of a pathway), and <b>read-only</b> values
+                show the reason when you hover them. Internal bookkeeping values are hidden unless you tick
+                <i>Internal parameters</i>.
+              </li>
+              <li>
+                <b>Several values at once:</b> select a group of rows (for example the cost of one car in all years)
+                and use the bar above the list to multiply them or set them in one go.
+              </li>
+            </ul>
+            <h3>Reference layers</h3>
+            <p>
+              A <b>layer</b> is a set of your own values (your costs, limits, lifetimes...) that replaces the
+              model's reference. It is saved on this computer and applies to every run until you choose another layer or
+              none.
+            </p>
+            <ol class="steps">
+              <li>On the Parameters page, click <b>New layer</b> and give it a name.</li>
+              <li>
+                Choose <i>Edits go to the layer</i> (the switch next to the layer), then edit values (one by one, or several at once). Values that
+                belong to the layer are shaded; <i>Reset</i> goes back to the model's value.
+              </li>
+              <li>
+                On <b>New run</b>, the <i>Advanced: use your own reference values</i> box (step 1) shows which layer is active; it opens by itself when a layer is in use. Choose another layer, or
+                &ldquo;The model's own reference&rdquo;, there.
+              </li>
+            </ol>
+            <ul>
+              <li>
+                A <b>multiplier</b> in a scenario is relative to the layer's value, not to the model's: with a layer where
+                a cost is 2x the model value, &ldquo;multiply by 0.5&rdquo; brings it back to the model value.
+              </li>
+              <li>
+                Results are compared with <b>the reference computed with the layer</b>. It is calculated the first time you
+                need it (same duration as a normal run), kept, and recomputed when you edit the layer. To see it, run the
+                model <b>without any change</b>.
+              </li>
+              <li>
+                A saved scenario file remembers its layer name. If the layer is missing on another computer, a message
+                says so.
+              </li>
+              <li>
+                Changing the <b>public passenger share</b> in a layer also rescales the schoolbus share, as in a scenario
+                (see the shares above).
+              </li>
+            </ul>
+            <p class="note">
+              In the <b>Results</b>, a run made with a layer shows the layer's name.
+            </p>
           </section>
 
           <section class="card" id="g-res">
@@ -723,13 +977,19 @@
         </div>
       </section>
     </main>
-    <div id="toast"></div>
+    <div id="toast" role="status" aria-live="polite"></div>
     <script src="/plotly.min.js"></script>
+    <script src="/static/js/common.js"></script>
+    <script src="/static/js/picker.js"></script>
     <script src="/static/js/sens.js"></script>
     <script src="/static/js/tornado.js"></script>
     <script src="/static/js/core.js"></script>
     <script src="/static/js/run-form.js"></script>
     <script src="/static/js/demand.js"></script>
+    <script src="/static/js/system.js"></script>
+    <script src="/static/js/flows.js"></script>
+    <script src="/static/js/layers.js"></script>
+    <script src="/static/js/params.js"></script>
     <script src="/static/js/run-launch.js"></script>
     <script src="/static/js/guide.js"></script>
     <script src="/static/js/scenario.js"></script>

@@ -2,6 +2,7 @@
 const SC_APP = "EnergyScope-Quebec scenario";
 function whereOf(c) {
   if (c.scope === "item") return labelOf(c.target);
+  if (c.scope === "system") return "";
   const res = SCHEMA.params.find((p) => p.name === c.param).applies === "res",
     n = (res ? CAT.resources : CAT.technologies).filter((x) =>
       c.scope === "sub" ? x.group === c.group && x.sub === c.sub : x.group === c.group
@@ -30,6 +31,9 @@ async function applyScenario(s) {
     toast("The catalogue is still loading: try again in a moment");
     return false;
   }
+  const wanted = s.layer; // the reference layer the scenario was made with: a file on this computer, which may not exist here
+  s = { ...s };
+  delete s.layer;
   try {
     const r = await fetch("/validate", { method: "POST", body: JSON.stringify(s) });
     if (!r.ok) {
@@ -73,6 +77,10 @@ async function applyScenario(s) {
       `Demand for ${lname(c.layer).toLowerCase()} (${c.sector ? sname(c.sector).toLowerCase() : "all sectors"}): x${Number(c.value.toPrecision(4))}` +
       (pw && c.years ? ` (${c.years.join(", ")})` : ""),
   }));
+  if (wanted && wanted !== LAYER.name) {
+    if (LAYER.list.some((l) => l.name === wanted)) await layerSelect(wanted);
+    else toast(`This scenario was made with the reference layer "${esc(wanted)}", which is not on this computer: the model's own reference is used.`, 12000);
+  }
   $("#runname").value = s.name || "";
   renderChanges();
   if (block === "demand") demandUI();

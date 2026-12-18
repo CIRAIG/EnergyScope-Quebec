@@ -9,12 +9,12 @@ import re
 import sys
 from pathlib import Path
 
-HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE))
+HERE = Path(__file__).resolve().parents[1]  # the webdemo folder
+sys.path.insert(0, str(HERE / "backend"))
 import schema  # the parameters a user may change (which technologies are offered depends on them)
 
 ROOT = HERE.parents[2]
-MODEL_SETS = HERE / "model_sets.json"  # written by build_refvalues.py: the sets of the model, computed by Julia from the data
+MODEL_SETS = HERE / "data" / "model_sets.json"  # written by build_refvalues.py: the sets of the model, computed by Julia from the data
 if not MODEL_SETS.exists():
     sys.exit("model_sets.json is missing: run build_refvalues.py first (it reads the data with Julia), then this script.")
 
@@ -32,7 +32,7 @@ for f in files:
     for line in f.read_text(encoding="utf8", errors="ignore").splitlines():
         m = re.match(
             r"\s*let\s+("
-            + "|".join(schema.let_params("tech"))
+            + "|".join(k for k in schema.let_params("tech") if schema.PARAMS[k]["tab"] in ("costs", "limits"))  # not the technical ones: every technology has a lifetime
             + r")\[\s*'YEAR_\d+'\s*,\s*'(\w+)'\s*\]\s*:=\s*([-\d.eE+]+|Infinity)",
             line,
         )
@@ -41,7 +41,14 @@ for f in files:
         m = re.match(r"\s*let\s+(c_op|avail)\[\s*'YEAR_\d+'\s*,\s*'(\w+)'", line)
         if m:
             used_r.add(m.group(2))
-techs = sorted(t for t in set(json.loads(MODEL_SETS.read_text(encoding="utf8"))["TECHNOLOGIES"]) if t in used_t)
+# the distance variants of a vehicle (CAR_EV_SD, _MD, _LD, _ELD) are offered whenever the vehicle is: its costs sit on the vehicle, but a user
+# may want a limit on one distance only (fewer cars on extra-long trips)
+_VARIANT = re.compile(r"(.+)_(?:SD|MD|LD|ELD)$")
+techs = sorted(
+    t
+    for t in set(json.loads(MODEL_SETS.read_text(encoding="utf8"))["TECHNOLOGIES"])
+    if t in used_t or ((m := _VARIANT.fullmatch(t)) and m.group(1) in used_t)
+)
 all_res = S("RESOURCES")
 ress = sorted(r for r in all_res if r in used_r)
 
@@ -115,7 +122,14 @@ for nm, sub in (
     put(S(nm), "Storage", sub)
 put(S("INFRASTRUCTURE_ELEC_GRID"), "Grids and infrastructure", "Electricity grid")
 put(S("INFRASTRUCTURE_GAS_GRID"), "Grids and infrastructure", "Gas and hydrogen grid")
-put(S("INFRASTRUCTURE"), "Grids and infrastructure", "Other infrastructure")
+# the model's INFRASTRUCTURE set also holds production plants (electrolysis, gasification...): only what carries or converts a flow between
+# networks is infrastructure here; the rest is grouped by what it produces (below)
+put(["BATTERY"], "Storage", "Electricity storage")
+put(
+    [t for t in S("INFRASTRUCTURE") if t.endswith("_GRID") or t.startswith("TRAFO") or "_COMP_" in t or "_EXP_" in t or t in ("DHN", "HT_LT", "HT_LT_DEC")],
+    "Grids and infrastructure",
+    "Other infrastructure",
+)
 put(
     S("TECHNOLOGIES_OF_CC") + S("TECHNOLOGIES_OF_CCS") + S("TECHNOLOGIES_OF_CCU") + S("ENERGY_TECHNOLOGIES_WITH_CC"),
     "Carbon capture and storage",
@@ -141,11 +155,11 @@ FAM = [
 ]
 KEYS = [
     ("Hydrogen, gas and fuels", "Electrolysis and fuel cells", ("ELECTROLYSIS", "FC", "FUEL_CELL", "H2")),
-    ("Hydrogen, gas and fuels", "Natural gas and biogas", ("NG", "SNG", "BIOGAS", "GAS", "METHAN", "SMR", "ATR")),
+    ("Hydrogen, gas and fuels", "Natural gas and biogas", ("NG", "SNG", "BIOGAS", "GAS", "METHAN", "SMR", "ATR", "AN_DIG", "GASIF")),
     (
         "Hydrogen, gas and fuels",
         "Liquid fuels and refining",
-        ("DIESEL", "GASOLINE", "JET", "FT", "REFIN", "ETOH", "MEOH", "METHANOL", "ETHANOL"),
+        ("DIESEL", "GASOLINE", "JET", "FT", "REFIN", "ETOH", "MEOH", "METHANOL", "ETHANOL", "PYROLYSIS", "CROPS_TO", "TO_DIESEL", "DIRECT_USAGE"),
     ),
     (
         "Electricity",
@@ -186,7 +200,9 @@ for t in techs:
         continue
     f = next((lab for pre, lab in FAM if t.startswith(pre)), None)
     if f:
-        GROUPS[t] = ("Mobility, vehicle families", f)
+        # the vehicle itself (it carries the costs) goes with its distance variants, in "All distances"
+        vs = [v for v in GROUPS if re.fullmatch(re.escape(t) + r"_(SD|MD|LD|ELD)", v)]
+        GROUPS[t] = (GROUPS[vs[0]][0], "All distances") if vs else ("Mobility, vehicle families", f)
         continue
     if t.startswith("TRAFO") or t.endswith("_GRID"):
         GROUPS[t] = ("Grids and infrastructure", "Transformers and grids")
@@ -321,7 +337,7 @@ for k in cat:
         x["label"] = x["name"] if _n[x["name"]] == 1 else f'{x["name"]} ({x["id"]})'
 for k in cat:
     cat[k].sort(key=lambda x: (x["group"], x["sub"], x["name"]))
-(HERE / "catalog.json").write_text(json.dumps(cat, indent=1), encoding="utf8")
+(HERE / "data" / "catalog.json").write_text(json.dumps(cat, indent=1), encoding="utf8")
 
 from collections import Counter
 

@@ -3,7 +3,7 @@
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
-OUT = Path(__file__).parent / "assets"
+OUT = Path(__file__).resolve().parents[1] / "assets"
 OUT.mkdir(exist_ok=True)
 S = 1024  # drawn large, then reduced with LANCZOS: smooth edges at every size
 im = Image.new("RGBA", (S, S), (0, 0, 0, 0))

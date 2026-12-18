@@ -5,18 +5,7 @@
     snapshot: { cost: 1e3, costU: "G$CAD", gwp: 1e3, gwpU: "Mt CO2e" },
     pathway: { cost: 1e6, costU: "T$CAD", gwp: 1e6, gwpU: "Gt CO2e" },
   };
-  const COLORS = [
-    "#2a78d6",
-    "#e8833a",
-    "#2f9e6f",
-    "#a04fc4",
-    "#d6a21e",
-    "#d6455d",
-    "#3aa7b8",
-    "#7a8cff",
-    "#8a6a4b",
-    "#5e9c2b",
-  ];
+  const COLORS = PALETTE;
   const OTHER = "#9aa4b2";
   const PRESETS = {
     mult: [
@@ -72,7 +61,7 @@ table.s td{padding:8px 10px;border-bottom:1px solid var(--line2);font-size:13.5p
         ? items
             .map(
               (x, i) =>
-                `<div class="copt" data-i="${i}">${esc(x.label)}<small>${esc(x.group || "")}${x.sub && x.sub !== x.group ? " &middot; " + esc(x.sub) : ""}</small></div>`
+                `<div class="copt" data-i="${i}">${esc(x.label)} <i class="mid">${esc(x.id)}</i><small>${esc(x.group || "")}${x.sub && x.sub !== x.group ? " &middot; " + esc(x.sub) : ""}</small></div>`
             )
             .join("")
         : '<div class="note" style="padding:8px 12px">No match</div>';
@@ -250,7 +239,7 @@ table.s td{padding:8px 10px;border-bottom:1px solid var(--line2);font-size:13.5p
     if (!box) return;
     const pm = pinfo(F.param) || flat()[0],
       pool = CATS[pm.kind] || [];
-    const groups = [...new Set(pool.map((x) => x.group))].sort();
+    const groups = [...new Set(pool.map((x) => x.group))].sort(byGroup);
     if (!groups.includes(F.group)) F.group = groups[0] || "";
     const opts = flat()
       .filter((p) => F.mode === "pathway" || p.kind !== "trans")
@@ -346,7 +335,7 @@ table.s td{padding:8px 10px;border-bottom:1px solid var(--line2);font-size:13.5p
       box = $("#starget");
     if (pm.kind === "carbon" || pm.kind === "trans") return;
     if (F.scope === "group") {
-      const groups = [...new Set(pool.map((x) => x.group))].sort();
+      const groups = [...new Set(pool.map((x) => x.group))].sort(byGroup);
       box.innerHTML = `<label for="sgroup">Group</label><select id="sgroup">${groups.map((g) => `<option${g === F.group ? " selected" : ""}>${esc(g)}</option>`).join("")}</select>`;
       $("#sgroup").onchange = (e) => {
         F.group = e.target.value;
@@ -376,7 +365,9 @@ table.s td{padding:8px 10px;border-bottom:1px solid var(--line2);font-size:13.5p
       const u = F.mode === "snapshot" ? REFV.use[y] : (REFV.use.pathway || {})[y];
       return u ? u[id] || 0 : undefined;
     }
-    const d = REFV.values[y];
+    const lv = typeof layerRef === "function" ? layerRef(param, id, y) : undefined; // the active reference layer
+    if (lv !== undefined) return lv;
+    const d = refTable(REFV, F.mode)[y];
     if (!d) return undefined;
     const t = d[param];
     return t && id in t ? t[id] : (REFV.defaults || {})[param];
@@ -481,6 +472,7 @@ table.s td{padding:8px 10px;border-bottom:1px solid var(--line2);font-size:13.5p
       limit_min: +$("#slim").value || 5,
       name: $("#sname").value,
       scenario: esqcBase.get(F.mode),
+      layer: LAYER.name || null,
     };
     $("#srun").disabled = true;
     try {
@@ -539,7 +531,7 @@ table.s td{padding:8px 10px;border-bottom:1px solid var(--line2);font-size:13.5p
       (b) =>
         (b.onclick = async (e) => {
           e.stopPropagation();
-          if (!confirm("Delete this analysis? This cannot be undone.")) return;
+          if (!(await askConfirm("Delete this analysis? This cannot be undone.", "Delete", true))) return;
           await fetch("/delete/" + b.dataset.d, { method: "POST" });
           renderList();
         })
@@ -1020,7 +1012,7 @@ table.s td{padding:8px 10px;border-bottom:1px solid var(--line2);font-size:13.5p
     const s = $("#sstop");
     if (s)
       s.onclick = async () => {
-        if (!confirm("Stop this analysis? The Julia worker is restarted, so the next run reloads the model.")) return;
+        if (!(await askConfirm("Stop this analysis? The Julia worker is restarted, so the next run reloads the model.", "Stop it", true))) return;
         await fetch("/cancel/" + j.id, { method: "POST" });
         shown = "";
         showJob(j.id);

@@ -66,20 +66,22 @@ async function renderResults(id, cmpId) {
   const pick = `<div class="runpick"><label for="runsel">Run</label><select id="runsel">${done.map((x) => `<option value="${x.id}"${x.id === id ? " selected" : ""}>${esc(title(x))} · ${esc(label(x).slice(0, 56))} · ${fmtDate(x.created)}${dashName(x) ? MID + dashName(x) : ""}</option>`).join("")}</select></div>`;
   const comp = done.filter((x) => x.id !== id && x.mode === j.mode && (path || x.year === j.year));
   const cmpPick = `<div class="runpick"><label for="cmpsel">Compared with</label><select id="cmpsel"><option value="">Reference scenario</option><option value="none"${solo ? " selected" : ""}>None (this run only)</option>${comp.map((x) => `<option value="${x.id}"${other && x.id === other.id ? " selected" : ""}>${esc(title(x))} · ${esc(label(x).slice(0, 50))} · ${fmtDate(x.created)}${dashName(x) ? MID + dashName(x) : ""}</option>`).join("")}</select></div>`;
-  P.innerHTML = `<div class="rhead"><div class="rtitle"><h2><span class="kind">${path ? "Pathway" : "Snapshot"}</span>${esc(j.name || (path ? "2020 to 2050" : j.year))}<button class="link" id="rename" title="Rename this run" style="font-size:12.5px">Rename</button></h2><p>${j.name ? esc(baseTitle(j)) + " · " : ""}${esc(label(j))}</p>${path ? `<p class="note" style="margin-top:6px">Name in the dashboard: <code class="dn">${esc(dashName(j))}</code> <button class="link" data-copy="${esc(dashName(j))}" title="Copy the name">Copy</button></p>` : ""}</div><div class="picks">${pick}${cmpPick}</div>
+  P.innerHTML = `<div class="rhead"><div class="rtitle"><h2><span class="kind">${path ? "Pathway" : "Snapshot"}</span>${esc(j.name || (path ? "2020 to 2050" : j.year))}<button class="link" id="rename" title="Rename this run" style="font-size:12.5px">Rename</button></h2>${j.name ? `<p>${esc(baseTitle(j))}</p>` : ""}${layerLine(j)}<details class="browse" style="margin-top:6px"><summary>Details: model version${path ? " and dashboard name" : ""}</summary>${versionLine(j)}${path ? `<p class="note" style="margin-top:6px">Name in the dashboard: <code class="dn">${esc(dashName(j))}</code> <button class="link" data-copy="${esc(dashName(j))}" title="Copy the name">Copy</button></p>` : ""}</details></div><div class="picks">${pick}${cmpPick}</div>
    <div class="kpis"><div class="kpi"><span>${path ? "Transition cost" : "Total cost"}</span><b>${(mine.cost / U).toFixed(path ? 3 : 2)} <small>${path ? "T$CAD" : "G$CAD"}</small></b>${solo ? "" : delta(mine.cost, base.cost)}</div>
    <div class="kpi"><span>${path ? "Cumulated emissions" : "Emissions"}</span><b>${(mine.gwp / (path ? 1e6 : 1e3)).toFixed(path ? 2 : 1)} <small>${path ? "Gt" : "Mt"}CO2e</small></b>${solo ? "" : delta(mine.gwp, base.gwp)}</div>
    <div class="kpi" title="${esc(solverTip(mine))}"><span>Solver</span><b style="${mine.limit_hit ? "color:var(--warn-ink)" : ""}">${mine.limit_hit ? "Time limit" : "Optimal"}</b><small>${solverLine(mine)}</small></div></div>
    </div>
    ${other ? `<div class="note cmpnote" style="margin-top:8px;flex:none">Differences are measured against <b>${esc(nBase)}</b> (${esc(title(other))}, ${fmtDate(other.created)}) instead of the reference scenario.</div>` : ""}
    ${mine.limit_hit ? `<div class="banner"><b>The solver stopped at its time limit (${Math.round(mine.limit_s / 60)} min).</b> ${mine.gap != null ? `The solution is within ${(mine.gap * 100).toFixed(2)} % of the best possible cost: the true optimum can be at most that much lower.` : "This is the best solution found so far, not proven optimal."}</div>` : ""}
-   <div class="tabs">${tabs.map(([k, n]) => `<button data-t="${k}" class="${k === tab ? "on" : ""}">${n}</button>`).join("")}<span class="tabact"><a class="ghost" id="xl" href="/export/${id}.xlsx" download title="Summary, scenario, capacities, resource use and yearly results as an Excel file">Export to Excel</a><a class="ghost" id="chg" href="#/run">New run</a></span></div><div class="tabbody" id="tabbody"></div>`;
+   <div class="tabs" role="tablist">${tabs.map(([k, n]) => `<button role="tab" aria-selected="${k === tab}" data-t="${k}" class="${k === tab ? "on" : ""}">${n}</button>`).join("")}<span class="tabact"><a class="ghost" id="xl" href="/export/${id}.xlsx" download title="Summary, scenario, capacities, resource use and yearly results as an Excel file">Export to Excel</a><a class="ghost" id="chg" href="#/run">New run</a></span></div><div class="tabbody" id="tabbody"></div>`;
   P.classList.toggle("dashonly", tab === "dash"); // dashboard tab: the page scrolls, the dashboard has a fixed, full-screen height
   $("#chg").onclick = () => (location.hash = "#/run");
   $("#rename").onclick = async () => {
-    const n = prompt(
+    const n = await askText(
       "Name of this run (shown in the lists). The dashboard keeps the name it was created with.",
-      j.name || ""
+      j.name || "",
+      "e.g. Wind boost 2040",
+      "Save"
     );
     if (n === null) return;
     const r = await fetch("/rename/" + id, { method: "POST", body: JSON.stringify({ name: n }) });
@@ -105,7 +107,7 @@ async function renderResults(id, cmpId) {
   if (tab === "dash") {
     body.classList.add("fill");
     const u = (r) => `/runs/${r}/graphs/index.html`,
-      cmpRun = other ? other.result.mine.run : "reference";
+      cmpRun = other ? other.result.mine.run : (base && base.run) || "reference"; // with a reference layer, its own reference
     body.innerHTML = `<div class="dbar"><div class="seg" id="dsel"><button data-r="${mine.run}" class="on">Your run</button>${!solo && mine.run !== cmpRun ? `<button data-r="${cmpRun}">${other ? "Compared run" : "Reference"}</button>` : ""}</div>
      <span class="note">The dashboard has its own run selector: use it to switch run or compare.</span><span class="sp"></span><button class="ghost sm" id="fs">Full screen</button><a class="ghost sm" id="dopen" target="_blank" href="${u(mine.run)}">Open in a new tab</a></div>
      <iframe class="dframe" id="dframe" title="Dashboard" src="${u(mine.run)}"></iframe>`;
@@ -131,24 +133,20 @@ async function renderResults(id, cmpId) {
     addEventListener("resize", fit);
   } else if (tab === "charts") {
     body.innerHTML = path
-      ? `<div class="charts">${chartCard("c0", "Annual cost", "Million CAD per year")}${chartCard("c1", "Annual emissions", "kt CO2-eq per year")}${chartCard("c2", "Installed capacities in 2050", "GW, technologies with an investment cost", "wide")}</div>`
-      : `<div class="charts">${mixCard(base, mine)}${chartCard("c1", "Installed capacities", "GW, technologies with an investment cost")}${chartCard("c2", "Resources used", "GWh per year")}</div>`;
+      ? `<div class="charts">${chartCard("c0", "Annual cost", "Million CAD per year")}${chartCard("c1", "Annual emissions", "kt CO2-eq per year")}${capCard("c2", "Installed capacities in 2050", "wide")}</div>`
+      : `<div class="charts">${mixCard(base, mine)}${capCard("c1", "Installed capacities")}${chartCard("c2", "Resources used", "GWh per year")}</div>`;
     if (path) {
       lines("c0", base.cost_y, mine.cost_y, "M$CAD", nBase, nMine);
       lines("c1", base.gwp_y, mine.gwp_y, "kt CO2-eq", nBase, nMine);
-      bars("c2", base.cap, mine.cap, "GW", nBase, nMine);
+      drawCap("c2", base, mine, nBase, nMine);
     } else {
-      bars("c1", base.cap, mine.cap, "GW", nBase, nMine);
+      drawCap("c1", base, mine, nBase, nMine);
       bars("c2", base.res, mine.res, "GWh", nBase, nMine);
       drawMix(base, mine, nBase, nMine);
     }
     $$("[data-table]").forEach((b) => (b.onclick = () => toggleTable(b.dataset.table, b)));
   } else {
-    const d = ((j.params.carbon && j.params.carbon.descs) || []).concat(
-      (j.params.transition || []).map((t) => t.desc),
-      (j.params.demand || []).map((c) => c.desc),
-      (j.params.changes || []).map((c) => c.desc)
-    );
+    const d = jobDescs(j.params);
     const sc = j.request
       ? `<div class="scbtns" style="max-width:380px"><button class="ghost" id="sc-edit">Edit as a new run</button><button class="ghost" id="sc-dl">Save scenario file</button></div>`
       : "";
@@ -173,18 +171,7 @@ const MIXCAT = {
   INDUSTRY: ["Industry", "TWh/y"],
   H2_SYNFUELS: ["Hydrogen and synthetic fuels", "TWh/y"],
 };
-const MIXCOL = [
-    "#2a78d6",
-    "#e8833a",
-    "#2f9e6f",
-    "#a04fc4",
-    "#d6a21e",
-    "#d6455d",
-    "#3aa7b8",
-    "#7a8cff",
-    "#8a6a4b",
-    "#5e9c2b",
-  ],
+const MIXCOL = PALETTE,
   MIXR = { cat: null, share: false };
 const mixCats = (b, m) => Object.keys(MIXCAT).filter((c) => (b.prod && b.prod[c]) || (m.prod && m.prod[c]));
 function mixCard(base, mine) {
@@ -285,6 +272,93 @@ function drawMix(base, mine, nb, nmine) {
   );
 }
 /* charts: reference in neutral gray, your run in the brand series color, thin marks, recessive grid, table view, hover tooltips */
+/* installed capacities: one chart per family of technologies, because the units differ (GW of electricity or heat, Mpkm/h of passenger transport, Mtkm/h of freight) */
+const CAPFAM = {
+  elec: ["Electricity supply", "GW"],
+  heat: ["Heat supply", "GW"],
+  pass: ["Passenger mobility", "Mpkm/h"],
+  freight: ["Freight mobility", "Mtkm/h"],
+  other: ["Fuels, hydrogen, carbon and industry", "GW of main output"],
+};
+let TINFRA = new Set(); // grids, transformers and storage: not shown
+let TLAYER = {}; // technology -> main output layer, from /catalog
+let CAPSEL = "elec"; // the family shown, kept when another run is opened
+const FAMOF = {}; // results name vehicles by family (CAR_EV, SEMI_LH_CNG), the data by distance too (CAR_EV_SD, CAR_EV_MD): such a name takes the layer of its variants
+const layerOf = (k) => {
+  if (TLAYER[k]) return TLAYER[k];
+  if (!(k in FAMOF)) {
+    const ls = Object.keys(TLAYER)
+      .filter((t) => t.startsWith(k + "_"))
+      .map((t) => TLAYER[t]);
+    FAMOF[k] = ls.length ? (ls.every((l) => l.startsWith("MOB_FREIGHT")) ? "MOB_FREIGHT" : ls.every((l) => l.startsWith("MOB_")) ? "MOB_PRIVATE" : "") : "";
+  }
+  return FAMOF[k];
+};
+/* the unit of a parameter for a technology: the schema gives GW and GWh, but a carbon-capture technology is in kt CO2/h and kt CO2, a vehicle in Mpkm/h or Mtkm/h
+   (same rule as unit_for() in backend/modeldata.py) */
+function unitFor(unit, item) {
+  const l = item ? layerOf(item) || "" : "";
+  const [e, p] = l.startsWith("CO2") ? ["kt CO2", "kt CO2/h"] : l.startsWith("MOB_FREIGHT") ? ["Mtkm", "Mtkm/h"] : l.startsWith("MOB_") ? ["Mpkm", "Mpkm/h"] : [null, null];
+  if (!e) return unit;
+  return unit.replace(/\/GW(?!h)/g, `/(${p})`).replace(/\/GWh/g, `/(${e})`).replace(/GWh/g, e).replace(/GW/g, p);
+}
+const capFamily = (k) => {
+  const l = layerOf(k);
+  return l.startsWith("ELECTRICITY") ? "elec" : l.startsWith("HEAT") ? "heat" : l.startsWith("MOB_FREIGHT") ? "freight" : l.startsWith("MOB_") ? "pass" : "other";
+};
+function capCard(id, t, cls = "") {
+  const opts = Object.entries(CAPFAM).map(([k, v]) => `<option value="${k}"${k === CAPSEL ? " selected" : ""}>${v[0]}</option>`).join("");
+  return `<div class="card chart ${cls}"><div class="chead"><div><h4>${t}</h4><div class="cs" id="${id}-cs"></div></div><div style="display:flex;gap:8px;align-items:center"><select id="${id}-fam" aria-label="Family of technologies">${opts}</select><button class="ghost sm" data-table="${id}">Table</button></div></div><div id="${id}"></div><div id="${id}-t" style="display:none"></div></div>`;
+}
+function drawCap(id, base, mine, nb, nm) {
+  const draw = () => {
+    const [name, unit] = CAPFAM[CAPSEL],
+      pick = (m) => {
+        const all = m.cap_all || m.cap || {};
+        return Object.fromEntries(
+          Object.entries(all)
+            .filter(([k, v]) => capFamily(k) === CAPSEL && !TINFRA.has(k) && !/(^TRAFO|_GRID$|_STO$)/.test(k) && v > 1e-3)
+            .sort((a, b) => b[1] - a[1])
+            .slice(0, 12)
+        );
+    };
+    const b = pick(base),
+      m = pick(mine),
+      keys = [...new Set([...Object.keys(b), ...Object.keys(m)])];
+    // the largest technologies of either run, in both runs
+    const all = (x) => x.cap_all || x.cap || {};
+    const full = (x) => Object.fromEntries(keys.map((k) => [k, all(x)[k] || 0]));
+    $("#" + id + "-cs").textContent = name + ", " + unit + ". The 12 largest technologies.";
+    if (!keys.length) {
+      $("#" + id).innerHTML = '<p class="note" style="padding:24px 8px">Nothing installed in this family.</p>';
+      CH[id] = { names: [nb, nm], rows: [] };
+      return;
+    }
+    bars(id, full(base), full(mine), unit, nb, nm);
+  };
+  $("#" + id + "-fam").onchange = (e) => {
+    CAPSEL = e.target.value;
+    $$(".chart select[id$='-fam']").forEach((x) => (x.value = CAPSEL));
+    draw();
+  };
+  draw();
+}
+/* which version of the model made this run, and a warning when the model was edited since */
+/* the reference layer a run was computed with (its own values): the reference of the comparison is the model with that layer */
+function layerLine(j) {
+  const l = (j.params || {}).layer;
+  return l ? `<p class="note" style="margin-top:4px">Reference layer: <b>${esc(l.name)}</b> (${l.n} value${l.n > 1 ? "s" : ""}). The changes and the comparison are relative to this layer.</p>` : "";
+}
+function versionLine(j) {
+  const v = j.version;
+  if (!v) return `<p class="note" style="margin-top:6px">Model version: not recorded (this run was made before versions were kept).</p>`;
+  const g = v.git ? `commit <code>${esc(v.git.commit)}</code>${v.git.dirty ? " with uncommitted changes" : ""} · ` : "";
+  const ch = v.changed || [];
+  const warn = ch.length
+    ? `<p class="note" style="margin-top:6px;color:var(--warn,#b45309)">The model was edited since this run (${ch.length} file${ch.length > 1 ? "s" : ""}: ${esc(ch.slice(0, 4).map((f) => f.split("/").pop()).join(", "))}${ch.length > 4 ? ", ..." : ""}). Running it again may give different results.</p>`
+    : `<p class="note" style="margin-top:6px">The model has not changed since this run.</p>`;
+  return `<p class="note" style="margin-top:6px">Model version: ${g}data <code>${esc(v.data.slice(0, 8))}</code>, code <code>${esc(v.code.slice(0, 8))}</code></p>${warn}`;
+}
 function chartCard(id, t, sub, cls = "") {
   return `<div class="card chart ${cls}"><div class="chead"><div><h4>${t}</h4><div class="cs">${sub}</div></div><button class="ghost sm" data-table="${id}">Table</button></div><div id="${id}"></div><div id="${id}-t" style="display:none"></div></div>`;
 }

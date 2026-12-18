@@ -8,7 +8,7 @@
     snapshot: { cost: 1e3, costU: "G$CAD", gwp: 1e3, gwpU: "Mt CO2e" },
     pathway: { cost: 1e6, costU: "T$CAD", gwp: 1e6, gwpU: "Gt CO2e" },
   };
-  const DEFAULT = ["inv_wind", "inv_pv", "inv_hydro", "inv_heat_lt_dec", "inv_veh", "op_fossil", "op_bio", "op_elec"];
+  const DEFAULT = ["inv_wind", "inv_pv", "inv_hydro", "inv_heat_lt_dec", "inv_veh_private", "op_fossil", "op_bio", "op_elec"];
   const F = { mode: "snapshot", pct: 20, list: [], metric: "cost" };
   const G = { param: "c_inv", scope: "item", targetId: "", group: "", pmode: "items", infra: false, filter: "" };
   let CATS = null,
@@ -35,8 +35,10 @@
   <div id="tform"></div><div id="tbody"></div><div id="tlist"></div></div>`;
   }
 
-  async function ensure() {
-    if (ITEMS) return;
+  /* the lists are loaded once, whoever asks first: a second call while the first is still loading waits for it */
+  let loading = null;
+  const ensure = () => (loading = loading || load());
+  async function load() {
     try {
       ITEMS = await (await fetch("/tornado_items")).json();
     } catch (e) {
@@ -164,7 +166,7 @@
       pool = CATS[pm.kind] || [],
       box = $("#ttarget");
     if (G.scope === "group") {
-      const groups = [...new Set(pool.map((x) => x.group))].sort();
+      const groups = [...new Set(pool.map((x) => x.group))].sort(byGroup);
       if (!groups.includes(G.group)) G.group = groups[0] || "";
       box.innerHTML = `<label for="tgroup">Group</label><select id="tgroup">${groups.map((g) => `<option${g === G.group ? " selected" : ""}>${esc(g)}</option>`).join("")}</select>`;
       $("#tgroup").onchange = (e) => {
@@ -253,7 +255,7 @@
     });
     let h = "";
     Object.keys(tree)
-      .sort()
+      .sort(byGroup)
       .forEach((g) => {
         const subs = Object.keys(tree[g]).sort(),
           all = subs.flatMap((s) => tree[g][s]);
@@ -379,6 +381,7 @@
       limit_min: +$("#tlim").value || 5,
       name: $("#tname").value,
       scenario: esqcBase.get(F.mode),
+      layer: LAYER.name || null,
     };
     $("#trun").disabled = true;
     try {
@@ -436,7 +439,7 @@
       (b) =>
         (b.onclick = async (e) => {
           e.stopPropagation();
-          if (!confirm("Delete this analysis? This cannot be undone.")) return;
+          if (!(await askConfirm("Delete this analysis? This cannot be undone.", "Delete", true))) return;
           await fetch("/delete/" + b.dataset.d, { method: "POST" });
           renderList();
         })

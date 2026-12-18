@@ -1,6 +1,6 @@
 /* the Guide lists every parameter from the schema, so a parameter added there is documented without touching this page */
 (() => {
-  const li = (p) => `<li><b>${esc(p.title)}</b> (${esc(p.unit).replace(/M\$/g, () => "M$CAD")}): ${esc(p.hint)}</li>`;
+  const li = (p) => `<li><b>${esc(p.title)}</b> <code class="mname" title="Name of the parameter in the model: the one shown in the Parameters page">${esc(p.name)}</code> (${esc(p.unit).replace(/M\$/g, () => "M$CAD")}): ${esc(p.hint)}</li>`;
   $("#g-costs").innerHTML = SCHEMA.params
     .filter((p) => p.tab === "costs")
     .map(li)
@@ -9,6 +9,11 @@
     .filter((p) => p.tab === "limits")
     .map(li)
     .join("");
+  if ($("#g-technical"))
+    $("#g-technical").innerHTML = SCHEMA.params
+      .filter((p) => p.applies === "system" && p.tab !== "costs" && !p.group) // the discount rate is listed with the costs, the shares have their own paragraph
+      .map(li)
+      .join("");
   $("#g-budgets").innerHTML = Object.values(SCHEMA.budgets)
     .map((b) => `${b.kt.toLocaleString("en-US")} kt CO2-eq (${esc(b.note)})`)
     .join(" and ");

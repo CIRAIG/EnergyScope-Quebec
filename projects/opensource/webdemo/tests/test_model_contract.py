@@ -11,10 +11,15 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parents[1]
 ROOT = HERE.parents[2]
 sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE / "backend"))
+
+import _isolate  # first: importing the server must not touch the user's real results folder
 
 import fingerprint
 import schema
 import server
+
+_isolate.check(server)
 
 SIG = json.loads((HERE.parent / "EnergyScopeQC" / "data" / "ampl_signature.json").read_text(encoding="utf8"))
 COLLECTOR = (ROOT / "projects" / "pathway" / "pylib" / "ampl_collector.py").read_text(encoding="utf8")
@@ -45,13 +50,13 @@ class ModelContract(unittest.TestCase):
         self.assertEqual(miss, [], f"schema.TRANSITION: not parameters of the model any more: update schema.py ({miss})")
 
     def test_names_written_in_my_changes_exist(self):
-        src = (HERE / "scenario_text.py").read_text(encoding="utf8")
+        src = (HERE / "backend" / "scenario_text.py").read_text(encoding="utf8")
         for name, kind in TEXT_NAMES:
             self.assertIn(name, src, f"{name} is no longer used by scenario_text.py: update this test")
             self.assertTrue(known(name, kind), f"scenario_text.py writes {name}, which is no longer a {kind[:-1]} of the model")
 
     def test_result_tables_read_by_the_worker_exist(self):
-        src = (HERE / "worker.py").read_text(encoding="utf8")
+        src = (HERE / "backend" / "worker.py").read_text(encoding="utf8")
         for t in RESULT_TABLES:
             self.assertIn(t, src, f"{t} is no longer read by worker.py: update this test")
             lower = {n.lower() for k in SIG for n in SIG[k]}
@@ -61,7 +66,7 @@ class ModelContract(unittest.TestCase):
             )
 
     def test_tornado_presets_find_items(self):
-        cat = json.loads((HERE / "catalog.json").read_text(encoding="utf8"))
+        cat = json.loads((HERE / "data" / "catalog.json").read_text(encoding="utf8"))
         pool = {"tech": cat["technologies"], "res": cat["resources"]}
         for k, (label, param, kind, group, sub) in server.TORNADO.items():
             n = [x for x in pool[kind] if x["group"] == group and (sub is None or x.get("sub") == sub)]
@@ -71,7 +76,7 @@ class ModelContract(unittest.TestCase):
         self.assertEqual(
             fingerprint.stale_built(),
             [],
-            "the data changed: run build_catalog.py and build_refvalues.py, then check schema.py (new technologies, parameters)",
+            "the data changed: run tools/build_all.py, then check schema.py (new technologies, parameters)",
         )
 
 

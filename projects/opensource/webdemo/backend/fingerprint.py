@@ -4,9 +4,10 @@ ignored), so touching a file or cloning the repository on another system changes
 
 import hashlib
 import json
+import subprocess
 from pathlib import Path
 
-HERE = Path(__file__).resolve().parent
+HERE = Path(__file__).resolve().parents[1]  # the webdemo folder
 ROOT = HERE.parents[2]
 _MEMO = {}  # (path, mtime, size) -> hash of the content: a file is read again only when it changed
 
@@ -78,7 +79,7 @@ def stamp_cache(cache_dir):
 
 
 # ---- lists built from the data (catalog.json, refvalues.json): fingerprints.json records the data version they were built from ----
-SIDECAR = HERE / "fingerprints.json"
+SIDECAR = HERE / "data" / "fingerprints.json"
 
 
 def stamp_built(name):
@@ -91,8 +92,8 @@ def stale_built():
     """Names of the built lists that do not match the data any more (a list with no record is judged by its age)."""
     d = json.loads(SIDECAR.read_text()) if SIDECAR.exists() else {}
     out = []
-    for name, fname in (("catalog", "catalog.json"), ("refvalues", "refvalues.json")):
-        f = HERE / fname
+    for name, fname in (("catalog", "catalog.json"), ("refvalues", "refvalues.json"), ("allparams", "allparams.json")):
+        f = HERE / "data" / fname
         if name in d:
             bad = d[name] != fp("data")
         else:
@@ -100,3 +101,34 @@ def stale_built():
         if bad:
             out.append(fname)
     return out
+
+
+# ---- provenance of a run: which version of the model produced it, and what changed since ----
+def _git():
+    """Short commit of the repository and whether files were modified since it (None when git is not available)."""
+    try:
+        run = lambda *a: subprocess.run(["git", "-C", str(ROOT), *a], capture_output=True, text=True, timeout=10).stdout
+        commit = run("rev-parse", "--short", "HEAD").strip()
+        dirty = bool(run("status", "--porcelain", "--", "shared", "projects/pathway/model", "projects/opensource/EnergyScopeQC").strip())
+        return {"commit": commit, "dirty": dirty} if commit else None
+    except (OSError, subprocess.SubprocessError):
+        return None
+
+
+def _file_digests():
+    return {p.relative_to(ROOT).as_posix(): _digest(p)[:10] for kind in ("data", "code") for p in _files(kind)}
+
+
+def provenance():
+    """What a run records about the model it used: fingerprints, the digest of each data / code file, and the git commit."""
+    return {**current(), "files": _file_digests(), "git": _git()}
+
+
+def changed_since(prov):
+    """Files that differ from the version a run recorded (edited, added or removed), [] when the model is unchanged, None when the run recorded nothing."""
+    if not prov or "files" not in prov:
+        return None
+    if prov.get("data") == fp("data") and prov.get("code") == fp("code"):
+        return []
+    now, then = _file_digests(), prov["files"]
+    return sorted(k for k in set(now) | set(then) if now.get(k) != then.get(k))

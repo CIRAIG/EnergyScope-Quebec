@@ -6,7 +6,7 @@ from pathlib import Path
 
 import schema
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[4]
 FUTURE = list(schema.FUTURE)
 NL = chr(10)
 
@@ -17,6 +17,13 @@ def changes_text(p, ref=None, mode="snapshot", year=None, tag="web"):
     for c in p["changes"]:
         P = c["param"]
         spec = schema.PARAMS[P]
+        if spec["applies"] == "system":  # a value per year, or a profile of 12 months
+            if spec["index"] == "month":
+                L += [f"let {P}[{m}] := {v!r};" for m, v in enumerate(c["value"], 1)]
+            else:
+                for y in [None] if spec.get("uniform") else c["years"] or (FUTURE if mode == "pathway" else [None]):
+                    L.append(f"let {P}[y] := {c['value']!r};".replace("[y]", "['YEAR_%d']" % y) if y else f"for {{y in YEARS}} {{ let {P}[y] := {c['value']!r}; }}")
+            continue
         if spec["kind"] == "use":  # limit on the quantity used (a constraint on Annual_Res)
             sign = spec["sign"]
             for i in c["items"]:
@@ -42,12 +49,20 @@ def changes_text(p, ref=None, mode="snapshot", year=None, tag="web"):
         for i in c["items"]:
             for y in c["years"] or (FUTURE if mode == "pathway" else [None]):
                 Y = "y" if y is None else f"'YEAR_{y}'"
+                if monthly and c.get("months"):  # only some months: one statement each
+                    for m in c["months"]:
+                        key = f"[{Y},'{i}',{m}]"
+                        stmt = f"let {P}{key} := {rhs(P + key)};"
+                        L.append("for {y in YEARS} { " + stmt + " }" if y is None else stmt)
+                    continue
                 head = (
                     "for {y in YEARS" + (", m in PERIODS" if monthly else "") + "}"
                     if y is None
                     else ("for {m in PERIODS}" if monthly else "")
                 )
                 idx = f"[{Y},'{i}'" + (",m]" if monthly else "]")
+                if c.get("flow"):
+                    idx = f"[{Y},'{i}','{c['flow']}']"
                 stmt = f"let {P}{idx} := {rhs(P + idx)};"
                 L.append(f"{head} {{ {stmt} }}" if head else stmt)
     return NL.join(L) + NL

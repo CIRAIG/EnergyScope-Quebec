@@ -381,7 +381,7 @@ def main():
                 f"Missing Python package '{package}' for {py}.\n\n"
                 f'Install the project first:  pip install -e ".[julia]"  (from {ROOT}), then  pip install plotly'
             )
-    sys.path.insert(0, str(HERE))
+    sys.path.insert(0, str(HERE / "backend"))
     from find_julia import find_julia
 
     jl = find_julia()

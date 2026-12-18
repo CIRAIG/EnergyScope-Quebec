@@ -10,7 +10,7 @@ import time
 import warnings
 from pathlib import Path
 
-HERE = Path(__file__).resolve().parent
+HERE = Path(__file__).resolve().parents[1]  # the webdemo folder
 ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT / "projects" / "opensource" / "python"))
 from find_julia import find_julia  # noqa: E402
@@ -44,6 +44,7 @@ if not os.environ.get("JULIA") and find_julia():
     os.environ["JULIA"] = find_julia()
 import esqc_run as esqc  # noqa: E402
 import fingerprint  # noqa: E402
+import layers  # noqa: E402
 from scenario_text import (
     changes_text,
     demand_text,
@@ -197,22 +198,31 @@ def refresh_cache(job):
     if st == "stale":
         for f in CACHE.glob("base_*.json"):
             f.unlink()
-        shutil.rmtree(RUNS / "reference", ignore_errors=True)
+        for f in RUNS.glob("reference*"):
+            shutil.rmtree(f, ignore_errors=True)
         say(job, "The model or its data changed since the reference scenario was computed: it is recomputed (once)...")
     if st in ("stale", "empty", "legacy"):
         fingerprint.stamp_cache(CACHE)
 
 
-def get_base(job, mode, year, needs_use):
-    """The reference run (cached on disk: computed once per version of the model and data)."""
+def layer_of(p):
+    """The reference layer of a run, when it has values (None = the model's own reference)."""
+    lay = p.get("layer")
+    return lay if lay and lay.get("cells") else None
+
+
+def get_base(job, mode, year, needs_use, layer=None):
+    """The reference run (cached on disk: computed once per version of the model and data; with a reference layer, once per version of the layer)."""
     refresh_cache(job)
-    bf = CACHE / (f"base_{year}.json" if mode == "snapshot" else "base_pathway.json")
+    tag = f"_L{layer['hash']}" if layer else ""
+    ref_dir = "reference" + tag  # dashboard folder of the pathway reference
+    bf = CACHE / (f"base_{year}{tag}.json" if mode == "snapshot" else f"base_pathway{tag}.json")
     cached = json.loads(bf.read_text()) if bf.exists() else {}
     if (
         bf.exists()
         and (not needs_use or "use" in cached)
         and (mode != "snapshot" or "prod" in cached)
-        and (mode == "snapshot" or (RUNS / "reference" / "graphs" / "index.html").exists())
+        and (mode == "snapshot" or (RUNS / ref_dir / "graphs" / "index.html").exists())
     ):
         base = json.loads(bf.read_text())
         base["cap"] = {
@@ -224,11 +234,20 @@ def get_base(job, mode, year, needs_use):
     else:
         say(
             job,
-            f"Step 1: computing the reference run ({'year ' + str(year) if mode == 'snapshot' else 'pathway, about 5 min'}), needed once"
+            f"Step 1: computing the reference run ({'year ' + str(year) if mode == 'snapshot' else 'pathway, about 5 min'})"
+            + (f" with your reference layer '{layer['name']}'" if layer else "")
+            + ", needed once"
             + (" (your change is relative to the reference use)" if needs_use and "use" not in cached else "")
             + "...",
         )
-        base = solve(year) if mode == "snapshot" else solve_pathway(None, PATHWAY_REF_LIMIT, "reference", job)
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "my_changes.dat"
+            f.write_text(layers.text(layer["cells"], mode, year) if layer else "")
+            base = (
+                solve(year, f if layer else None)
+                if mode == "snapshot"
+                else solve_pathway(f if layer else None, PATHWAY_REF_LIMIT, ref_dir, job)
+            )
         bf.write_text(json.dumps(base))
     return base
 
@@ -237,7 +256,8 @@ def handle(job):
     mode, year, p = job["mode"], job["year"], job["params"]
     if job.get("kind") == "sweep":
         return handle_sweep(job)
-    base = get_base(job, mode, year, any(c["param"].startswith("use_") and c["op"] == "mult" for c in p["changes"]))
+    layer = layer_of(p)
+    base = get_base(job, mode, year, any(c["param"].startswith("use_") and c["op"] == "mult" for c in p["changes"]), layer)
     carbon = p.get("carbon") or {}
     if (
         not p["changes"]
@@ -257,7 +277,8 @@ def handle(job):
     )
     with tempfile.TemporaryDirectory() as d:
         txt = (
-            changes_text(p, base.get("use"), mode, year)
+            (layers.text(layer["cells"], mode, year) if layer else "")  # the values of the layer first: the changes below are relative to them
+            + changes_text(p, base.get("use"), mode, year)
             + carbon_text(p, base, mode, year)
             + transition_text(p)
             + demand_text(p, mode, year)
@@ -342,10 +363,11 @@ def handle_sweep(job):
     needs_use = (p["param"].startswith("use_") and p["op"] == "mult") or bool(
         sc and any(c["param"].startswith("use_") and c["op"] == "mult" for c in sc["changes"])
     )
-    ref = get_base(job, mode, year, needs_use)
-    base, pre, budget = ref, "", None
+    layer = layer_of(p)
+    ref = get_base(job, mode, year, needs_use, layer)
+    base, pre, budget = ref, (layers.text(layer["cells"], mode, year) if layer else ""), None
     if sc:
-        pre = scenario_txt(sc, ref, mode, year)
+        pre += scenario_txt(sc, ref, mode, year)
         budget = (sc.get("carbon") or {}).get("budget_kt")
         say(job, "Computing the starting scenario of the analysis...")
         with tempfile.TemporaryDirectory() as d:
